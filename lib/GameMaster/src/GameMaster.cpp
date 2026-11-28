@@ -70,5 +70,7 @@ void GameMaster::clearEverything() {
 	for (uint8_t i = 0; i < HardwareSpecs::LCD_HEIGHT; i++) {
 		lcd_.setLine(i, "");
 	}
+
+	lcd_.update();
 	oled_.render("");
 }
