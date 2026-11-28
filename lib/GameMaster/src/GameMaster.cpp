@@ -1,7 +1,11 @@
 #include <GameMaster.h>
 #include <config.h>
+#include <pins.h>
 
-GameMaster::GameMaster() : powerManager_(qteManager_) {}
+GameMaster::GameMaster() : 
+	lcd_(Pins::LCD_RS, Pins::LCD_EN, Pins::LCD_D4,
+		Pins::LCD_D5, Pins::LCD_D6, Pins::LCD_D7), 
+	powerManager_(qteManager_) {}
 
 void GameMaster::begin() {
 	unsigned long now = millis();
