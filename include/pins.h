@@ -16,4 +16,7 @@ namespace Pins {
 
 	// Buttons
 	constexpr uint8_t SPACE = 30;
+
+	// Other
+	constexpr uint8_t RANDOM_SOURCE = A0;
 }

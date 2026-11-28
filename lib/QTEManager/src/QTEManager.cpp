@@ -40,8 +40,14 @@ void QTEManager::startQTE(unsigned long now) {
 	lastQTEUpdate_ = now;
 
 	setQTEBar();
-	uint8_t target1 = 5;
+	uint8_t target1 = random(minTargetIdx_, WIDTH);
+	uint8_t target2 = random(minTargetIdx_, WIDTH - 1);
+	if (target2 >= target1) {
+		target2++;
+	}
+
 	QTEBar_[target1] = TARGET_CHAR;
+	QTEBar_[target2] = TARGET_CHAR;
 	QTEBar_[currentBarIdx_] = FOCUS_CHAR;
 	qteCurrentlySuccessful_ = true;
 

@@ -28,6 +28,7 @@ private:
 	static constexpr char HIT_CHAR = '$';
 	static constexpr char MISS_CHAR = 'X';
 	static constexpr char FOCUS_CHAR = '#';
+	static constexpr uint8_t minTargetIdx_ = 3;
 
 	QTEManagerState state_ = QTEManagerState::Idle;
 	unsigned long lastQTEStart_;

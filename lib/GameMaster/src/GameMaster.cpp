@@ -11,8 +11,6 @@ GameMaster::GameMaster() :
 	ending_(lcd_, oled_) {}
 
 void GameMaster::begin() {
-	unsigned long now = millis();
-
 	space_.begin();
 
 	lcd_.begin();
@@ -39,6 +37,8 @@ void GameMaster::update(unsigned long now) {
 
 void GameMaster::updateTitle(unsigned long now) {
 	if (space_.wasPressed()) {
+		randomSeed(micros() ^ analogRead(Pins::RANDOM_SOURCE));
+
 		state_ = GameState::Playing;
 		clearEverything();
 
