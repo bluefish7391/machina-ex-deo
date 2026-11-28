@@ -14,6 +14,7 @@ public:
 	bool getInitialized() { return initialized_; }
 	void setTextSize(uint8_t size);
 	void render(const char* message);
+	void clear();
 
 	static constexpr uint8_t MSG_LEN = 32;
 

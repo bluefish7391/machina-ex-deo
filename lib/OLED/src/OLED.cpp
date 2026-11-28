@@ -25,3 +25,7 @@ void OLED::render(const char* message) {
 	display_.print(message);
 	display_.display();
 }
+
+void OLED::clear() {
+	render("");
+}

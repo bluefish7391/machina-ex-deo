@@ -78,5 +78,5 @@ void GameMaster::clearEverything() {
 	}
 
 	lcd_.update();
-	oled_.render("");
+	oled_.clear();
 }
