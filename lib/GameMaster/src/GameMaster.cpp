@@ -1,6 +1,7 @@
 #include <GameMaster.h>
 #include <config.h>
 #include <pins.h>
+#include <hardwareSpecs.h>
 #include <Ending.h>
 
 GameMaster::GameMaster() : 
@@ -40,8 +41,7 @@ void GameMaster::update(unsigned long now) {
 void GameMaster::updateTitle(unsigned long now) {
 	if (space_.wasPressed()) {
 		state_ = GameState::Playing;
-		lcd_.setLine(0, "");
-		lcd_.setLine(1, "");
+		clearEverything();
 	}
 }
 
@@ -49,6 +49,7 @@ void GameMaster::updatePlaying(unsigned long now) {
 	powerManager_.update(now);
 	if (powerManager_.getPower() >= Config::POWER_TO_WIN) {
 		state_ = GameState::Won;
+		clearEverything();
 		ending_.setEndingType(EndingType::Win, now);
 		return;
 	}
@@ -63,4 +64,11 @@ void GameMaster::updatePlaying(unsigned long now) {
 
 void GameMaster::updateWon(unsigned long now) {
 	ending_.update(now);
+}
+
+void GameMaster::clearEverything() {
+	for (uint8_t i = 0; i < HardwareSpecs::LCD_HEIGHT; i++) {
+		lcd_.setLine(i, "");
+	}
+	oled_.render("");
 }
