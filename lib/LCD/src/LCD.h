@@ -1,6 +1,7 @@
 #pragma once
 #include <Arduino.h>
 #include <LiquidCrystal.h>
+#include <hardwareSpecs.h>
 
 class LCD {
 public:
@@ -11,7 +12,8 @@ public:
 	void setLine(uint8_t lineNum, const char* line);
 	void update();
 	
-	static constexpr uint8_t COLS = 16, ROWS = 2;
+	static constexpr uint8_t COLS = HardwareSpecs::LCD_WIDTH;
+	static constexpr uint8_t ROWS = HardwareSpecs::LCD_HEIGHT;
 
 private:
 	LiquidCrystal lcd_;

@@ -1,6 +1,7 @@
 
 #pragma once
 #include <Arduino.h>
+#include <hardwareSpecs.h>
 #include <LCD.h>
 #include <Button.h>
 
@@ -21,7 +22,7 @@ public:
 private:
 	LCD& lcd_;
 	Button& space_;
-	static constexpr uint8_t WIDTH = 16, HEIGHT = 2;
+	static constexpr uint8_t WIDTH = HardwareSpecs::LCD_WIDTH;
 	static constexpr char BLANK_CHAR = 'o';
 	static constexpr char TARGET_CHAR = '*';
 	static constexpr char HIT_CHAR = '$';
