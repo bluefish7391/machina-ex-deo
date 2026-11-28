@@ -16,7 +16,7 @@ void GameMaster::begin() {
 	oled_.begin();
 	qteManager_.begin(now);
 
-	lcd_.setLine(0, " MACHINE EX DEO ");
+	lcd_.setLine(0, " MACHINA EX DEO ");
 	lcd_.setLine(1, "TAP [#] TO BEGIN");
 	lcd_.update();
 }
