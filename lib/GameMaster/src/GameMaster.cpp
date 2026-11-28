@@ -7,7 +7,7 @@ GameMaster::GameMaster() :
 	lcd_(Pins::LCD_RS, Pins::LCD_EN, Pins::LCD_D4,
 		Pins::LCD_D5, Pins::LCD_D6, Pins::LCD_D7), 
 	powerManager_(qteManager_),
-	ending_(lcd_) {}
+	ending_(lcd_, oled_) {}
 
 void GameMaster::begin() {
 	unsigned long now = millis();
