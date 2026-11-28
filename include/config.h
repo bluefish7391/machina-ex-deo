@@ -21,4 +21,10 @@ namespace Config {
 	constexpr unsigned long QTE_PERIOD_MS = 20000;
 	constexpr unsigned long QTE_WAIT_MS = 500;
 	constexpr unsigned long QTE_FOCUS_MOVE_MS = 200;
+
+	//===============================================
+	//Ending
+	//===============================================
+
+	constexpr unsigned long ENDING_UPDATE_INTERVAL_MS = 4000;
 }

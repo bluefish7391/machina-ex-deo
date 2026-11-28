@@ -1,12 +1,35 @@
 
-#pragma once
 #include <Arduino.h>
 #include <Ending.h>
+#include <config.h>
 
-void Ending::setEndingType(EndingType type) {
-	type_ = type;
+namespace {
+	constexpr const char* WIN[] = {
+		"Dr. Geoffrey Kant\nsurvived a traumatic\nexperience.",
+		"Dr. Kant personally\nexpunged all records\nof Project Golem.",
+		"His interns are\nconfused!"
+	};
 }
 
-void Ending::update() {
+void Ending::setEndingType(EndingType type, unsigned long now) {
+	switch (type) {
+		case EndingType::Win:
+			activeLines_ = WIN;
+			activeLineCount_ = sizeof(WIN) / sizeof(WIN[0]);
+			break;
+	}
 
+	lastLinePrinted_ = 0;
+	lastUpdate_ = now;
+	oled_.render(activeLines_[lastLinePrinted_]);
+}
+
+void Ending::update(unsigned long now) {
+	if (now - lastUpdate_ < Config::ENDING_UPDATE_INTERVAL_MS) {
+		return;
+	}
+
+	oled_.render(activeLines_[lastLinePrinted_]);
+	lastLinePrinted_ = (lastLinePrinted_ + 1) % activeLineCount_;
+	lastUpdate_ = now;
 }

@@ -49,7 +49,7 @@ void GameMaster::updatePlaying(unsigned long now) {
 	powerManager_.update(now);
 	if (powerManager_.getPower() >= Config::POWER_TO_WIN) {
 		state_ = GameState::Won;
-		ending_.setEndingType(EndingType::Win);
+		ending_.setEndingType(EndingType::Win, now);
 		return;
 	}
 
@@ -61,4 +61,6 @@ void GameMaster::updatePlaying(unsigned long now) {
 	// All prototype updates, input handling, outputs, etc. go here
 }
 
-void GameMaster::updateWon(unsigned long now) {}
+void GameMaster::updateWon(unsigned long now) {
+	ending_.update(now);
+}

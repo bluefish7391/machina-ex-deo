@@ -12,23 +12,15 @@ enum class EndingType : uint8_t {
 class Ending {
 public:
 	Ending(LCD& lcd, OLED& oled) : lcd_(lcd), oled_(oled) {}
-	void setEndingType(EndingType type);
-	void update();
+	void setEndingType(EndingType type, unsigned long now);
+	void update(unsigned long now);
 
 private:
-	LCD lcd_;
-	OLED oled_;
-	EndingType type_;
-	uint8_t lastLinePrinted = 0;
-	
-	char goodEnding[8][22] = {
-		"Dr. Geoffrey Kant",
-		"survived a traumatic",
-		"experience.",
-		"Dr. Kant personally",
-		"expunged all records",
-		"of project Golem.",
-		"His interns are",
-		"confused!"
-	};
+	LCD& lcd_;
+	OLED& oled_;
+	const char* const* activeLines_ = nullptr;
+	uint8_t activeLineCount_ = 0;
+
+	unsigned long lastUpdate_ = 0;
+	uint8_t lastLinePrinted_ = 0;
 };
