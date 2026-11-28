@@ -22,5 +22,5 @@ private:
 	uint8_t activeLineCount_ = 0;
 
 	unsigned long lastUpdate_ = 0;
-	uint8_t lastLinePrinted_ = 0;
+	uint8_t currentLineIndex_ = 0;
 };
