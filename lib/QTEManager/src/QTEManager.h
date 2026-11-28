@@ -43,4 +43,5 @@ private:
 	void startQTE(unsigned long now);
 	void updateQTE(unsigned long now);
 	void endQTE();
+	void setQTEBar();
 };
