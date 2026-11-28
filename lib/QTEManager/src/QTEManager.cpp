@@ -8,7 +8,6 @@ void QTEManager::begin(unsigned long now) {
 	lastQTEStart_ = now;
 	lastQTEUpdate_ = now;
 	state_ = QTEManagerState::Idle;
-	setQTEBar();
 }
 
 void QTEManager::update(unsigned long now) {
@@ -40,9 +39,11 @@ void QTEManager::startQTE(unsigned long now) {
 	lastQTEStart_ = now;
 	lastQTEUpdate_ = now;
 
+	setQTEBar();
 	uint8_t target1 = 5;
 	QTEBar_[target1] = TARGET_CHAR;
 	QTEBar_[currentBarIdx_] = FOCUS_CHAR;
+	qteCurrentlySuccessful_ = true;
 
 	lcd_.setLine(0, "TAP # ON EACH *");
 	lcd_.setLine(1, QTEBar_);
@@ -84,8 +85,6 @@ void QTEManager::endQTE() {
 	if (qteCurrentlySuccessful_) {
 		powerToCollect_ = Config::QTE_REWARD;
 	}
-
-	setQTEBar();
 }
 
 bool QTEManager::QTEActive() {
@@ -102,7 +101,6 @@ void QTEManager::setQTEBar() {
 	currentBarIdx_ = 0;
 	tapped_ = false;
 	onTarget_ = false;
-	qteCurrentlySuccessful_ = true;
 
 	for (uint8_t i = 0; i < WIDTH; i++) {
 		QTEBar_[i] = BLANK_CHAR;
