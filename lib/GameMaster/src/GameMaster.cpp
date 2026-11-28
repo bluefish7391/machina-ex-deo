@@ -13,7 +13,7 @@ void GameMaster::begin() {
 	qteManager_.begin(now);
 
 	lcd_.setLine(0, " MACHINE EX DEO ");
-	lcd_.setLine(1, "  PUSH [SPACE]  ");
+	lcd_.setLine(1, "TAP [#] TO BEGIN");
 	lcd_.update();
 }
 
