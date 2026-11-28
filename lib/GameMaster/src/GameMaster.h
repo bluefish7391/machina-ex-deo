@@ -4,6 +4,7 @@
 #include <OLED.h>
 #include <LCD.h>
 #include <QTEManager.h>
+#include <Ending.h>
 
 enum class GameState : uint8_t {
 	Title,
@@ -24,6 +25,7 @@ private:
 	LCD lcd_;
 	QTEManager qteManager_{lcd_, space_};
 	PowerManager powerManager_;
+	Ending ending_;
 
 	void updateTitle(unsigned long now);
 	void updatePlaying(unsigned long now);

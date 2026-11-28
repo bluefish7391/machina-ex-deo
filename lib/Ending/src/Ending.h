@@ -4,12 +4,13 @@
 #include <LCD.h>
 
 enum class EndingType : uint8_t {
-	Good
+	Win
 };
 
 class Ending {
 public:
-	Ending(LCD lcd, EndingType type) : lcd_(lcd), type_(type) {}
+	Ending(LCD& lcd) : lcd_(lcd) {}
+	void setEndingType(EndingType type);
 	void update();
 
 private:

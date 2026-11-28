@@ -1,11 +1,13 @@
 #include <GameMaster.h>
 #include <config.h>
 #include <pins.h>
+#include <Ending.h>
 
 GameMaster::GameMaster() : 
 	lcd_(Pins::LCD_RS, Pins::LCD_EN, Pins::LCD_D4,
 		Pins::LCD_D5, Pins::LCD_D6, Pins::LCD_D7), 
-	powerManager_(qteManager_) {}
+	powerManager_(qteManager_),
+	ending_(lcd_) {}
 
 void GameMaster::begin() {
 	unsigned long now = millis();
@@ -47,6 +49,7 @@ void GameMaster::updatePlaying(unsigned long now) {
 	powerManager_.update(now);
 	if (powerManager_.getPower() >= Config::POWER_TO_WIN) {
 		state_ = GameState::Won;
+		ending_.setEndingType(EndingType::Win);
 		return;
 	}
 
