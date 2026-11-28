@@ -48,7 +48,7 @@ void QTEManager::startQTE(unsigned long now) {
 	QTEBar_[target1] = TARGET_CHAR;
 	QTEBar_[currentBarIdx_] = FOCUS_CHAR;
 
-	lcd_.setLine(0, "[SPACE] FOR POWER");
+	lcd_.setLine(0, "TAP # ON EACH *");
 	lcd_.setLine(1, QTEBar_);
 	lcd_.update();
 }
@@ -69,8 +69,11 @@ void QTEManager::updateQTE(unsigned long now) {
 		}
 
 		tapped_ = false;
-		onTarget_ = (QTEBar_[currentBarIdx_] == TARGET_CHAR);
-		QTEBar_[++currentBarIdx_] = FOCUS_CHAR;
+		currentBarIdx_++;
+		if (currentBarIdx_ < WIDTH) {
+			onTarget_ = (QTEBar_[currentBarIdx_] == TARGET_CHAR);
+			QTEBar_[currentBarIdx_] = FOCUS_CHAR;
+		}
 
 		lcd_.setLine(1, QTEBar_);
 		lcd_.update();
@@ -89,6 +92,7 @@ void QTEManager::endQTE() {
 	for (uint8_t i = 0; i < WIDTH; i++) {
 		QTEBar_[i] = BLANK_CHAR;
 	}
+	QTEBar_[WIDTH] = '\0';
 }
 
 bool QTEManager::QTEActive() {
