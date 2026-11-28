@@ -12,7 +12,7 @@ enum class EndingType : uint8_t {
 class Ending {
 public:
 	Ending(LCD& lcd, OLED& oled) : lcd_(lcd), oled_(oled) {}
-	void setEndingType(EndingType type, unsigned long now);
+	void startEnding(EndingType type, unsigned long now);
 	void update(unsigned long now);
 
 private:

@@ -11,6 +11,7 @@ class OLED {
 public:
 	OLED();
 	void begin();
+	void setTextSize(uint8_t size);
 	void render(const char* message);
 
 	static constexpr uint8_t MSG_LEN = 32;

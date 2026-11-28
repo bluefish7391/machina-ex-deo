@@ -17,7 +17,7 @@ namespace {
 	};
 }
 
-void Ending::setEndingType(EndingType type, unsigned long now) {
+void Ending::startEnding(EndingType type, unsigned long now) {
 	switch (type) {
 		case EndingType::Win:
 			activeLines_ = WIN;
@@ -31,6 +31,7 @@ void Ending::setEndingType(EndingType type, unsigned long now) {
 
 	currentLineIndex_ = 0;
 	lastUpdate_ = now;
+	oled_.setTextSize(1);
 	oled_.render(activeLines_[currentLineIndex_]);
 }
 

@@ -7,7 +7,11 @@ OLED::OLED() : display_(WIDTH, HEIGHT, &Wire, -1) {}
 void OLED::begin() {
 	display_.begin(SSD1306_SWITCHCAPVCC, 0x3C);
 	display_.setTextColor(WHITE);
-	display_.setTextSize(2);
+	setTextSize(2);
+}
+
+void OLED::setTextSize(uint8_t size) {
+	display_.setTextSize(size);
 }
 
 void OLED::render(const char* message) {
