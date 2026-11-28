@@ -8,11 +8,7 @@ void QTEManager::begin(unsigned long now) {
 	lastQTEStart_ = now;
 	lastQTEUpdate_ = now;
 	state_ = QTEManagerState::Idle;
-
-	for (uint8_t i = 0; i < WIDTH; i++) {
-		QTEBar_[i] = BLANK_CHAR;
-	}
-	QTEBar_[WIDTH] = '\0';
+	setQTEBar();
 }
 
 void QTEManager::update(unsigned long now) {
@@ -85,14 +81,7 @@ void QTEManager::endQTE() {
 		powerToCollect_ = Config::QTE_REWARD;
 	}
 
-	currentBarIdx_ = 0;
-	tapped_ = false;
-	onTarget_ = false;
-	qteCurrentlySuccessful_ = true;
-	for (uint8_t i = 0; i < WIDTH; i++) {
-		QTEBar_[i] = BLANK_CHAR;
-	}
-	QTEBar_[WIDTH] = '\0';
+	setQTEBar();
 }
 
 bool QTEManager::QTEActive() {
@@ -103,4 +92,16 @@ uint8_t QTEManager::collectPower() {
 	uint8_t power = powerToCollect_;
 	powerToCollect_ = 0;
 	return power;
+}
+
+void QTEManager::setQTEBar() {
+	currentBarIdx_ = 0;
+	tapped_ = false;
+	onTarget_ = false;
+	qteCurrentlySuccessful_ = true;
+
+	for (uint8_t i = 0; i < WIDTH; i++) {
+		QTEBar_[i] = BLANK_CHAR;
+	}
+	QTEBar_[WIDTH] = '\0';
 }
