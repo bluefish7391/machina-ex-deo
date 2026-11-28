@@ -77,6 +77,9 @@ void QTEManager::updateQTE(unsigned long now) {
 }
 
 void QTEManager::endQTE() {
+	lcd_.setLine(0, "");
+	lcd_.setLine(1, "");
+
 	if (qteCurrentlySuccessful_) {
 		powerToCollect_ = Config::QTE_REWARD;
 	}
