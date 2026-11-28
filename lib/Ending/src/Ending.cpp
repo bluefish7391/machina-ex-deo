@@ -23,6 +23,10 @@ void Ending::setEndingType(EndingType type, unsigned long now) {
 			activeLines_ = WIN;
 			activeLineCount_ = sizeof(WIN) / sizeof(WIN[0]);
 			break;
+		case EndingType::Loss:
+			activeLines_ = LOSS;
+			activeLineCount_ = sizeof(LOSS) / sizeof(LOSS[0]);
+			break;
 	}
 
 	currentLineIndex_ = 0;
