@@ -4,6 +4,10 @@
 
 PowerManager::PowerManager(QTEManager& qteManager) : qteManager_{qteManager} {}
 
+void PowerManager::begin(unsigned long now) {
+	lastPassivePowerGen_ = now;
+}
+
 void PowerManager::update(unsigned long now) {
 	runPassivePowerGen(now);
 	runQTE(now);

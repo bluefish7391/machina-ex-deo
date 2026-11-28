@@ -17,7 +17,6 @@ void GameMaster::begin() {
 
 	lcd_.begin();
 	oled_.begin();
-	qteManager_.begin(now);
 
 	lcd_.setLine(0, " MACHINA EX DEO ");
 	lcd_.setLine(1, "TAP [#] TO BEGIN");
@@ -42,6 +41,9 @@ void GameMaster::updateTitle(unsigned long now) {
 	if (space_.wasPressed()) {
 		state_ = GameState::Playing;
 		clearEverything();
+
+		powerManager_.begin(now);
+		qteManager_.begin(now);
 	}
 }
 

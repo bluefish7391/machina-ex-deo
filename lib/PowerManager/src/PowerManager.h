@@ -10,9 +10,10 @@ class QTEManager;
 class PowerManager {
 public:
 	PowerManager(QTEManager& qteManager);
-	uint8_t getPower() { return power_; };
+	void begin(unsigned long now);
 	void update(unsigned long now);
 	void changePower(uint8_t amount);
+	uint8_t getPower() { return power_; };
 
 private:
 	void runPassivePowerGen(unsigned long now);
