@@ -9,6 +9,12 @@ namespace {
 		"Dr. Kant personally\nexpunged all records\nof Project Golem.",
 		"His interns are\nconfused!"
 	};
+
+	constexpr const char* LOSS[] = {
+		"Dr. Geoffrey Kant,\nage 39, was recovered\ndeceased.",
+		"His family requested\na closed-casket\nfuneral.",
+		"His interns miss him!"
+	};
 }
 
 void Ending::setEndingType(EndingType type, unsigned long now) {

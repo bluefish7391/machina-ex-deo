@@ -6,7 +6,7 @@
 #include <hardwareSpecs.h>
 
 enum class EndingType : uint8_t {
-	Win
+	Win, Loss
 };
 
 class Ending {
