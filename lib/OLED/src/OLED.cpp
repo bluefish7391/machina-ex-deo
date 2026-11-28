@@ -5,7 +5,7 @@
 OLED::OLED() : display_(WIDTH, HEIGHT, &Wire, -1) {}
 
 void OLED::begin() {
-	display_.begin(SSD1306_SWITCHCAPVCC, 0x3C);
+	initialized_ = display_.begin(SSD1306_SWITCHCAPVCC, 0x3C);
 	display_.setTextColor(WHITE);
 	setTextSize(2);
 }

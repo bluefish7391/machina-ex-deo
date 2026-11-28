@@ -37,6 +37,10 @@ void GameMaster::update(unsigned long now) {
 
 void GameMaster::updateTitle(unsigned long now) {
 	if (space_.wasPressed()) {
+		if (!oled_.getInitialized()) {
+			return;
+		}
+
 		randomSeed(micros() ^ analogRead(Pins::RANDOM_SOURCE));
 
 		state_ = GameState::Playing;
@@ -52,7 +56,7 @@ void GameMaster::updatePlaying(unsigned long now) {
 	if (powerManager_.getPower() >= Config::POWER_TO_WIN) {
 		state_ = GameState::Won;
 		clearEverything();
-		ending_.setEndingType(EndingType::Win, now);
+		ending_.startEnding(EndingType::Win, now);
 		return;
 	}
 

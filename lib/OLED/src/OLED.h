@@ -11,6 +11,7 @@ class OLED {
 public:
 	OLED();
 	void begin();
+	bool getInitialized() { return initialized_; }
 	void setTextSize(uint8_t size);
 	void render(const char* message);
 
@@ -19,6 +20,7 @@ public:
 private:
 	OLEDState state_;
 	Adafruit_SSD1306 display_;
+	bool initialized_;
 
 	static constexpr uint8_t WIDTH = 128, HEIGHT = 64;
 	char currentMessage_[MSG_LEN] = "";
