@@ -6,6 +6,7 @@ PowerManager::PowerManager(QTEManager& qteManager) : qteManager_{qteManager} {}
 
 void PowerManager::begin(unsigned long now) {
 	lastPassivePowerGen_ = now;
+	power_ = Config::POWER_START;
 }
 
 void PowerManager::update(unsigned long now) {
