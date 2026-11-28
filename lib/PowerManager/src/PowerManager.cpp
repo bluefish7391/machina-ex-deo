@@ -31,5 +31,5 @@ void PowerManager::runQTE(unsigned long now) {
 
 void PowerManager::changePower(uint8_t amount) {
 	power_ += amount;
-	power_ = min(20, max(power_, 0));
+	power_ = min(Config::POWER_TO_WIN, max(power_, 0));
 }
