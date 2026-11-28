@@ -1,4 +1,3 @@
-
 #include <Adafruit_SSD1306.h>
 #include <OLED.h>
 
@@ -6,6 +5,8 @@ OLED::OLED() : display_(WIDTH, HEIGHT, &Wire, -1) {}
 
 void OLED::begin() {
 	initialized_ = display_.begin(SSD1306_SWITCHCAPVCC, 0x3C);
+	if (!initialized_) return;
+
 	display_.setTextColor(WHITE);
 	setTextSize(2);
 }
@@ -15,17 +16,21 @@ void OLED::setTextSize(uint8_t size) {
 }
 
 void OLED::render(const char* message) {
-	if (strcmp(message, currentMessage_) == 0) return;
+    char bounded[MSG_LEN];
+    strncpy(bounded, message, MSG_LEN - 1);
+    bounded[MSG_LEN - 1] = '\0';
 
-	strncpy(currentMessage_, message, MSG_LEN - 1);
-	currentMessage_[MSG_LEN - 1] = '\0';
+    if (strcmp(bounded, currentMessage_) == 0) return;
 
-	display_.clearDisplay();
-	display_.setCursor(0, 0);
-	display_.print(message);
-	display_.display();
+    strncpy(currentMessage_, bounded, MSG_LEN);
+    display_.clearDisplay();
+    display_.setCursor(0, 0);
+    display_.print(bounded);
+    display_.display();
 }
 
 void OLED::clear() {
-	render("");
+	display_.clearDisplay();
+	display_.display();
+	currentMessage_[0] = '\0';
 }
