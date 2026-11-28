@@ -73,10 +73,6 @@ void GameMaster::updateWon(unsigned long now) {
 }
 
 void GameMaster::clearEverything() {
-	for (uint8_t i = 0; i < HardwareSpecs::LCD_HEIGHT; i++) {
-		lcd_.setLine(i, "");
-	}
-
-	lcd_.update();
+	lcd_.clear();
 	oled_.clear();
 }

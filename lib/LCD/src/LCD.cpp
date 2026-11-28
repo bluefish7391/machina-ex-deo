@@ -32,3 +32,10 @@ void LCD::update() {
 
 	lcd_.display();
 }
+
+void LCD::clear() {
+	for (uint8_t i = 0; i < HardwareSpecs::LCD_HEIGHT; i++) {
+		setLine(i, "");
+	}
+	update();
+}

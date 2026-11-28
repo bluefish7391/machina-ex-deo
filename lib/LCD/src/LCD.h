@@ -10,6 +10,7 @@ public:
 	void begin();
 	void setLine(uint8_t lineNum, const char* line);
 	void update();
+	void clear();
 	
 	static constexpr uint8_t COLS = HardwareSpecs::LCD_WIDTH;
 	static constexpr uint8_t ROWS = HardwareSpecs::LCD_HEIGHT;
