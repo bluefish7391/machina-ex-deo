@@ -12,7 +12,7 @@ FlashResult FlashBeacon::activate(unsigned long now) {
     lastUse_ = now;
     lastDim_ = now;
     active_ = true;
-    led_.setBrightness(160);
+    led_.maxBrightness();
     return Success;
 }
 
