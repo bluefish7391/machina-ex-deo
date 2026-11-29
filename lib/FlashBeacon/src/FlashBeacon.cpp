@@ -3,8 +3,8 @@
 #include <FlashBeacon.h>
 
 FlashResult FlashBeacon::activate(unsigned long now) {
-    if (now - lastUse_ < Config::FLASH_COOLDOWN_MS) return OnCooldown;
-    if (powerManager_.getPower() < Config::POWER_COST_FLASH) return NoPower;
+    if (now - lastUse_ < Config::FLASH_COOLDOWN_MS) return FlashResult::OnCooldown;
+    if (powerManager_.getPower() < Config::POWER_COST_FLASH) return FlashResult::NoPower;
 
     powerManager_.adjustPower(
         static_cast<int8_t>(-Config::POWER_COST_FLASH));
@@ -13,7 +13,7 @@ FlashResult FlashBeacon::activate(unsigned long now) {
     lastDim_ = now;
     active_ = true;
     led_.maxBrightness();
-    return Success;
+    return FlashResult::Success;
 }
 
 void FlashBeacon::update(unsigned long now) {
