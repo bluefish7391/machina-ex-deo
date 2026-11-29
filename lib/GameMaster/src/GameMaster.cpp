@@ -13,6 +13,7 @@ GameMaster::GameMaster() :
 void GameMaster::begin() {
 	space_.begin();
 	one_.begin();
+	flashLed_.begin();
 
 	lcd_.begin();
 	oled_.begin();
