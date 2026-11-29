@@ -10,6 +10,7 @@ public:
 	void begin();
 
 	void notify(const char* message, unsigned long now);
+	void notify(const char* message, unsigned long now, unsigned long lifetime);
 	void setLine(uint8_t lineNum, const char* line);
 	void clearLine(uint8_t lineNum);
 	
@@ -25,7 +26,8 @@ private:
 	char buffer_[ROWS][COLS + 1] = {};
 	
 	bool notificationActive_ = false;
-	unsigned long lastNotificationDisplayed_ = 0;
-	static constexpr unsigned long NOTIFICATION_LIFETIME = 4000;
 	static constexpr uint8_t NOTIFICATION_ROW = 0;
+	static constexpr unsigned long DEFAULT_NOTIFICATION_LIFETIME = 4000;
+	unsigned long lastNotificationDisplayed_ = 0;
+	unsigned long notificationLifetime_ = 0;
 };

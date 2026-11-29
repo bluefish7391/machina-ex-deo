@@ -25,7 +25,7 @@ void LCD::setLine(uint8_t lineNum, const char* line) {
 
 void LCD::update(unsigned long now) {
 	if (notificationActive_ 
-		&& now - lastNotificationDisplayed_ >= NOTIFICATION_LIFETIME) {
+		&& now - lastNotificationDisplayed_ >= notificationLifetime_) {
 		setLine(NOTIFICATION_ROW, "");
 		notificationActive_ = false;
 	}
@@ -41,10 +41,14 @@ void LCD::update(unsigned long now) {
 	lcd_.display();
 }
 
-void LCD::notify(const char* message, unsigned long now) {
+void LCD::notify(const char* message, unsigned long now) { 
+	notify(message, now, DEFAULT_NOTIFICATION_LIFETIME); 
+}
+void LCD::notify(const char* message, unsigned long now, unsigned long lifetime) {
 	setLine(NOTIFICATION_ROW, message);
 	notificationActive_ = true;
 	lastNotificationDisplayed_ = now;
+	notificationLifetime_ = lifetime;
 }
 
 void LCD::clearLine(uint8_t lineNum) {
