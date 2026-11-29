@@ -9,7 +9,7 @@ public:
 	void maxBrightness();
 	void turnOff();
 	void setBrightness(uint8_t brightness); 
-	uint8_t getBrightness();
+	const uint8_t getBrightness();
 
 private:
 	uint8_t pin_;

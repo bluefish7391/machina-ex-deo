@@ -13,7 +13,7 @@ public:
 	void begin(unsigned long now);
 	void update(unsigned long now);
 	void adjustPower(int8_t amount);
-	uint8_t getPower() { return power_; };
+	const uint8_t getPower() { return power_; };
 
 private:
 	void runPassivePowerGen(unsigned long now);
