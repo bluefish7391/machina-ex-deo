@@ -13,6 +13,11 @@ public:
 private:
 	LED& led_;
 	PowerManager& powerManager_;
+	
 	static constexpr unsigned long MAX_BRIGHT_MS = 1000;
-	unsigned long lastUse_ = 0;
+    static constexpr unsigned long DIM_INTERVAL_MS = 50;
+
+    unsigned long lastUse_ = 0;
+    unsigned long lastDim_ = 0;
+    bool active_ = false;
 };

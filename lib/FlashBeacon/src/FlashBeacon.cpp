@@ -3,14 +3,30 @@
 #include <FlashBeacon.h>
 
 uint8_t FlashBeacon::activate(unsigned long now) {
-	if (now - lastUse_ < Config::FLASH_COOLDOWN_MS) return 1;
-	if (powerManager_.getPower() < Config::POWER_COST_FLASH) return 2;
+    if (now - lastUse_ < Config::FLASH_COOLDOWN_MS) return 1;
+    if (powerManager_.getPower() < Config::POWER_COST_FLASH) return 2;
 
-	powerManager_.adjustPower(static_cast<int8_t>(-1 * Config::POWER_COST_FLASH));
-	led_.setBrightness(160);
-	return 0;
+    powerManager_.adjustPower(
+        static_cast<int8_t>(-Config::POWER_COST_FLASH));
+
+    lastUse_ = now;
+    lastDim_ = now;
+    active_ = true;
+    led_.setBrightness(160);
+    return 0;
 }
 
 void FlashBeacon::update(unsigned long now) {
-	if (now - lastUse_ >= MAX_BRIGHT_MS) led_.dim();	
+    if (!active_) return;
+
+    unsigned long elapsed = now - lastUse_;
+    if (elapsed < MAX_BRIGHT_MS) return;
+    if (now - lastDim_ < DIM_INTERVAL_MS) return;
+
+    lastDim_ = now;
+    led_.dim();
+
+    if (led_.getBrightness() == 0) {
+        active_ = false;
+    }
 }
