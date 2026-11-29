@@ -4,6 +4,7 @@
 #include <OLED.h>
 #include <LCD.h>
 #include <QTEManager.h>
+#include <FlashBeacon.h>
 #include <Ending.h>
 
 enum class GameState : uint8_t {
@@ -20,11 +21,16 @@ public:
 
 private:
 	Button space_{Pins::SPACE};
-	GameState state_ = GameState::Title;
+	Button one_{Pins::ONE};
+
 	OLED oled_;
 	LCD lcd_;
+	
 	QTEManager qteManager_{lcd_, space_};
 	PowerManager powerManager_;
+	FlashBeacon flashBeacon_{Pins::FLASH_LED, powerManager_};
+
+	GameState state_ = GameState::Title;
 	Ending ending_;
 
 	void updateTitle(unsigned long now);

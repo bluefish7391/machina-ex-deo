@@ -12,6 +12,7 @@ GameMaster::GameMaster() :
 
 void GameMaster::begin() {
 	space_.begin();
+	one_.begin();
 
 	lcd_.begin();
 	oled_.begin();
@@ -23,6 +24,7 @@ void GameMaster::begin() {
 
 void GameMaster::update(unsigned long now) {
 	space_.update(now);
+	one_.update(now);
 
 	switch (state_) {
 		case GameState::Title: updateTitle(now); break;
@@ -67,7 +69,8 @@ void GameMaster::updatePlaying(unsigned long now) {
 		static_cast<int>(Config::POWER_TO_WIN));
 	oled_.render(buf);
 
-	// All prototype updates, input handling, outputs, etc. go here
+	if (one_.wasPressed()) flashBeacon_.activate(now);
+	else flashBeacon_.update(now);
 }
 
 void GameMaster::updateWon(unsigned long now) {
