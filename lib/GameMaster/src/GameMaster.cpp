@@ -68,14 +68,13 @@ void GameMaster::updatePlaying(unsigned long now) {
 	updateNotification(now);
 
 	if (one_.wasPressed()) {
-		const FlashResult flashExitCode = flashBeacon_.activate(now);
-		const char* message = (
-			flashExitCode == FlashResult::Success ? FLASH_SUCCESS_MSG
-			: flashExitCode == FlashResult::NoPower ? INSUFFICIENT_POWER_MSG
-			: flashExitCode == FlashResult::OnCooldown ? FLASH_COOLDOWN_MSG
-			: "ERR: FLASH_MSG"
-		);
-		notify(message, now);
+		const char* msg = nullptr;
+		switch (flashBeacon_.activate(now)) {
+			case FlashResult::Success: msg = FLASH_SUCCESS_MSG; break;
+			case FlashResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
+			case FlashResult::OnCooldown: msg = FLASH_COOLDOWN_MSG; break;
+		}
+		notify(msg, now);
 	}
 	flashBeacon_.update(now);
 }
