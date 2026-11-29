@@ -65,11 +65,7 @@ void GameMaster::updatePlaying(unsigned long now) {
 		static_cast<int>(Config::POWER_TO_WIN));
 	oled_.render(buf);
 
-	if (messageActive_ && now - lastMessageDisplayed_ >= MESSAGE_LIFETIME) {
-		lcd_.setLine(0, "");
-		lcd_.update();
-		messageActive_ = false;
-	}
+	updateNotification(now);
 
 	if (one_.wasPressed()) {
 		const FlashResult flashExitCode = flashBeacon_.activate(now);
@@ -93,6 +89,14 @@ void GameMaster::notify(const char* message, unsigned long now) {
 	lcd_.update();
 	messageActive_ = true;
 	lastMessageDisplayed_ = now;
+}
+
+void GameMaster::updateNotification(unsigned long now) {
+	if (messageActive_ && now - lastMessageDisplayed_ >= MESSAGE_LIFETIME) {
+		lcd_.setLine(0, "");
+		lcd_.update();
+		messageActive_ = false;
+	}
 }
 
 void GameMaster::clearEverything() {
