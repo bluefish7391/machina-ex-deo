@@ -35,7 +35,7 @@ private:
 	GameState state_ = GameState::Title;
 	Ending ending_;
 
-	unsigned long MESSAGE_LIFETIME = 4000;
+	static constexpr unsigned long MESSAGE_LIFETIME = 4000;
 	const char INSUFFICIENT_POWER_MSG[16] = "NEED MORE POWER";
 	const char FLASH_COOLDOWN_MSG[16] = "FLASH COOLDOWN";
 	const char FLASH_SUCCESS_MSG[16] = "FLASH SUCCESS";
