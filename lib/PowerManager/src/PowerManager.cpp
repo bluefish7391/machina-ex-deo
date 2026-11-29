@@ -1,6 +1,5 @@
 #include <config.h>
 #include <PowerManager.h>
-#include <OLED.h>
 
 PowerManager::PowerManager(QTEManager& qteManager) : qteManager_{qteManager} {}
 
@@ -23,11 +22,9 @@ void PowerManager::runPassivePowerGen(unsigned long now) {
 
 void PowerManager::runQTE(unsigned long now) {
 	qteManager_.update(now);
-	if (qteManager_.QTEActive()) {
-		return;
+	if (qteManager_.checkQTECompletion()) {
+		incrementPower(Config::QTE_REWARD);
 	}
-
-	incrementPower(qteManager_.collectPower());
 }
 
 void PowerManager::incrementPower(uint8_t amount) {

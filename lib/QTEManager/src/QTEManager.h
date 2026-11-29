@@ -17,7 +17,7 @@ public:
 	void begin(unsigned long now);
 	void update(unsigned long now);
 	bool QTEActive();
-	uint8_t collectPower();
+	bool checkQTECompletion();
 
 private:
 	LCD& lcd_;
@@ -40,7 +40,7 @@ private:
 	bool onTarget_ = false;
 	bool tapped_ = false;
 	bool qteCurrentlySuccessful_ = true;
-	uint8_t powerToCollect_ = 0;
+	bool qteCompletedSinceLastCheck_ = false;
 
 	void startQTE(unsigned long now);
 	void updateQTE(unsigned long now);

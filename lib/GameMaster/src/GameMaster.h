@@ -30,8 +30,8 @@ private:
 	
 	QTEManager qteManager_{lcd_, space_};
 	PowerManager powerManager_;
-	LED flashLed_{Pins::FLASH_LED};
-	FlashBeacon flashBeacon_{flashLed_, powerManager_};
+	LED flashLED_{Pins::FLASH_LED};
+	FlashBeacon flashBeacon_{flashLED_, powerManager_};
 
 	GameState state_ = GameState::Title;
 	Ending ending_;

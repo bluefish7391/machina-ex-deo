@@ -85,7 +85,7 @@ void QTEManager::updateQTE(unsigned long now) {
 void QTEManager::endQTE() {
 	lcd_.clearLine(1);
 	if (qteCurrentlySuccessful_) {
-		powerToCollect_ = Config::QTE_REWARD;
+		qteCompletedSinceLastCheck_ = true;
 	}
 }
 
@@ -93,10 +93,13 @@ bool QTEManager::QTEActive() {
 	return state_ == QTEManagerState::Active;
 }
 
-uint8_t QTEManager::collectPower() {
-	uint8_t power = powerToCollect_;
-	powerToCollect_ = 0;
-	return power;
+bool QTEManager::checkQTECompletion() {
+	if (qteCompletedSinceLastCheck_) {
+		qteCompletedSinceLastCheck_ = false;
+		return true;
+	} else {
+		return false;
+	}
 }
 
 void QTEManager::setQTEBar() {
