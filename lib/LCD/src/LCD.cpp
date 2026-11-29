@@ -42,8 +42,9 @@ void LCD::update(unsigned long now) {
 }
 
 void LCD::notify(const char* message, unsigned long now) {
-	setLine(0, message);
+	setLine(NOTIFICATION_ROW, message);
 	notificationActive_ = true;
+	lastNotificationDisplayed_ = now;
 }
 
 void LCD::clearLine(uint8_t lineNum) {
