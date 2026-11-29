@@ -12,6 +12,7 @@ GameMaster::GameMaster() :
 
 void GameMaster::begin() {
 	space_.begin();
+	one_.begin();
 
 	lcd_.begin();
 	oled_.begin();
@@ -23,6 +24,7 @@ void GameMaster::begin() {
 
 void GameMaster::update(unsigned long now) {
 	space_.update(now);
+	one_.update(now);
 
 	switch (state_) {
 		case GameState::Title: updateTitle(now); break;
@@ -30,10 +32,6 @@ void GameMaster::update(unsigned long now) {
 		case GameState::Won: updateWon(now); break;
 	}
 }
-
-//===============================================
-// Game state specific update methods
-//===============================================
 
 void GameMaster::updateTitle(unsigned long now) {
 	if (space_.wasPressed()) {
@@ -62,10 +60,32 @@ void GameMaster::updatePlaying(unsigned long now) {
 
 	uint8_t power = powerManager_.getPower();
 	char buf[OLED::MSG_LEN];
-	snprintf(buf, OLED::MSG_LEN, "Power:%u/%u", power, Config::POWER_TO_WIN);
+	snprintf(buf, OLED::MSG_LEN, "Power:%u/%u",
+		static_cast<int>(power), 
+		static_cast<int>(Config::POWER_TO_WIN));
 	oled_.render(buf);
 
-	// All prototype updates, input handling, outputs, etc. go here
+	if (messageActive_ && now - lastMessageDisplayed_ >= MESSAGE_LIFETIME) {
+		lcd_.setLine(0, "");
+		lcd_.update();
+
+		messageActive_ = false;
+	}
+
+	if (one_.wasPressed()) {
+		const FlashResult flashExitCode = flashBeacon_.activate(now);
+		lcd_.setLine(0,
+			flashExitCode == FlashResult::Success ? FLASH_SUCCESS_MSG
+			: flashExitCode == FlashResult::NoPower ? INSUFFICIENT_POWER_MSG
+			: flashExitCode == FlashResult::OnCooldown ? FLASH_COOLDOWN_MSG
+			: "ERR: FLASH_MSG"
+		);
+		lcd_.update();
+
+		messageActive_ = true;
+		lastMessageDisplayed_ = now;
+	}
+	flashBeacon_.update(now);
 }
 
 void GameMaster::updateWon(unsigned long now) {
@@ -73,6 +93,8 @@ void GameMaster::updateWon(unsigned long now) {
 }
 
 void GameMaster::clearEverything() {
+	messageActive_ = false;
+
 	lcd_.clear();
 	oled_.clear();
 }
