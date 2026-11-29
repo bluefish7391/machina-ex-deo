@@ -36,6 +36,7 @@ void GameMaster::update(unsigned long now) {
 void GameMaster::updateTitle(unsigned long now) {
 	if (space_.wasPressed()) {
 		if (!oled_.getInitialized()) {
+			lcd_.setLine(1, "OLED start fail");
 			return;
 		}
 
