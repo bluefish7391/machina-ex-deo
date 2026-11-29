@@ -1,3 +1,4 @@
+#pragma once
 #include <pins.h>
 #include <Button.h>
 #include <PowerManager.h>

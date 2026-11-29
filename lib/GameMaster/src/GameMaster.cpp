@@ -95,6 +95,7 @@ void GameMaster::updateWon(unsigned long now) {
 void GameMaster::clearEverything() {
 	messageActive_ = false;
 
+	flashBeacon_.reset();
 	lcd_.clear();
 	oled_.clear();
 }

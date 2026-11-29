@@ -16,6 +16,10 @@ void LED::maxBrightness() {
 	setBrightness(MAX_BRIGHTNESS);
 }
 
+void LED::turnOff() {
+	setBrightness(0);
+}
+
 void LED::setBrightness(uint8_t brightness) {
 	brightness_ = brightness;
 	analogWrite(pin_, brightness);

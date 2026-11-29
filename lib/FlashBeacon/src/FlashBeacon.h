@@ -1,4 +1,5 @@
 
+#pragma once
 #include <Arduino.h>
 #include <LED.h>
 #include <PowerManager.h>
@@ -11,6 +12,7 @@ public:
 		: led_(led), powerManager_(powerManager) {}
 	FlashResult activate(unsigned long now);
 	void update(unsigned long now);
+	void reset();
 
 private:
 	LED& led_;
