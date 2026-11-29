@@ -71,8 +71,9 @@ void GameMaster::updatePlaying(unsigned long now) {
 
 	if (messageActive_ && now - lastMessageDisplayed_ >= MESSAGE_LIFETIME) {
 		lcd_.setLine(0, "");
-		messageActive_ = false;
 		lcd_.update();
+
+		messageActive_ = false;
 	}
 
 	if (one_.wasPressed()) {
@@ -83,10 +84,11 @@ void GameMaster::updatePlaying(unsigned long now) {
 			: FLASH_SUCCESS_MSG
 		);
 		lcd_.update();
+
 		messageActive_ = true;
 		lastMessageDisplayed_ = now;
 	}
-	else flashBeacon_.update(now);
+	flashBeacon_.update(now);
 }
 
 void GameMaster::updateWon(unsigned long now) {
