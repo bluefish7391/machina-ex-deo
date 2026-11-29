@@ -68,28 +68,31 @@ void GameMaster::updatePlaying(unsigned long now) {
 	if (messageActive_ && now - lastMessageDisplayed_ >= MESSAGE_LIFETIME) {
 		lcd_.setLine(0, "");
 		lcd_.update();
-
 		messageActive_ = false;
 	}
 
 	if (one_.wasPressed()) {
 		const FlashResult flashExitCode = flashBeacon_.activate(now);
-		lcd_.setLine(0,
+		const char* message = (
 			flashExitCode == FlashResult::Success ? FLASH_SUCCESS_MSG
 			: flashExitCode == FlashResult::NoPower ? INSUFFICIENT_POWER_MSG
 			: flashExitCode == FlashResult::OnCooldown ? FLASH_COOLDOWN_MSG
 			: "ERR: FLASH_MSG"
 		);
-		lcd_.update();
-
-		messageActive_ = true;
-		lastMessageDisplayed_ = now;
+		notify(message, now);
 	}
 	flashBeacon_.update(now);
 }
 
 void GameMaster::updateWon(unsigned long now) {
 	ending_.update(now);
+}
+
+void GameMaster::notify(const char* message, unsigned long now) {
+	lcd_.setLine(0, message);
+	lcd_.update();
+	messageActive_ = true;
+	lastMessageDisplayed_ = now;
 }
 
 void GameMaster::clearEverything() {
