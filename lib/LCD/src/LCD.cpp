@@ -12,7 +12,7 @@ void LCD::begin() {
 }
 
 void LCD::setLine(uint8_t lineNum, const char* line) {
-	if (lineNum == 0) notificationActive_ = false;
+	if (lineNum == NOTIFICATION_ROW) notificationActive_ = false;
 
 	char padded[COLS + 1];
 	memset(padded, ' ', COLS);
@@ -26,7 +26,7 @@ void LCD::setLine(uint8_t lineNum, const char* line) {
 void LCD::update(unsigned long now) {
 	if (notificationActive_ 
 		&& now - lastNotificationDisplayed_ >= NOTIFICATION_LIFETIME) {
-		setLine(0, "");
+		setLine(NOTIFICATION_ROW, "");
 		notificationActive_ = false;
 	}
 
@@ -47,7 +47,7 @@ void LCD::notify(const char* message, unsigned long now) {
 }
 
 void LCD::clearLine(uint8_t lineNum) {
-	if (lineNum == 0) notificationActive_ = false;
+	if (lineNum == NOTIFICATION_ROW) notificationActive_ = false;
 	setLine(lineNum, "");
 }
 

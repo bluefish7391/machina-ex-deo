@@ -24,8 +24,8 @@ private:
 	char currentMessage_[ROWS][COLS + 1] = {};
 	char buffer_[ROWS][COLS + 1] = {};
 	
-	// Notifications use the top row
 	bool notificationActive_ = false;
 	unsigned long lastNotificationDisplayed_ = 0;
 	static constexpr unsigned long NOTIFICATION_LIFETIME = 4000;
+	static constexpr uint8_t NOTIFICATION_ROW = 0;
 };
