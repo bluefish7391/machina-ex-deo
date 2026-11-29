@@ -10,7 +10,7 @@ class OLED {
 public:
 	OLED();
 	void begin();
-	const bool getInitialized() { return initialized_; }
+	bool getInitialized() const { return initialized_; }
 	void setTextSize(uint8_t size);
 	void render(const char* message);
 	void clear();
