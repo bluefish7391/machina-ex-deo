@@ -4,7 +4,8 @@
 
 class LED {
 public:
-	LED(uint8_t pin);
+	LED(uint8_t pin) : pin_(pin), brightness_(0) {}
+	void begin();
 	void dim();
 	void maxBrightness();
 	void turnOff();
