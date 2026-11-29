@@ -28,7 +28,8 @@ namespace Config {
 	constexpr unsigned long FLASH_COOLDOWN_MS = 15000;
 
 	//===============================================
-	//Ending
+	//Text Displays
 	//===============================================
+	constexpr unsigned long DEFAULT_NOTIFICATION_LIFETIME = 4000;
 	constexpr unsigned long ENDING_UPDATE_INTERVAL_MS = 4000;
 }

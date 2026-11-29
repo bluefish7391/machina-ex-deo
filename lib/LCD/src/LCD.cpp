@@ -1,5 +1,6 @@
 #include <LCD.h>
 #include <pins.h>
+#include <config.h>
 
 LCD::LCD(uint8_t rs, uint8_t en, uint8_t d4,
 		uint8_t d5, uint8_t d6, uint8_t d7) 
@@ -42,7 +43,7 @@ void LCD::update(unsigned long now) {
 }
 
 void LCD::notify(const char* message, unsigned long now) { 
-	notify(message, now, DEFAULT_NOTIFICATION_LIFETIME); 
+	notify(message, now, Config::DEFAULT_NOTIFICATION_LIFETIME); 
 }
 void LCD::notify(const char* message, unsigned long now, unsigned long lifetime) {
 	setLine(NOTIFICATION_ROW, message);

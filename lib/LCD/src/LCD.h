@@ -27,7 +27,6 @@ private:
 	
 	bool notificationActive_ = false;
 	static constexpr uint8_t NOTIFICATION_ROW = 0;
-	static constexpr unsigned long DEFAULT_NOTIFICATION_LIFETIME = 4000;
 	unsigned long lastNotificationDisplayed_ = 0;
 	unsigned long notificationLifetime_ = 0;
 };
