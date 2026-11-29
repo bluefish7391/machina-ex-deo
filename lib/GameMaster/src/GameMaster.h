@@ -4,6 +4,7 @@
 #include <OLED.h>
 #include <LCD.h>
 #include <QTEManager.h>
+#include <LED.h>
 #include <FlashBeacon.h>
 #include <Ending.h>
 
@@ -28,7 +29,8 @@ private:
 	
 	QTEManager qteManager_{lcd_, space_};
 	PowerManager powerManager_;
-	FlashBeacon flashBeacon_{Pins::FLASH_LED, powerManager_};
+	LED flashLed_{Pins::FLASH_LED};
+	FlashBeacon flashBeacon_{flashLed_, powerManager_};
 
 	GameState state_ = GameState::Title;
 	Ending ending_;
