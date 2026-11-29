@@ -43,6 +43,10 @@ void LCD::notify(const char* message, unsigned long now) {
 	setLine(0, message);
 }
 
+void LCD::clearLine(uint8_t lineNum) {
+	setLine(lineNum, "");
+}
+
 void LCD::clear() {
 	for (uint8_t i = 0; i < HardwareSpecs::LCD_HEIGHT; i++) {
 		setLine(i, "");

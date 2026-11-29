@@ -11,6 +11,7 @@ public:
 	void setLine(uint8_t lineNum, const char* line);
 	void update(unsigned long now);
 	void notify(const char* message, unsigned long now);
+	void clearLine(uint8_t lineNum);
 	void clear();
 	
 	static constexpr uint8_t COLS = HardwareSpecs::LCD_WIDTH;
