@@ -35,6 +35,13 @@ private:
 	GameState state_ = GameState::Title;
 	Ending ending_;
 
+	unsigned long MESSAGE_LIFETIME = 4000;
+	const char INSUFFICIENT_POWER_MSG[16] = "NEED MORE POWER";
+	const char FLASH_COOLDOWN_MSG[16] = "FLASH COOLDOWN";
+	const char FLASH_SUCCESS_MSG[16] = "FLASH SUCCESS";
+	bool messageActive_ = false;
+	unsigned long lastMessageDisplayed_ = 0;
+
 	void updateTitle(unsigned long now);
 	void updatePlaying(unsigned long now);
 	void updateWon(unsigned long now);

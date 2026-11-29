@@ -69,7 +69,23 @@ void GameMaster::updatePlaying(unsigned long now) {
 		static_cast<int>(Config::POWER_TO_WIN));
 	oled_.render(buf);
 
-	if (one_.wasPressed()) flashBeacon_.activate(now);
+	if (messageActive_ && now - lastMessageDisplayed_ >= MESSAGE_LIFETIME) {
+		lcd_.setLine(0, "");
+		messageActive_ = false;
+		lcd_.update();
+	}
+
+	if (one_.wasPressed()) {
+		const uint8_t flashExitCode = flashBeacon_.activate(now);
+		lcd_.setLine(0,
+			flashExitCode == 1 ? INSUFFICIENT_POWER_MSG
+			: flashExitCode == 2 ? FLASH_COOLDOWN_MSG
+			: FLASH_SUCCESS_MSG
+		);
+		lcd_.update();
+		messageActive_ = true;
+		lastMessageDisplayed_ = now;
+	}
 	else flashBeacon_.update(now);
 }
 
