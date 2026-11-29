@@ -16,7 +16,7 @@ void PowerManager::update(unsigned long now) {
 
 void PowerManager::runPassivePowerGen(unsigned long now) {
 	if (now - lastPassivePowerGen_ >= Config::PASSIVE_POWER_GEN_MS) {
-		adjustPower(Config::PASSIVE_POWER_GEN_REWARD);
+		incrementPower(Config::PASSIVE_POWER_GEN_REWARD);
 		lastPassivePowerGen_ = now;
 	}
 }
@@ -27,10 +27,16 @@ void PowerManager::runQTE(unsigned long now) {
 		return;
 	}
 
-	adjustPower(qteManager_.collectPower());
+	incrementPower(qteManager_.collectPower());
 }
 
-void PowerManager::adjustPower(int8_t amount) {
-	power_ += amount;
-	power_ = min(Config::POWER_TO_WIN, max(power_, 0));
+void PowerManager::incrementPower(int8_t amount) {
+	power_ = min(Config::POWER_TO_WIN, power_ + amount);
+}
+
+bool PowerManager::trySpend(int8_t amount) {
+	if (amount > power_) return false;
+	
+	power_ -= amount;
+	return true;
 }
