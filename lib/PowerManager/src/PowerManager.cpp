@@ -30,13 +30,13 @@ void PowerManager::runQTE(unsigned long now) {
 	incrementPower(qteManager_.collectPower());
 }
 
-void PowerManager::incrementPower(int8_t amount) {
+void PowerManager::incrementPower(uint8_t amount) {
 	power_ = min(Config::POWER_TO_WIN, power_ + amount);
 }
 
-bool PowerManager::trySpend(int8_t amount) {
+bool PowerManager::trySpend(uint8_t amount) {
 	if (amount > power_) return false;
-	
+
 	power_ -= amount;
 	return true;
 }
