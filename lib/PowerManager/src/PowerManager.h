@@ -12,7 +12,7 @@ public:
 	PowerManager(QTEManager& qteManager);
 	void begin(unsigned long now);
 	void update(unsigned long now);
-	void changePower(uint8_t amount);
+	void adjustPower(int8_t amount);
 	uint8_t getPower() { return power_; };
 
 private:
