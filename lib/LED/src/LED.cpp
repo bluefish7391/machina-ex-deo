@@ -24,7 +24,3 @@ void LED::setBrightness(uint8_t brightness) {
 	brightness_ = brightness;
 	analogWrite(pin_, brightness);
 }
-
-uint8_t LED::getBrightness() {
-	return brightness_;
-}
