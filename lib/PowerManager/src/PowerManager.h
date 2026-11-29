@@ -4,7 +4,6 @@
 #include <config.h>
 #include <QTEManager.h>
 
-class OLED;
 class QTEManager;
 
 class PowerManager {

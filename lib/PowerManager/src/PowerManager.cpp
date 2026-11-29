@@ -1,6 +1,5 @@
 #include <config.h>
 #include <PowerManager.h>
-#include <OLED.h>
 
 PowerManager::PowerManager(QTEManager& qteManager) : qteManager_{qteManager} {}
 
