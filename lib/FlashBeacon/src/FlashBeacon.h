@@ -1,4 +1,5 @@
 
+#pragma once
 #include <Arduino.h>
 #include <LED.h>
 #include <PowerManager.h>
