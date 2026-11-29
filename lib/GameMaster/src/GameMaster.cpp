@@ -73,7 +73,7 @@ void GameMaster::updatePlaying(unsigned long now) {
 	}
 
 	if (one_.wasPressed()) {
-		const uint8_t flashExitCode = flashBeacon_.activate(now);
+		const FlashResult flashExitCode = flashBeacon_.activate(now);
 		lcd_.setLine(0,
 			flashExitCode == FlashResult::Success ? FLASH_SUCCESS_MSG
 			: flashExitCode == FlashResult::NoPower ? INSUFFICIENT_POWER_MSG
