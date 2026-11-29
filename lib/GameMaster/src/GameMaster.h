@@ -43,7 +43,5 @@ private:
 	void updateTitle(unsigned long now);
 	void updatePlaying(unsigned long now);
 	void updateWon(unsigned long now);
-	void notify(const char* message, unsigned long now);
-	void updateNotification(unsigned long now);
 	void clearEverything();
 };

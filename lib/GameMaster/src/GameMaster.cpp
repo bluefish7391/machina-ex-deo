@@ -65,8 +65,6 @@ void GameMaster::updatePlaying(unsigned long now) {
 		static_cast<int>(Config::POWER_TO_WIN));
 	oled_.render(buf);
 
-	updateNotification(now);
-
 	if (one_.wasPressed()) {
 		const char* msg = nullptr;
 		switch (flashBeacon_.activate(now)) {
@@ -74,9 +72,11 @@ void GameMaster::updatePlaying(unsigned long now) {
 			case FlashResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
 			case FlashResult::OnCooldown: msg = FLASH_COOLDOWN_MSG; break;
 		}
-		notify(msg, now);
+		lcd_.notify(msg, now);
 	}
 	flashBeacon_.update(now);
+
+	lcd_.update(now);
 }
 
 void GameMaster::updateWon(unsigned long now) {
