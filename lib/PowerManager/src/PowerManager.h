@@ -20,7 +20,7 @@ private:
 	void runPassivePowerGen(unsigned long now);
 	void runQTE(unsigned long now);
 
-	int8_t power_ = Config::POWER_START;
+	uint8_t power_ = Config::POWER_START;
 	unsigned long lastPassivePowerGen_ = 0;
 
 	QTEManager& qteManager_;
