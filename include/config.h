@@ -23,8 +23,12 @@ namespace Config {
 	constexpr unsigned long QTE_FOCUS_MOVE_MS = 200;
 
 	//===============================================
+	//Deterrence
+	//===============================================
+	constexpr unsigned long FLASH_COOLDOWN_MS = 15000;
+
+	//===============================================
 	//Ending
 	//===============================================
-
 	constexpr unsigned long ENDING_UPDATE_INTERVAL_MS = 4000;
 }
