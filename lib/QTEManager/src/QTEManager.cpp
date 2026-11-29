@@ -62,6 +62,7 @@ void QTEManager::updateQTE(unsigned long now) {
 	}
 
 	if (now - lastQTEUpdate_ >= Config::QTE_FOCUS_MOVE_MS) {
+		lastQTEUpdate_ = now;
 		if (tapped_ != onTarget_) {
 			QTEBar_[currentBarIdx_] = MISS_CHAR;
 			qteCurrentlySuccessful_ = false;
