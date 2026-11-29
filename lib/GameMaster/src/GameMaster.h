@@ -43,5 +43,5 @@ private:
 	void updateTitle(unsigned long now);
 	void updatePlaying(unsigned long now);
 	void updateWon(unsigned long now);
-	void clearEverything();
+	void clearEverything(unsigned long now);
 };

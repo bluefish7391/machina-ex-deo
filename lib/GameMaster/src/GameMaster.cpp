@@ -42,7 +42,7 @@ void GameMaster::updateTitle(unsigned long now) {
 		randomSeed(micros() ^ analogRead(Pins::RANDOM_SOURCE));
 
 		state_ = GameState::Playing;
-		clearEverything();
+		clearEverything(now);
 
 		powerManager_.begin(now);
 		qteManager_.begin(now);
@@ -53,7 +53,7 @@ void GameMaster::updatePlaying(unsigned long now) {
 	powerManager_.update(now);
 	if (powerManager_.getPower() >= Config::POWER_TO_WIN) {
 		state_ = GameState::Won;
-		clearEverything();
+		clearEverything(now);
 		ending_.startEnding(EndingType::Win, now);
 		return;
 	}
@@ -83,8 +83,9 @@ void GameMaster::updateWon(unsigned long now) {
 	ending_.update(now);
 }
 
-void GameMaster::clearEverything() {
+void GameMaster::clearEverything(unsigned long now) {
 	flashBeacon_.reset();
 	lcd_.clear();
+	lcd_.update(now);
 	oled_.clear();
 }
