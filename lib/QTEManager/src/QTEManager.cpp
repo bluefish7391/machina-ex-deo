@@ -51,7 +51,7 @@ void QTEManager::startQTE(unsigned long now) {
 	QTEBar_[currentBarIdx_] = FOCUS_CHAR;
 	qteCurrentlySuccessful_ = true;
 
-	lcd_.setLine(0, "TAP # ON EACH *");
+	lcd_.notify("TAP # ON EACH *", now, 1500);
 	lcd_.setLine(1, QTEBar_);
 }
 
@@ -83,7 +83,7 @@ void QTEManager::updateQTE(unsigned long now) {
 }
 
 void QTEManager::endQTE() {
-	lcd_.clear();
+	lcd_.clearLine(1);
 	if (qteCurrentlySuccessful_) {
 		powerToCollect_ = Config::QTE_REWARD;
 	}
