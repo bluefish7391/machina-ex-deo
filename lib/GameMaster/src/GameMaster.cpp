@@ -19,7 +19,7 @@ void GameMaster::begin() {
 
 	lcd_.setLine(0, " MACHINA EX DEO ");
 	lcd_.setLine(1, "TAP [#] TO BEGIN");
-	lcd_.update();
+	lcd_.update(millis());
 }
 
 void GameMaster::update(unsigned long now) {
@@ -42,7 +42,7 @@ void GameMaster::updateTitle(unsigned long now) {
 		randomSeed(micros() ^ analogRead(Pins::RANDOM_SOURCE));
 
 		state_ = GameState::Playing;
-		clearEverything();
+		clearEverything(now);
 
 		powerManager_.begin(now);
 		qteManager_.begin(now);
@@ -53,49 +53,39 @@ void GameMaster::updatePlaying(unsigned long now) {
 	powerManager_.update(now);
 	if (powerManager_.getPower() >= Config::POWER_TO_WIN) {
 		state_ = GameState::Won;
-		clearEverything();
+		clearEverything(now);
 		ending_.startEnding(EndingType::Win, now);
 		return;
 	}
 
 	uint8_t power = powerManager_.getPower();
 	char buf[OLED::MSG_LEN];
-	snprintf(buf, OLED::MSG_LEN, "Power:%u/%u",
+	snprintf(buf, OLED::MSG_LEN, "Power:\n%d/%d",
 		static_cast<int>(power), 
 		static_cast<int>(Config::POWER_TO_WIN));
 	oled_.render(buf);
 
-	if (messageActive_ && now - lastMessageDisplayed_ >= MESSAGE_LIFETIME) {
-		lcd_.setLine(0, "");
-		lcd_.update();
-
-		messageActive_ = false;
-	}
-
 	if (one_.wasPressed()) {
-		const FlashResult flashExitCode = flashBeacon_.activate(now);
-		lcd_.setLine(0,
-			flashExitCode == FlashResult::Success ? FLASH_SUCCESS_MSG
-			: flashExitCode == FlashResult::NoPower ? INSUFFICIENT_POWER_MSG
-			: flashExitCode == FlashResult::OnCooldown ? FLASH_COOLDOWN_MSG
-			: "ERR: FLASH_MSG"
-		);
-		lcd_.update();
-
-		messageActive_ = true;
-		lastMessageDisplayed_ = now;
+		const char* msg = nullptr;
+		switch (flashBeacon_.activate(now)) {
+			case FlashResult::Success: msg = FLASH_SUCCESS_MSG; break;
+			case FlashResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
+			case FlashResult::OnCooldown: msg = FLASH_COOLDOWN_MSG; break;
+		}
+		lcd_.notify(msg, now);
 	}
 	flashBeacon_.update(now);
+
+	lcd_.update(now);
 }
 
 void GameMaster::updateWon(unsigned long now) {
 	ending_.update(now);
 }
 
-void GameMaster::clearEverything() {
-	messageActive_ = false;
-
+void GameMaster::clearEverything(unsigned long now) {
 	flashBeacon_.reset();
 	lcd_.clear();
+	lcd_.update(now);
 	oled_.clear();
 }

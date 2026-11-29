@@ -2,8 +2,8 @@
 #include <Arduino.h>
 #include <LED.h>
 
-LED::LED(uint8_t pin) : pin_(pin), brightness_(0) {
-    pinMode(pin_, OUTPUT);
+void LED::begin() {
+	pinMode(pin_, OUTPUT);
     analogWrite(pin_, 0);
 }
 
@@ -23,8 +23,4 @@ void LED::turnOff() {
 void LED::setBrightness(uint8_t brightness) {
 	brightness_ = brightness;
 	analogWrite(pin_, brightness);
-}
-
-uint8_t LED::getBrightness() {
-	return brightness_;
 }

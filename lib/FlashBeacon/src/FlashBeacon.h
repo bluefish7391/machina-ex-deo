@@ -4,7 +4,7 @@
 #include <LED.h>
 #include <PowerManager.h>
 
-enum FlashResult : uint8_t { Success, NoPower, OnCooldown };
+enum class FlashResult : uint8_t { Success, NoPower, OnCooldown };
 
 class FlashBeacon {
 public:
