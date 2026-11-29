@@ -53,7 +53,6 @@ void QTEManager::startQTE(unsigned long now) {
 
 	lcd_.setLine(0, "TAP # ON EACH *");
 	lcd_.setLine(1, QTEBar_);
-	lcd_.update();
 }
 
 void QTEManager::updateQTE(unsigned long now) {
@@ -80,7 +79,6 @@ void QTEManager::updateQTE(unsigned long now) {
 		}
 
 		lcd_.setLine(1, QTEBar_);
-		lcd_.update();
 	}
 }
 
