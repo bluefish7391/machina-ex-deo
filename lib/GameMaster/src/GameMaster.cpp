@@ -33,10 +33,6 @@ void GameMaster::update(unsigned long now) {
 	}
 }
 
-//===============================================
-// Game state specific update methods
-//===============================================
-
 void GameMaster::updateTitle(unsigned long now) {
 	if (space_.wasPressed()) {
 		if (!oled_.getInitialized()) {
