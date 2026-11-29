@@ -51,7 +51,7 @@ void QTEManager::startQTE(unsigned long now) {
 	QTEBar_[currentBarIdx_] = FOCUS_CHAR;
 	qteCurrentlySuccessful_ = true;
 
-	lcd_.notify("TAP # ON EACH *", now, 1500);
+	lcd_.notify("TAP # ON EACH *", now, QTE_HINT_LIFETIME);
 	lcd_.setLine(1, QTEBar_);
 }
 
