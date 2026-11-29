@@ -21,7 +21,13 @@ void LCD::setLine(uint8_t lineNum, const char* line) {
 	strncpy(buffer_[lineNum], padded, COLS + 1);
 }
 
-void LCD::update() {
+void LCD::update(unsigned long now) {
+	if (notificationActive_ 
+		&& now - lastNotificationDisplayed_ >= NOTIFICATION_LIFETIME) {
+		setLine(0, "");
+		notificationActive_ = false;
+	}
+
 	for (uint8_t i = 0; i < ROWS; i++) {
 		if (strcmp(currentMessage_[i], buffer_[i]) != 0) {
 			strncpy(currentMessage_[i], buffer_[i], COLS + 1);
@@ -33,9 +39,12 @@ void LCD::update() {
 	lcd_.display();
 }
 
+void LCD::notify(const char* message, unsigned long now) {
+	setLine(0, message);
+}
+
 void LCD::clear() {
 	for (uint8_t i = 0; i < HardwareSpecs::LCD_HEIGHT; i++) {
 		setLine(i, "");
 	}
-	update();
 }

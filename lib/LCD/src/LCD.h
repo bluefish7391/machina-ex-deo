@@ -9,7 +9,8 @@ public:
 		uint8_t d5, uint8_t d6, uint8_t d7);
 	void begin();
 	void setLine(uint8_t lineNum, const char* line);
-	void update();
+	void update(unsigned long now);
+	void notify(const char* message, unsigned long now);
 	void clear();
 	
 	static constexpr uint8_t COLS = HardwareSpecs::LCD_WIDTH;
@@ -19,4 +20,9 @@ private:
 	LiquidCrystal lcd_;
 	char currentMessage_[ROWS][COLS + 1] = {};
 	char buffer_[ROWS][COLS + 1] = {};
+	
+	// Notifications use the top row
+	bool notificationActive_ = false;
+	unsigned long lastNotificationDisplayed_ = 0;
+	static constexpr unsigned long NOTIFICATION_LIFETIME = 4000;
 };

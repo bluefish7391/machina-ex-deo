@@ -19,7 +19,7 @@ void GameMaster::begin() {
 
 	lcd_.setLine(0, " MACHINA EX DEO ");
 	lcd_.setLine(1, "TAP [#] TO BEGIN");
-	lcd_.update();
+	lcd_.update(millis());
 }
 
 void GameMaster::update(unsigned long now) {
@@ -83,24 +83,7 @@ void GameMaster::updateWon(unsigned long now) {
 	ending_.update(now);
 }
 
-void GameMaster::notify(const char* message, unsigned long now) {
-	lcd_.setLine(0, message);
-	lcd_.update();
-	messageActive_ = true;
-	lastMessageDisplayed_ = now;
-}
-
-void GameMaster::updateNotification(unsigned long now) {
-	if (messageActive_ && now - lastMessageDisplayed_ >= MESSAGE_LIFETIME) {
-		lcd_.setLine(0, "");
-		lcd_.update();
-		messageActive_ = false;
-	}
-}
-
 void GameMaster::clearEverything() {
-	messageActive_ = false;
-
 	flashBeacon_.reset();
 	lcd_.clear();
 	oled_.clear();
