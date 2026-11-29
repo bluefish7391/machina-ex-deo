@@ -12,6 +12,8 @@ void LCD::begin() {
 }
 
 void LCD::setLine(uint8_t lineNum, const char* line) {
+	if (lineNum == 0) notificationActive_ = false;
+
 	char padded[COLS + 1];
 	memset(padded, ' ', COLS);
 	padded[COLS] = '\0';
@@ -41,14 +43,16 @@ void LCD::update(unsigned long now) {
 
 void LCD::notify(const char* message, unsigned long now) {
 	setLine(0, message);
+	notificationActive_ = true;
 }
 
 void LCD::clearLine(uint8_t lineNum) {
+	if (lineNum == 0) notificationActive_ = false;
 	setLine(lineNum, "");
 }
 
 void LCD::clear() {
 	for (uint8_t i = 0; i < HardwareSpecs::LCD_HEIGHT; i++) {
-		setLine(i, "");
+		clearLine(i);
 	}
 }

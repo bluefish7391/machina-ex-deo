@@ -8,10 +8,12 @@ public:
 	LCD(uint8_t rs, uint8_t en, uint8_t d4,
 		uint8_t d5, uint8_t d6, uint8_t d7);
 	void begin();
-	void setLine(uint8_t lineNum, const char* line);
-	void update(unsigned long now);
+
 	void notify(const char* message, unsigned long now);
+	void setLine(uint8_t lineNum, const char* line);
 	void clearLine(uint8_t lineNum);
+	
+	void update(unsigned long now);
 	void clear();
 	
 	static constexpr uint8_t COLS = HardwareSpecs::LCD_WIDTH;
