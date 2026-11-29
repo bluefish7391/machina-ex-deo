@@ -79,9 +79,10 @@ void GameMaster::updatePlaying(unsigned long now) {
 	if (one_.wasPressed()) {
 		const uint8_t flashExitCode = flashBeacon_.activate(now);
 		lcd_.setLine(0,
-			flashExitCode == 1 ? INSUFFICIENT_POWER_MSG
-			: flashExitCode == 2 ? FLASH_COOLDOWN_MSG
-			: FLASH_SUCCESS_MSG
+			flashExitCode == FlashResult::Success ? FLASH_SUCCESS_MSG
+			: flashExitCode == FlashResult::NoPower ? INSUFFICIENT_POWER_MSG
+			: flashExitCode == FlashResult::OnCooldown ? FLASH_COOLDOWN_MSG
+			: "ERR: FLASH_MSG"
 		);
 		lcd_.update();
 

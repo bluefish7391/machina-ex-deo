@@ -2,9 +2,9 @@
 #include <config.h>
 #include <FlashBeacon.h>
 
-uint8_t FlashBeacon::activate(unsigned long now) {
-    if (now - lastUse_ < Config::FLASH_COOLDOWN_MS) return 1;
-    if (powerManager_.getPower() < Config::POWER_COST_FLASH) return 2;
+FlashResult FlashBeacon::activate(unsigned long now) {
+    if (now - lastUse_ < Config::FLASH_COOLDOWN_MS) return OnCooldown;
+    if (powerManager_.getPower() < Config::POWER_COST_FLASH) return NoPower;
 
     powerManager_.adjustPower(
         static_cast<int8_t>(-Config::POWER_COST_FLASH));
@@ -13,7 +13,7 @@ uint8_t FlashBeacon::activate(unsigned long now) {
     lastDim_ = now;
     active_ = true;
     led_.setBrightness(160);
-    return 0;
+    return Success;
 }
 
 void FlashBeacon::update(unsigned long now) {
