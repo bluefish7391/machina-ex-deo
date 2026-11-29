@@ -4,9 +4,7 @@
 
 FlashResult FlashBeacon::activate(unsigned long now) {
     if (now - lastUse_ < Config::FLASH_COOLDOWN_MS) return FlashResult::OnCooldown;
-    if (powerManager_.getPower() < Config::POWER_COST_FLASH) return FlashResult::NoPower;
-
-    powerManager_.trySpend(Config::POWER_COST_FLASH);
+    if (!powerManager_.trySpend(Config::POWER_COST_FLASH)) return FlashResult::NoPower;
 
     lastUse_ = now;
     lastDim_ = now;
