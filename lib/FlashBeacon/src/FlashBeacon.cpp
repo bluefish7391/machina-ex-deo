@@ -30,3 +30,8 @@ void FlashBeacon::update(unsigned long now) {
         active_ = false;
     }
 }
+
+void FlashBeacon::reset() {
+	active_ = false;
+	led_.turnOff();
+}

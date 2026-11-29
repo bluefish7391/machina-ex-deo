@@ -7,6 +7,7 @@ public:
 	LED(uint8_t pin);
 	void dim();
 	void maxBrightness();
+	void turnOff();
 	void setBrightness(uint8_t brightness); 
 	uint8_t getBrightness();
 
