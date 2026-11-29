@@ -48,7 +48,6 @@ void LCD::notify(const char* message, unsigned long now) {
 }
 
 void LCD::clearLine(uint8_t lineNum) {
-	if (lineNum == NOTIFICATION_ROW) notificationActive_ = false;
 	setLine(lineNum, "");
 }
 
