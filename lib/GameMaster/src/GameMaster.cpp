@@ -62,7 +62,9 @@ void GameMaster::updatePlaying(unsigned long now) {
 
 	uint8_t power = powerManager_.getPower();
 	char buf[OLED::MSG_LEN];
-	snprintf(buf, OLED::MSG_LEN, "Power:%u/%u", power, Config::POWER_TO_WIN);
+	snprintf(buf, OLED::MSG_LEN, "Power:%u/%u",
+		static_cast<int>(power), 
+		static_cast<int>(Config::POWER_TO_WIN));
 	oled_.render(buf);
 
 	// All prototype updates, input handling, outputs, etc. go here
