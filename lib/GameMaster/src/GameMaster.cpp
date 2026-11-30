@@ -74,9 +74,7 @@ bool GameMaster::handlePowerAndWin(unsigned long now) {
 	powerManager_.update(now);
 	if (powerManager_.getPower() >= Config::POWER_TO_WIN) {
 		prototype_.die();
-		state_ = GameState::Won;
-		clearEverything(now);
-		ending_.startEnding(EndingType::Win, now);
+		enterEnding(EndingType::Win, now);
 		return true;
 	}
 
@@ -92,9 +90,7 @@ bool GameMaster::handlePowerAndWin(unsigned long now) {
 bool GameMaster::handlePrototypeAndLoss(unsigned long now) {
 	prototype_.update(now);
 	if (prototype_.killedPlayer()) {
-		state_ = GameState::Loss;
-		clearEverything(now);
-		ending_.startEnding(EndingType::Loss, now);
+		enterEnding(EndingType::Loss, now);
 		return true;
 	}
 
@@ -120,6 +116,12 @@ void GameMaster::handleDeterrenceButtons(unsigned long now) {
 		}
 		lcd_.notify(msg, now);
 	}
+}
+
+void GameMaster::enterEnding(EndingType type, unsigned long now) {
+	state_ = (type == EndingType::Win) ? GameState::Won : GameState::Loss;
+	clearEverything(now);
+	ending_.startEnding(type, now);
 }
 
 void GameMaster::clearEverything(unsigned long now) {

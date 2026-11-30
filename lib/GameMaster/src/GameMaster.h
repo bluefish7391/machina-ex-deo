@@ -51,5 +51,6 @@ private:
 	bool handlePowerAndWin(unsigned long now);
 	bool handlePrototypeAndLoss(unsigned long now);
 	void handleDeterrenceButtons(unsigned long now);
+	void enterEnding(EndingType type, unsigned long now);
 	void clearEverything(unsigned long now);
 };
