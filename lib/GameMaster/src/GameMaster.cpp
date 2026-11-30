@@ -72,11 +72,6 @@ void GameMaster::updatePlaying(unsigned long now) {
 
 bool GameMaster::handlePowerAndWin(unsigned long now) {
 	powerManager_.update(now);
-	if (powerManager_.getPower() >= Config::POWER_TO_WIN) {
-		prototype_.die();
-		enterEnding(EndingType::Win, now);
-		return true;
-	}
 
 	uint8_t power = powerManager_.getPower();
 	char buf[OLED::MSG_LEN];
@@ -84,7 +79,13 @@ bool GameMaster::handlePowerAndWin(unsigned long now) {
 		power, Config::POWER_TO_WIN);
 	oled_.render(buf);
 
-	return false;
+	if (powerManager_.getPower() < Config::POWER_TO_WIN) {
+		return false;
+	}
+	
+	prototype_.die();
+	enterEnding(EndingType::Win, now);
+	return true;
 }
 
 bool GameMaster::handlePrototypeAndLoss(unsigned long now) {
