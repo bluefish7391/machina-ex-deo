@@ -28,3 +28,11 @@ void Prototype::update(unsigned long now) {
 		case BehaviorState::Dead: break;
 	}
 }
+
+void Prototype::updateComing(unsigned long now) {
+	if (now - gameStart_ >= Config::PROTOTYPE_ARRIVAL_MS) {
+		currentRoomID_ = RoomID::Foyer;
+		state_ = BehaviorState::Roaming;
+		lastRoomChange_ = now;
+	}
+}
