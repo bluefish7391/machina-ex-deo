@@ -52,12 +52,11 @@ void GameMaster::updateTitle(unsigned long now) {
 
 	randomSeed(micros() ^ analogRead(Pins::RANDOM_SOURCE));
 
-	state_ = GameState::Playing;
 	clearEverything(now);
-
 	powerManager_.begin(now);
 	qteManager_.begin(now);
 	prototype_.begin(now);
+	state_ = GameState::Playing;
 }
 
 void GameMaster::updatePlaying(unsigned long now) {
