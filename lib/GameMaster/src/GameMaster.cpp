@@ -61,29 +61,8 @@ void GameMaster::updateTitle(unsigned long now) {
 }
 
 void GameMaster::updatePlaying(unsigned long now) {
-	powerManager_.update(now);
-	if (powerManager_.getPower() >= Config::POWER_TO_WIN) {
-		prototype_.die();
-		state_ = GameState::Won;
-		clearEverything(now);
-		ending_.startEnding(EndingType::Win, now);
-		return;
-	}
-
-	uint8_t power = powerManager_.getPower();
-	char buf[OLED::MSG_LEN];
-	snprintf(buf, OLED::MSG_LEN, "Power:\n%d/%d",
-		static_cast<int>(power), 
-		static_cast<int>(Config::POWER_TO_WIN));
-	oled_.render(buf);
-
-	prototype_.update(now);
-	if (prototype_.killedPlayer()) {
-		state_ = GameState::Loss;
-		clearEverything(now);
-		ending_.startEnding(EndingType::Loss, now);
-		return;
-	}
+	if (handlePowerAndWin(now)) return;
+	if (handlePrototypeAndLoss(now)) return;
 
 	if (one_.wasPressed()) {
 		const char* msg = "dummy";
@@ -107,6 +86,38 @@ void GameMaster::updatePlaying(unsigned long now) {
 	flashBeacon_.update(now);
 
 	lcd_.update(now);
+}
+
+bool GameMaster::handlePowerAndWin(unsigned long now) {
+	powerManager_.update(now);
+	if (powerManager_.getPower() >= Config::POWER_TO_WIN) {
+		prototype_.die();
+		state_ = GameState::Won;
+		clearEverything(now);
+		ending_.startEnding(EndingType::Win, now);
+		return true;
+	}
+
+	uint8_t power = powerManager_.getPower();
+	char buf[OLED::MSG_LEN];
+	snprintf(buf, OLED::MSG_LEN, "Power:\n%d/%d",
+		static_cast<int>(power), 
+		static_cast<int>(Config::POWER_TO_WIN));
+	oled_.render(buf);
+
+	return false;
+}
+
+bool GameMaster::handlePrototypeAndLoss(unsigned long now) {
+	prototype_.update(now);
+	if (prototype_.killedPlayer()) {
+		state_ = GameState::Loss;
+		clearEverything(now);
+		ending_.startEnding(EndingType::Loss, now);
+		return true;
+	}
+	
+	return false;
 }
 
 void GameMaster::clearEverything(unsigned long now) {

@@ -48,5 +48,7 @@ private:
 
 	void updateTitle(unsigned long now);
 	void updatePlaying(unsigned long now);
+	bool handlePowerAndWin(unsigned long now);
+	bool handlePrototypeAndLoss(unsigned long now);
 	void clearEverything(unsigned long now);
 };
