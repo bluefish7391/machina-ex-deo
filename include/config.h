@@ -27,7 +27,7 @@ namespace Config {
 	//===============================================
 	constexpr unsigned long PROTOTYPE_ARRIVAL_MS = 45000;
 	constexpr unsigned long PROTOTYPE_MOVE_MS = 10000;
-	constexpr unsigned long PROTOTYPE_KILL_TIME = 20000;
+	constexpr unsigned long PROTOTYPE_KILL_TIME_MS = 20000;
 
 	//===============================================
 	//Deterrence

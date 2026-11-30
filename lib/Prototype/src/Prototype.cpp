@@ -45,7 +45,7 @@ void Prototype::updateRoaming(unsigned long now) {
 }
 
 void Prototype::updateBehind(unsigned long now) {
-	if (now - appearedBehind_ < Config::PROTOTYPE_KILL_TIME) return;
+	if (now - appearedBehind_ < Config::PROTOTYPE_KILL_TIME_MS) return;
 
 	killedPlayer_ = true;
 	state_ = BehaviorState::Idle;
@@ -58,4 +58,8 @@ void Prototype::getFlashed(unsigned long now) {
 
 		state_ = BehaviorState::Roaming;
 	}
+}
+
+void Prototype::die() {
+	state_ = BehaviorState::Dead;
 }

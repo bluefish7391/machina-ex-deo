@@ -30,7 +30,8 @@ void GameMaster::update(unsigned long now) {
 	switch (state_) {
 		case GameState::Title: updateTitle(now); break;
 		case GameState::Playing: updatePlaying(now); break;
-		case GameState::Won: updateWon(now); break;
+		case GameState::Won: ending_.update(now); break;
+		case GameState::Loss: ending_.update(now); break;
 	}
 }
 
@@ -55,6 +56,7 @@ void GameMaster::updateTitle(unsigned long now) {
 void GameMaster::updatePlaying(unsigned long now) {
 	powerManager_.update(now);
 	if (powerManager_.getPower() >= Config::POWER_TO_WIN) {
+		prototype_.die();
 		state_ = GameState::Won;
 		clearEverything(now);
 		ending_.startEnding(EndingType::Win, now);
@@ -68,10 +70,21 @@ void GameMaster::updatePlaying(unsigned long now) {
 		static_cast<int>(Config::POWER_TO_WIN));
 	oled_.render(buf);
 
+	prototype_.update(now);
+	if (prototype_.killedPlayer()) {
+		state_ = GameState::Loss;
+		clearEverything(now);
+		ending_.startEnding(EndingType::Loss, now);
+		return;
+	}
+
 	if (one_.wasPressed()) {
 		const char* msg = nullptr;
 		switch (flashBeacon_.activate(now)) {
-			case FlashResult::Success: msg = FLASH_SUCCESS_MSG; break;
+			case FlashResult::Success: 
+				msg = FLASH_SUCCESS_MSG;
+				prototype_.getFlashed(now);
+				break;
 			case FlashResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
 			case FlashResult::OnCooldown: msg = FLASH_COOLDOWN_MSG; break;
 		}
@@ -80,10 +93,6 @@ void GameMaster::updatePlaying(unsigned long now) {
 	flashBeacon_.update(now);
 
 	lcd_.update(now);
-}
-
-void GameMaster::updateWon(unsigned long now) {
-	ending_.update(now);
 }
 
 void GameMaster::clearEverything(unsigned long now) {
