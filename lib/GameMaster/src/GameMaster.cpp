@@ -85,6 +85,13 @@ void GameMaster::updatePlaying(unsigned long now) {
 		return;
 	}
 
+	if (one_.wasPressed()) {
+		const char* msg = "dummy";
+		// cameras_.activate(now, prototype_.getCurrentRoomID_);
+		lcd_.notify(msg, now);
+	}
+	// cameras_.update(now);
+
 	if (three_.wasPressed()) {
 		const char* msg = nullptr;
 		switch (flashBeacon_.activate(now)) {
