@@ -80,7 +80,10 @@ void GameMaster::updatePlaying(unsigned long now) {
 	if (one_.wasPressed()) {
 		const char* msg = nullptr;
 		switch (flashBeacon_.activate(now)) {
-			case FlashResult::Success: msg = FLASH_SUCCESS_MSG; break;
+			case FlashResult::Success: 
+				msg = FLASH_SUCCESS_MSG;
+				prototype_.getFlashed(now);
+				break;
 			case FlashResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
 			case FlashResult::OnCooldown: msg = FLASH_COOLDOWN_MSG; break;
 		}
