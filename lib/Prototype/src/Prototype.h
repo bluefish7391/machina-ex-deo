@@ -21,6 +21,7 @@ private:
 	BehaviorState state_ = BehaviorState::Idle;
 	unsigned long gameStart_ = 0;
 	unsigned long lastRoomChange_ = 0;
+	unsigned long appearedBehind_ = 0;
 
 	void updateComing(unsigned long now);
 	void updateRoaming(unsigned long now);

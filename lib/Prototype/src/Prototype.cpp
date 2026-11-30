@@ -36,3 +36,16 @@ void Prototype::updateComing(unsigned long now) {
 		lastRoomChange_ = now;
 	}
 }
+
+void Prototype::updateRoaming(unsigned long now) {
+	if (now - lastRoomChange_ < Config::PROTOTYPE_MOVE_MS) return;
+
+	const House::Room& currentRoom = House::getRoomFromID(currentRoomID_);
+	currentRoomID_ = currentRoom.neighbors[random(currentRoom.neighborCount)];
+	lastRoomChange_ = now;
+
+	if (currentRoomID_ == RoomID::Bedroom) {
+		state_ = BehaviorState::Behind;
+		appearedBehind_ = now;
+	}
+}
