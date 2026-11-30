@@ -7,8 +7,10 @@
 Prototype::Prototype() {}
 
 void Prototype::begin(unsigned long now) {
-	gameStart_ = now;
 	state_ = BehaviorState::Coming;
+	currentRoomID_ = RoomID::None;
+	killedPlayer_ = false;
+	gameStart_ = now;
 }
 
 void Prototype::update(unsigned long now) {
