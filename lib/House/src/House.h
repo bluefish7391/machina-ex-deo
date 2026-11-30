@@ -3,7 +3,7 @@
 #include <Arduino.h>
 
 enum class RoomID : uint8_t {
-	Foyer, Kitchen, Office, Living, Bedroom
+	Foyer, Kitchen, Office, Living, Bedroom, None
 };
 
 namespace House {

@@ -9,6 +9,7 @@ namespace {
 		{ 2, { RoomID::Foyer, RoomID::Living } },
 		{ 3, { RoomID::Kitchen, RoomID::Office, RoomID::Bedroom } },
 		{ 0, {} },
+		{ 0, {} }
 	};
 }
 
