@@ -35,21 +35,21 @@ void GameMaster::update(unsigned long now) {
 }
 
 void GameMaster::updateTitle(unsigned long now) {
-	if (space_.wasPressed()) {
-		if (!oled_.getInitialized()) {
-			lcd_.setLine(1, "OLED start fail");
-			lcd_.update(now);
-			return;
-		}
-
-		randomSeed(micros() ^ analogRead(Pins::RANDOM_SOURCE));
-
-		state_ = GameState::Playing;
-		clearEverything(now);
-
-		powerManager_.begin(now);
-		qteManager_.begin(now);
+	if (!space_.wasPressed()) return;
+	if (!oled_.getInitialized()) {
+		lcd_.setLine(1, "OLED start fail");
+		lcd_.update(now);
+		return;
 	}
+
+	randomSeed(micros() ^ analogRead(Pins::RANDOM_SOURCE));
+
+	state_ = GameState::Playing;
+	clearEverything(now);
+
+	powerManager_.begin(now);
+	qteManager_.begin(now);
+	prototype_.begin(now);
 }
 
 void GameMaster::updatePlaying(unsigned long now) {

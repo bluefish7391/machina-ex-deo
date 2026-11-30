@@ -8,6 +8,7 @@
 #include <LED.h>
 #include <FlashBeacon.h>
 #include <Ending.h>
+#include <Prototype.h>
 
 enum class GameState : uint8_t {
 	Title,
@@ -33,6 +34,7 @@ private:
 	LED flashLED_{Pins::FLASH_LED};
 	FlashBeacon flashBeacon_{flashLED_, powerManager_};
 
+	Prototype prototype_;
 	GameState state_ = GameState::Title;
 	Ending ending_;
 
