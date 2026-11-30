@@ -99,18 +99,14 @@ bool GameMaster::handlePrototypeAndLoss(unsigned long now) {
 }
 
 void GameMaster::handleDeterrenceButtons(unsigned long now) {
+	char const* msg = nullptr;
 	if (one_.wasPressed()) {
-		const char* msg = "dummy";
 		switch (cameras_.activate(now, prototype_.getCurrentRoomID())) {
 			case CameraResult::Success: msg = CAMERA_SUCCESS_MSG; break;
 			case CameraResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
 			case CameraResult::OnCooldown: msg = CAMERA_COOLDOWN_MSG; break;
 		}
-		lcd_.notify(msg, now);
-	}
-
-	if (three_.wasPressed()) {
-		const char* msg = nullptr;
+	} else if (three_.wasPressed()) {
 		switch (flashBeacon_.activate(now)) {
 			case FlashResult::Success: 
 				msg = FLASH_SUCCESS_MSG;
@@ -119,8 +115,9 @@ void GameMaster::handleDeterrenceButtons(unsigned long now) {
 			case FlashResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
 			case FlashResult::OnCooldown: msg = FLASH_COOLDOWN_MSG; break;
 		}
-		lcd_.notify(msg, now);
 	}
+
+	if (msg != nullptr) lcd_.notify(msg, now);
 }
 
 void GameMaster::enterEnding(EndingType type, unsigned long now) {
