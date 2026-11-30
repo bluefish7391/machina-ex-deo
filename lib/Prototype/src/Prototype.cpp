@@ -1,5 +1,6 @@
 
 #include <Arduino.h>
+#include <config.h>
 #include <Prototype.h>
 #include <House.h>
 
@@ -13,4 +14,14 @@ RoomID Prototype::getCurrentRoomID() const {
 
 void Prototype::setCurrentRoomID(RoomID id) {
 	currentRoomID_ = id;
+}
+
+void Prototype::update(unsigned long now) {
+	switch (state_) {
+		case BehaviorState::Coming: updateComing(now); break;
+		case BehaviorState::Roaming: updateRoaming(now); break;
+		case BehaviorState::Behind: updateBehind(now); break;
+		case BehaviorState::Idle: break;
+		case BehaviorState::Dead: break;
+	}
 }
