@@ -64,25 +64,8 @@ void GameMaster::updatePlaying(unsigned long now) {
 	if (handlePowerAndWin(now)) return;
 	if (handlePrototypeAndLoss(now)) return;
 
-	if (one_.wasPressed()) {
-		const char* msg = "dummy";
-		// cameras_.activate(now, prototype_.getCurrentRoomID_);
-		lcd_.notify(msg, now);
-	}
+	handleDeterrenceButtons(now); // Only do this if not sabotaged, TBA
 	// cameras_.update(now);
-
-	if (three_.wasPressed()) {
-		const char* msg = nullptr;
-		switch (flashBeacon_.activate(now)) {
-			case FlashResult::Success: 
-				msg = FLASH_SUCCESS_MSG;
-				prototype_.getFlashed(now);
-				break;
-			case FlashResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
-			case FlashResult::OnCooldown: msg = FLASH_COOLDOWN_MSG; break;
-		}
-		lcd_.notify(msg, now);
-	}
 	flashBeacon_.update(now);
 
 	lcd_.update(now);
@@ -117,6 +100,27 @@ bool GameMaster::handlePrototypeAndLoss(unsigned long now) {
 	}
 
 	return false;
+}
+
+void GameMaster::handleDeterrenceButtons(unsigned long now) {
+	if (one_.wasPressed()) {
+		const char* msg = "dummy";
+		// cameras_.activate(now, prototype_.getCurrentRoomID_);
+		lcd_.notify(msg, now);
+	}
+
+	if (three_.wasPressed()) {
+		const char* msg = nullptr;
+		switch (flashBeacon_.activate(now)) {
+			case FlashResult::Success: 
+				msg = FLASH_SUCCESS_MSG;
+				prototype_.getFlashed(now);
+				break;
+			case FlashResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
+			case FlashResult::OnCooldown: msg = FLASH_COOLDOWN_MSG; break;
+		}
+		lcd_.notify(msg, now);
+	}
 }
 
 void GameMaster::clearEverything(unsigned long now) {
