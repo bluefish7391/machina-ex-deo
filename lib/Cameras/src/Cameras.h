@@ -25,6 +25,7 @@ private:
 	PowerManager& powerManager_;
 
 	unsigned long lastUse_;
+	static constexpr unsigned long LED_LIT_DURATION_MS = 3000;
 	LED* activeLED_ = nullptr;
 
 	void activateLED(LED& led);

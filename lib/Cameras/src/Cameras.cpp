@@ -23,11 +23,9 @@ void Cameras::activateLED(LED& led) {
 }
 
 void Cameras::update(unsigned long now) {
-	if (activeLED_ == nullptr) return;
+	if (activeLED_ == nullptr 
+		|| now - lastUse_ < LED_LIT_DURATION_MS) return;
 
-	LED& led = *activeLED_;
-	led.dim();
-	if (led.getBrightness() == 0) {
-		activeLED_ = nullptr;
-	}
+	(*activeLED_).turnOff();
+	activeLED_ = nullptr;
 }
