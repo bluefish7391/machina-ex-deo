@@ -19,14 +19,15 @@ public:
 	
 	CameraResult activate(unsigned long now, RoomID prototypeRoomID);
 	void update(unsigned long now);
+	void reset();
 
 private:
 	LED& foyerLED_, kitchenLED_, officeLED_, livingRoomLED_;
 	PowerManager& powerManager_;
 
-	unsigned long lastUse_;
 	static constexpr unsigned long LED_LIT_DURATION_MS = 3000;
 	LED* activeLED_ = nullptr;
+	unsigned long lastUse_ = 0;
 
 	void activateLED(LED& led);
 };
