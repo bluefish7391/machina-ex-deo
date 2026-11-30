@@ -4,13 +4,13 @@
 #include <House.h>
 
 enum class BehaviorState : uint8_t {
-	Coming, Roaming, Behind, Idle, Dead
+	Idle, Coming, Roaming, Behind, Dead
 };
 
 class Prototype {
 public:
 	Prototype();
-	void begin();
+	void begin(unsigned long now);
 
 	RoomID getCurrentRoomID() const;
 	void setCurrentRoomID(RoomID id);
@@ -18,7 +18,8 @@ public:
 
 private:
 	RoomID currentRoomID_ = RoomID::None;
-	BehaviorState state_ = BehaviorState::Coming;
+	BehaviorState state_ = BehaviorState::Idle;
+	unsigned long gameStart_ = 0;
 	unsigned long lastRoomChange_ = 0;
 
 	void updateComing(unsigned long now);

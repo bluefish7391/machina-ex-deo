@@ -6,7 +6,10 @@
 
 Prototype::Prototype() {}
 
-void Prototype::begin() {}
+void Prototype::begin(unsigned long now) {
+	gameStart_ = now;
+	state_ = BehaviorState::Coming;
+}
 
 RoomID Prototype::getCurrentRoomID() const {
 	return currentRoomID_;
