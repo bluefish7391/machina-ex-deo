@@ -22,6 +22,7 @@ private:
 	unsigned long gameStart_ = 0;
 	unsigned long lastRoomChange_ = 0;
 	unsigned long appearedBehind_ = 0;
+	bool killedPlayer_ = false;
 
 	void updateComing(unsigned long now);
 	void updateRoaming(unsigned long now);

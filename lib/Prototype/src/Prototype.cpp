@@ -49,3 +49,10 @@ void Prototype::updateRoaming(unsigned long now) {
 		appearedBehind_ = now;
 	}
 }
+
+void Prototype::updateBehind(unsigned long now) {
+	if (now - appearedBehind_ < Config::PROTOTYPE_KILL_TIME) return;
+
+	killedPlayer_ = true;
+	state_ = BehaviorState::Idle;
+}
