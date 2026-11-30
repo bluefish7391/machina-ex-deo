@@ -21,3 +21,13 @@ void Cameras::activateLED(LED& led) {
 	led.maxBrightness();
 	activeLED_ = &led;
 }
+
+void Cameras::update(unsigned long now) {
+	if (activeLED_ == nullptr) return;
+
+	LED& led = *activeLED_;
+	led.dim();
+	if (led.getBrightness() == 0) {
+		activeLED_ = nullptr;
+	}
+}

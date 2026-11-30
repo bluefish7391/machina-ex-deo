@@ -18,6 +18,7 @@ public:
 		  powerManager_(powerManager) {}
 	
 	CameraResult activate(unsigned long now, RoomID prototypeRoomID);
+	void update(unsigned long now);
 
 private:
 	LED& foyerLED_, kitchenLED_, officeLED_, livingRoomLED_;
