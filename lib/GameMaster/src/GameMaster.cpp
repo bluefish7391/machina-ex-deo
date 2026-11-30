@@ -100,8 +100,10 @@ bool GameMaster::handlePrototypeAndLoss(unsigned long now) {
 
 void GameMaster::handleDeterrenceButtons(unsigned long now) {
 	char const* msg = nullptr;
+	RoomID prototypeCurrentRoomID = prototype_.getCurrentRoomID();
+	
 	if (one_.wasPressed()) {
-		switch (cameras_.activate(now, prototype_.getCurrentRoomID())) {
+		switch (cameras_.activate(now, prototypeCurrentRoomID)) {
 			case CameraResult::Success: msg = CAMERA_SUCCESS_MSG; break;
 			case CameraResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
 			case CameraResult::OnCooldown: msg = CAMERA_COOLDOWN_MSG; break;
