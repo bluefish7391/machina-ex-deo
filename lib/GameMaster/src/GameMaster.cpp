@@ -75,6 +75,7 @@ void GameMaster::updatePlaying(unsigned long now) {
 		state_ = GameState::Loss;
 		clearEverything(now);
 		ending_.startEnding(EndingType::Loss, now);
+		return;
 	}
 
 	if (one_.wasPressed()) {
