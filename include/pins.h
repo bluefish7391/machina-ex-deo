@@ -15,7 +15,7 @@ namespace Pins {
     constexpr uint8_t LCD_D7 = 27;
 
 	// Buttons
-	constexpr uint8_t SPACE = 30;
+	constexpr uint8_t POUND = 30;
 	constexpr uint8_t ONE = 31;
 	constexpr uint8_t THREE = 33;
 

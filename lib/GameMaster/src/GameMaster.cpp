@@ -11,7 +11,7 @@ GameMaster::GameMaster() :
 	ending_(lcd_, oled_) {}
 
 void GameMaster::begin() {
-	space_.begin();
+	pound_.begin();
 	one_.begin();
 	three_.begin();
 
@@ -30,7 +30,7 @@ void GameMaster::begin() {
 }
 
 void GameMaster::update(unsigned long now) {
-	space_.update(now);
+	pound_.update(now);
 	one_.update(now);
 	three_.update(now);
 
@@ -43,7 +43,7 @@ void GameMaster::update(unsigned long now) {
 }
 
 void GameMaster::updateTitle(unsigned long now) {
-	if (!space_.wasPressed()) return;
+	if (!pound_.wasPressed()) return;
 	if (!oled_.getInitialized()) {
 		lcd_.setLine(1, "OLED start fail");
 		lcd_.update(now);

@@ -22,7 +22,7 @@ public:
 	void update(unsigned long now);
 
 private:
-	Button space_{Pins::SPACE};
+	Button pound_{Pins::POUND};
 	Button one_{Pins::ONE};
 	Button three_{Pins::THREE};
 
@@ -35,7 +35,7 @@ private:
 	LED officeLED_{Pins::CAMERA_OFFICE_LED};
 	LED livingRoomLED_{Pins::CAMERA_LIVING_ROOM_LED};
 	
-	QTEManager qteManager_{lcd_, space_};
+	QTEManager qteManager_{lcd_, pound_};
 	PowerManager powerManager_;
 	FlashBeacon flashBeacon_{flashLED_, powerManager_};
 	Cameras cameras_{
