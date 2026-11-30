@@ -30,7 +30,8 @@ void GameMaster::update(unsigned long now) {
 	switch (state_) {
 		case GameState::Title: updateTitle(now); break;
 		case GameState::Playing: updatePlaying(now); break;
-		case GameState::Won: updateWon(now); break;
+		case GameState::Won: ending_.update(now); break;
+		case GameState::Loss: ending_.update(now); break;
 	}
 }
 
@@ -68,6 +69,13 @@ void GameMaster::updatePlaying(unsigned long now) {
 		static_cast<int>(Config::POWER_TO_WIN));
 	oled_.render(buf);
 
+	prototype_.update(now);
+	if (prototype_.killedPlayer()) {
+		state_ = GameState::Loss;
+		clearEverything(now);
+		ending_.startEnding(EndingType::Loss, now);
+	}
+
 	if (one_.wasPressed()) {
 		const char* msg = nullptr;
 		switch (flashBeacon_.activate(now)) {
@@ -80,10 +88,6 @@ void GameMaster::updatePlaying(unsigned long now) {
 	flashBeacon_.update(now);
 
 	lcd_.update(now);
-}
-
-void GameMaster::updateWon(unsigned long now) {
-	ending_.update(now);
 }
 
 void GameMaster::clearEverything(unsigned long now) {

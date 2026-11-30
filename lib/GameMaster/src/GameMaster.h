@@ -11,9 +11,7 @@
 #include <Prototype.h>
 
 enum class GameState : uint8_t {
-	Title,
-	Playing,
-	Won
+	Title, Playing, Won, Loss
 };
 
 class GameMaster {
