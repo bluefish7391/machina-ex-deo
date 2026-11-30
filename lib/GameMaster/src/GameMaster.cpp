@@ -64,7 +64,7 @@ void GameMaster::updatePlaying(unsigned long now) {
 	if (handlePrototypeAndLoss(now)) return;
 
 	handleDeterrenceButtons(now); // Only do this if not sabotaged, TBA
-	// cameras_.update(now);
+	cameras_.update(now);
 	flashBeacon_.update(now);
 
 	lcd_.update(now);
@@ -101,7 +101,11 @@ bool GameMaster::handlePrototypeAndLoss(unsigned long now) {
 void GameMaster::handleDeterrenceButtons(unsigned long now) {
 	if (one_.wasPressed()) {
 		const char* msg = "dummy";
-		// cameras_.activate(now, prototype_.getCurrentRoomID_);
+		switch (cameras_.activate(now, prototype_.getCurrentRoomID())) {
+			case CameraResult::Success: msg = CAMERA_SUCCESS_MSG; break;
+			case CameraResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
+			case CameraResult::OnCooldown: msg = CAMERA_COOLDOWN_MSG; break;
+		}
 		lcd_.notify(msg, now);
 	}
 

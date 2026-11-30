@@ -50,6 +50,8 @@ private:
 	const char INSUFFICIENT_POWER_MSG[16] = "NEED MORE POWER";
 	const char FLASH_COOLDOWN_MSG[16] = "FLASH COOLDOWN";
 	const char FLASH_SUCCESS_MSG[16] = "FLASH SUCCESS";
+	const char CAMERA_COOLDOWN_MSG[16] = "CAMS COOLDOWN";
+	const char CAMERA_SUCCESS_MSG[16] = "CAMS SUCCESS";
 
 	void updateTitle(unsigned long now);
 	void updatePlaying(unsigned long now);
