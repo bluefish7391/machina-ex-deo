@@ -12,6 +12,7 @@ GameMaster::GameMaster() :
 
 void GameMaster::begin() {
 	space_.begin();
+	one_.begin();
 	three_.begin();
 
 	flashLED_.begin();
@@ -30,6 +31,7 @@ void GameMaster::begin() {
 
 void GameMaster::update(unsigned long now) {
 	space_.update(now);
+	one_.update(now);
 	three_.update(now);
 
 	switch (state_) {
