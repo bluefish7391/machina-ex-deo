@@ -60,6 +60,6 @@ void Prototype::getFlashed(unsigned long now) {
 	}
 }
 
-void Prototype::kill() {
+void Prototype::die() {
 	state_ = BehaviorState::Dead;
 }
