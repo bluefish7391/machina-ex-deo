@@ -9,6 +9,7 @@
 #include <FlashBeacon.h>
 #include <Ending.h>
 #include <Prototype.h>
+#include <Cameras.h>
 
 enum class GameState : uint8_t {
 	Title, Playing, Won, Loss
@@ -37,6 +38,10 @@ private:
 	QTEManager qteManager_{lcd_, space_};
 	PowerManager powerManager_;
 	FlashBeacon flashBeacon_{flashLED_, powerManager_};
+	Cameras cameras_{
+		foyerLED_, kitchenLED_, 
+		officeLED_, livingRoomLED_, powerManager_
+	};
 
 	Prototype prototype_;
 	GameState state_ = GameState::Title;

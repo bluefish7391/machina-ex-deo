@@ -12,7 +12,7 @@ class Cameras {
 public:
 	Cameras(LED& foyerLED, LED& kitchenLED, 
 			LED& officeLED, LED& livingRoomLED, 
-			PowerManager powerManager) 
+			PowerManager& powerManager) 
 		: foyerLED_(foyerLED), kitchenLED_(kitchenLED),
 		  officeLED_(officeLED), livingRoomLED_(livingRoomLED),
 		  powerManager_(powerManager) {}
