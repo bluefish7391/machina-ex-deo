@@ -100,9 +100,8 @@ bool GameMaster::handlePowerAndWin(unsigned long now) {
 
 	uint8_t power = powerManager_.getPower();
 	char buf[OLED::MSG_LEN];
-	snprintf(buf, OLED::MSG_LEN, "Power:\n%d/%d",
-		static_cast<int>(power), 
-		static_cast<int>(Config::POWER_TO_WIN));
+	snprintf(buf, OLED::MSG_LEN, "Power:\n%u/%u",
+		power, Config::POWER_TO_WIN);
 	oled_.render(buf);
 
 	return false;
@@ -116,7 +115,7 @@ bool GameMaster::handlePrototypeAndLoss(unsigned long now) {
 		ending_.startEnding(EndingType::Loss, now);
 		return true;
 	}
-	
+
 	return false;
 }
 
