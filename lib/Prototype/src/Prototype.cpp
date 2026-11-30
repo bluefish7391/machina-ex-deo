@@ -48,3 +48,12 @@ void Prototype::updateBehind(unsigned long now) {
 	killedPlayer_ = true;
 	state_ = BehaviorState::Idle;
 }
+
+void Prototype::getFlashed(unsigned long now) {
+	if (state_ == BehaviorState::Behind) {
+		currentRoomID_ = RoomID::Foyer;
+		lastRoomChange_ = now;
+
+		state_ = BehaviorState::Roaming;
+	}
+}

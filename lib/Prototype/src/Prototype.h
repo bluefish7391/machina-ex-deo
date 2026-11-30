@@ -13,8 +13,9 @@ public:
 	void begin(unsigned long now);
 
 	RoomID getCurrentRoomID() const { return currentRoomID_; }
-	void update(unsigned long now);
 	bool isPlayerKilled() const { return killedPlayer_; }
+	void update(unsigned long now);
+	void getFlashed(unsigned long now);
 
 private:
 	RoomID currentRoomID_ = RoomID::None;
