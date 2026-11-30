@@ -8,7 +8,7 @@ namespace {
 		{ 2, { RoomID::Foyer, RoomID::Living } },
 		{ 2, { RoomID::Foyer, RoomID::Living } },
 		{ 3, { RoomID::Kitchen, RoomID::Office, RoomID::Bedroom } },
-		{ 0, {} },
+		{ 1, { RoomID::Living } },
 		{ 0, {} }
 	};
 }
