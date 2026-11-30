@@ -14,6 +14,10 @@ void GameMaster::begin() {
 	space_.begin();
 	one_.begin();
 	flashLED_.begin();
+	foyerLED_.begin();
+	kitchenLED_.begin();
+	officeLED_.begin();
+	livingRoomLED_.begin();
 
 	lcd_.begin();
 	oled_.begin();

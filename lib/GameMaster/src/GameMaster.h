@@ -26,10 +26,15 @@ private:
 
 	OLED oled_;
 	LCD lcd_;
+
+	LED flashLED_{Pins::FLASH_LED};
+	LED foyerLED_{Pins::CAMERA_FOYER_LED};
+	LED kitchenLED_{Pins::CAMERA_KITCHEN_LED};
+	LED officeLED_{Pins::CAMERA_OFFICE_LED};
+	LED livingRoomLED_{Pins::CAMERA_LIVING_ROOM_LED};
 	
 	QTEManager qteManager_{lcd_, space_};
 	PowerManager powerManager_;
-	LED flashLED_{Pins::FLASH_LED};
 	FlashBeacon flashBeacon_{flashLED_, powerManager_};
 
 	Prototype prototype_;
