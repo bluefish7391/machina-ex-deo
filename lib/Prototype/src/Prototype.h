@@ -12,8 +12,7 @@ public:
 	Prototype();
 	void begin(unsigned long now);
 
-	RoomID getCurrentRoomID() const;
-	void setCurrentRoomID(RoomID id);
+	RoomID getCurrentRoomID() const { return currentRoomID_; }
 	void update(unsigned long now);
 	bool isPlayerKilled() const { return killedPlayer_; }
 

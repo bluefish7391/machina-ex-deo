@@ -11,14 +11,6 @@ void Prototype::begin(unsigned long now) {
 	state_ = BehaviorState::Coming;
 }
 
-RoomID Prototype::getCurrentRoomID() const {
-	return currentRoomID_;
-}
-
-void Prototype::setCurrentRoomID(RoomID id) {
-	currentRoomID_ = id;
-}
-
 void Prototype::update(unsigned long now) {
 	switch (state_) {
 		case BehaviorState::Coming: updateComing(now); break;
