@@ -56,6 +56,7 @@ void GameMaster::updateTitle(unsigned long now) {
 void GameMaster::updatePlaying(unsigned long now) {
 	powerManager_.update(now);
 	if (powerManager_.getPower() >= Config::POWER_TO_WIN) {
+		prototype_.kill();
 		state_ = GameState::Won;
 		clearEverything(now);
 		ending_.startEnding(EndingType::Win, now);

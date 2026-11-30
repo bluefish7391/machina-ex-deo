@@ -59,3 +59,7 @@ void Prototype::getFlashed(unsigned long now) {
 		state_ = BehaviorState::Roaming;
 	}
 }
+
+void Prototype::kill() {
+	state_ = BehaviorState::Dead;
+}

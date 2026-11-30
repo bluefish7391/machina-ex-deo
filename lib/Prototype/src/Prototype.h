@@ -16,6 +16,7 @@ public:
 	bool killedPlayer() const { return killedPlayer_; }
 	void update(unsigned long now);
 	void getFlashed(unsigned long now);
+	void kill();
 
 private:
 	RoomID currentRoomID_ = RoomID::None;
