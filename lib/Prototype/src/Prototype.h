@@ -15,6 +15,7 @@ public:
 	RoomID getCurrentRoomID() const;
 	void setCurrentRoomID(RoomID id);
 	void update(unsigned long now);
+	bool isPlayerKilled() const { return killedPlayer_; }
 
 private:
 	RoomID currentRoomID_ = RoomID::None;
