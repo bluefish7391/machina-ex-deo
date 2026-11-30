@@ -22,7 +22,7 @@ public:
 
 private:
 	Button space_{Pins::SPACE};
-	Button one_{Pins::ONE};
+	Button three_{Pins::THREE};
 
 	OLED oled_;
 	LCD lcd_;

@@ -12,7 +12,8 @@ GameMaster::GameMaster() :
 
 void GameMaster::begin() {
 	space_.begin();
-	one_.begin();
+	three_.begin();
+
 	flashLED_.begin();
 	foyerLED_.begin();
 	kitchenLED_.begin();
@@ -29,7 +30,7 @@ void GameMaster::begin() {
 
 void GameMaster::update(unsigned long now) {
 	space_.update(now);
-	one_.update(now);
+	three_.update(now);
 
 	switch (state_) {
 		case GameState::Title: updateTitle(now); break;
@@ -82,7 +83,7 @@ void GameMaster::updatePlaying(unsigned long now) {
 		return;
 	}
 
-	if (one_.wasPressed()) {
+	if (three_.wasPressed()) {
 		const char* msg = nullptr;
 		switch (flashBeacon_.activate(now)) {
 			case FlashResult::Success: 
