@@ -4,6 +4,9 @@
 #include <pins.h>
 #include <LED.h>
 #include <PowerManager.h>
+#include <House.h>
+
+enum class CameraResult : uint8_t { Success, NoPower, OnCooldown };
 
 class Cameras {
 public:
@@ -12,9 +15,16 @@ public:
 			PowerManager powerManager) 
 		: foyerLED_(foyerLED), kitchenLED_(kitchenLED),
 		  officeLED_(officeLED), livingRoomLED_(livingRoomLED),
-		  powerManager_(powerManager) {};
+		  powerManager_(powerManager) {}
+	
+	CameraResult activate(unsigned long now, RoomID prototypeRoomID);
 
 private:
 	LED& foyerLED_, kitchenLED_, officeLED_, livingRoomLED_;
 	PowerManager& powerManager_;
+
+	unsigned long lastUse_;
+	LED* activeLED_ = nullptr;
+
+	void activateLED(LED& led);
 };
