@@ -130,6 +130,7 @@ void GameMaster::enterEnding(EndingType type, unsigned long now) {
 
 void GameMaster::clearEverything(unsigned long now) {
 	flashBeacon_.reset();
+	cameras_.reset();
 	lcd_.clear();
 	lcd_.update(now);
 	oled_.clear();
