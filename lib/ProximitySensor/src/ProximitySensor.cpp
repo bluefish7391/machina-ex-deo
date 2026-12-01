@@ -25,6 +25,10 @@ void ProximitySensor::update(unsigned long now, bool prototypeBehind) {
 	writeSensorReading(now, prototypeBehind);
 }
 
+void ProximitySensor::reset() {
+	servoMotor_.setAngle(0);
+}
+
 void ProximitySensor::writeSensorReading(unsigned long now, bool prototypeBehind) {
 	if (now - lastSensorWrite_ < Config::PROXIMITY_WRITE_INTERVAL_MS) return;
 
