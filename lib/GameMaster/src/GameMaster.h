@@ -53,12 +53,12 @@ private:
 	GameState state_ = GameState::Title;
 	Ending ending_;
 
-	static constexpr char INSUFFICIENT_POWER_MSG[16] = "NEED MORE POWER";
-	static constexpr char FLASH_COOLDOWN_MSG[16] = "FLASH COOLDOWN";
-	static constexpr char FLASH_SUCCESS_MSG[16] = "FLASH SUCCESS";
-	static constexpr char CAMERA_COOLDOWN_MSG[16] = "CAMS COOLDOWN";
-	static constexpr char CAMERA_SUCCESS_MSG[16] = "CAMS SUCCESS";
-	static constexpr char PROXIMITY_SENSOR_TURNING[16] = "TURNING...";
+	const char INSUFFICIENT_POWER_MSG[16] = "NEED MORE POWER";
+	const char FLASH_COOLDOWN_MSG[16] = "FLASH COOLDOWN";
+	const char FLASH_SUCCESS_MSG[16] = "FLASH SUCCESS";
+	const char CAMERA_COOLDOWN_MSG[16] = "CAMS COOLDOWN";
+	const char CAMERA_SUCCESS_MSG[16] = "CAMS SUCCESS";
+	const char PROXIMITY_SENSOR_TURNING[16] = "TURNING...";
 
 	void updateTitle(unsigned long now);
 	void updatePlaying(unsigned long now);
