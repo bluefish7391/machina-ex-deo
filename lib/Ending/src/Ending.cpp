@@ -32,7 +32,6 @@ void Ending::startEnding(EndingType type, unsigned long now) {
 	currentLineIndex_ = 0;
 	lastUpdate_ = now;
 	oled_.setTextSize(1);
-	oled_.render(activeLines_[currentLineIndex_]);
 }
 
 void Ending::update(unsigned long now) {
@@ -40,7 +39,7 @@ void Ending::update(unsigned long now) {
 		return;
 	}
 
+	oled_.setMessage(activeLines_[currentLineIndex_]);
 	currentLineIndex_ = (currentLineIndex_ + 1) % activeLineCount_;
 	lastUpdate_ = now;
-	oled_.render(activeLines_[currentLineIndex_]);
 }
