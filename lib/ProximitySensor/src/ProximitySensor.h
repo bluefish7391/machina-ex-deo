@@ -20,6 +20,7 @@ public:
 private:
 	ServoMotor servoMotor_;
 	PowerManager powerManager_;
+	
 	bool servoPoweredThisUpdate_ = false;
 	unsigned long lastPowerDeduction_ = 0;
 	unsigned long lastSensorWrite_ = 0;

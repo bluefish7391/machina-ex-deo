@@ -1,6 +1,6 @@
 
 #include <Arduino.h>
-#include <ServoMotor.h>
+#include "ServoMotor.h"
 
 void ServoMotor::begin() {
 	servo_.attach(pin_);
