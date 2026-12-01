@@ -7,9 +7,12 @@ class ServoMotor {
 public:
 	ServoMotor(uint8_t pin) : pin_(pin) {}
 	void begin();
-	void update(unsigned long now);
+	void update(unsigned long now, bool powered);
 
 private:
 	Servo servo_;
 	uint8_t pin_;
+
+	unsigned long lastTurn_ = 0;
+	static constexpr unsigned long TURN_UPDATE_INTERVAL_MS = 33;
 };
