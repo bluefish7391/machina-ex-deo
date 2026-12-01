@@ -14,7 +14,6 @@ public:
 		: servoMotor_(servoMotor), powerManager_(powerManager) {}
 	ProximitySensorResult holdInput(unsigned long now);
 	void update(unsigned long now, bool prototypeBehind);
-	bool isActive() const;
 	uint8_t readSensorVal() const;
 
 private:
