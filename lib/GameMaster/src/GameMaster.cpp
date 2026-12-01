@@ -40,6 +40,9 @@ void GameMaster::update(unsigned long now) {
 		case GameState::Won: ending_.update(now); break;
 		case GameState::Loss: ending_.update(now); break;
 	}
+
+	lcd_.update(now);
+	oled_.update();
 }
 
 void GameMaster::updateTitle(unsigned long now) {
@@ -66,9 +69,6 @@ void GameMaster::updatePlaying(unsigned long now) {
 	handleDeterrenceButtons(now); // Only do this if not sabotaged, TBA
 	cameras_.update(now);
 	flashBeacon_.update(now);
-
-	lcd_.update(now);
-	oled_.update(now);
 }
 
 bool GameMaster::handlePowerAndWin(unsigned long now) {
