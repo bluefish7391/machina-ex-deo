@@ -1,7 +1,6 @@
 #include <Adafruit_SSD1306.h>
-#include <OLED.h>
-
-OLED::OLED() : display_(WIDTH, HEIGHT, &Wire, -1) {}
+#include <hardwareSpecs.h>
+#include "OLED.h"
 
 void OLED::begin() {
 	initialized_ = display_.begin(SSD1306_SWITCHCAPVCC, 0x3C);

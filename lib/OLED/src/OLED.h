@@ -8,7 +8,9 @@ enum OLEDState {
 
 class OLED {
 public:
-	OLED();
+	OLED() : display_(
+		HardwareSpecs::OLED_WIDTH, HardwareSpecs::OLED_HEIGHT, 
+		&Wire, -1) {}
 	void begin();
 	bool getInitialized() const { return initialized_; }
 	void setTextSize(uint8_t size);
@@ -23,6 +25,5 @@ private:
 	Adafruit_SSD1306 display_;
 	bool initialized_ = false;
 
-	static constexpr uint8_t WIDTH = 128, HEIGHT = 64;
 	char currentMessage_[MSG_LEN] = "";
 };
