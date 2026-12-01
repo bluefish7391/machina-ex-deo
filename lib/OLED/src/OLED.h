@@ -13,6 +13,7 @@ public:
 		&Wire, -1) {}
 	void begin();
 	bool getInitialized() const { return initialized_; }
+
 	void setTextSize(uint8_t size);
 	void render(const char* message);
 	void clear();
@@ -25,5 +26,6 @@ private:
 	Adafruit_SSD1306 display_;
 	bool initialized_ = false;
 
-	char currentMessage_[MSG_LEN] = "";
+	char buffer_[MSG_LEN];
+	char currentMessage_[MSG_LEN];
 };
