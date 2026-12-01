@@ -1,4 +1,4 @@
-
+#pragma once
 #include <Arduino.h>
 #include <config.h>
 #include <pins.h>
@@ -22,7 +22,10 @@ public:
 	void reset();
 
 private:
-	LED& foyerLED_, kitchenLED_, officeLED_, livingRoomLED_;
+	LED& foyerLED_;
+	LED& kitchenLED_;
+	LED& officeLED_;
+	LED& livingRoomLED_;
 	PowerManager& powerManager_;
 
 	static constexpr unsigned long LED_LIT_DURATION_MS = 3000;

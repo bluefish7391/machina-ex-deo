@@ -36,7 +36,7 @@ void Cameras::update(unsigned long now) {
 void Cameras::reset() {
 	lastUse_ = 0;
 	if (activeLED_ != nullptr) {
-		(*activeLED_).turnOff();
+		activeLED_->turnOff();
 		activeLED_ = nullptr;
 	}
 }
