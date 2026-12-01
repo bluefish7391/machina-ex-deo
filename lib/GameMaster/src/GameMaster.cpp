@@ -120,7 +120,10 @@ void GameMaster::handleDeterrenceInputs(unsigned long now) {
 		switch (proximitySensor_.holdInput(now)) {
 			case ProximitySensorResult::InputNotHeld: break;
 			case ProximitySensorResult::Success:
-				msg = "[placeholder]";
+				char buf[16];
+				snprintf(buf, OLED::MSG_LEN, 
+					"Behind: %ucm", proximitySensor_.readSensorVal());
+				msg = buf;
 				break;
 			case ProximitySensorResult::Turning: msg = PROXIMITY_SENSOR_TURNING; break;
 			case ProximitySensorResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
