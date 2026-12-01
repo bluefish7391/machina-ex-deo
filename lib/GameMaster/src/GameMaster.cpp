@@ -53,7 +53,7 @@ void GameMaster::updateTitle(unsigned long now) {
 
 	randomSeed(micros() ^ analogRead(Pins::RANDOM_SOURCE));
 
-	clearEverything(now);
+	clearEverything();
 	powerManager_.begin(now);
 	qteManager_.begin(now);
 	prototype_.begin(now);
@@ -123,11 +123,11 @@ void GameMaster::handleDeterrenceButtons(unsigned long now) {
 
 void GameMaster::enterEnding(EndingType type, unsigned long now) {
 	state_ = (type == EndingType::Win) ? GameState::Won : GameState::Loss;
-	clearEverything(now);
+	clearEverything();
 	ending_.startEnding(type, now);
 }
 
-void GameMaster::clearEverything(unsigned long now) {
+void GameMaster::clearEverything() {
 	flashBeacon_.reset();
 	cameras_.reset();
 	lcd_.clear();
