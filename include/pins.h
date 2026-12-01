@@ -27,6 +27,9 @@ namespace Pins {
 	constexpr uint8_t CAMERA_OFFICE_LED = 12;
 	constexpr uint8_t CAMERA_LIVING_ROOM_LED = 13;
 
+	// Proximity Sensor
+	constexpr uint8_t PROXIMITY_SERVO = 6;
+
 	// Other
 	constexpr uint8_t RANDOM_SOURCE = A0;
 }
