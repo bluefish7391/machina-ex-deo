@@ -3,7 +3,7 @@
 #include "config.h"
 #include "ProximitySensor.h"
 
-ProximitySensorResult ProximitySensor::update(unsigned long now, bool inputHeld) {
+ProximitySensorResult ProximitySensor::update(unsigned long now, bool inputHeld, bool prototypeBehind) {
 	if (!inputHeld) {
 		servoMotor_.update(now, false);
 		return ProximitySensorResult::InputNotHeld;
@@ -20,5 +20,13 @@ ProximitySensorResult ProximitySensor::update(unsigned long now, bool inputHeld)
 		return ProximitySensorResult::Turning;
 	}
 
+	writeSensorReading(now, prototypeBehind);
 	return ProximitySensorResult::Success;
+}
+
+void ProximitySensor::writeSensorReading(unsigned long now, bool prototypeBehind) {
+	if (now - lastSensorWrite_ < Config::PROXIMITY_WRITE_INTERVAL_MS) return;
+
+	sensorVal_ = prototypeBehind ? 200 : 20;
+	lastSensorWrite_ = now;
 }
