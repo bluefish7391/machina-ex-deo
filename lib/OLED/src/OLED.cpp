@@ -14,22 +14,20 @@ void OLED::setTextSize(uint8_t size) {
 	display_.setTextSize(size);
 }
 
-void OLED::render(const char* message) {
-    char bounded[MSG_LEN];
-    strncpy(bounded, message, MSG_LEN - 1);
-    bounded[MSG_LEN - 1] = '\0';
+void OLED::setMessage(const char* message) {
+    strncpy(buffer_, message, MSG_LEN - 1);
+    buffer_[MSG_LEN - 1] = '\0';
+}
 
-    if (strcmp(bounded, currentMessage_) == 0) return;
-
-    strncpy(currentMessage_, bounded, MSG_LEN);
-    display_.clearDisplay();
+void OLED::update() {
+	display_.clearDisplay();
     display_.setCursor(0, 0);
-    display_.print(bounded);
+    display_.print(buffer_);
     display_.display();
 }
 
 void OLED::clear() {
 	display_.clearDisplay();
 	display_.display();
-	currentMessage_[0] = '\0';
+	buffer_[0] = '\0';
 }

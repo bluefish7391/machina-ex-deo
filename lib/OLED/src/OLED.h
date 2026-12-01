@@ -15,7 +15,8 @@ public:
 	bool getInitialized() const { return initialized_; }
 
 	void setTextSize(uint8_t size);
-	void render(const char* message);
+	void setMessage(const char* message);
+	void update();
 	void clear();
 
 	// Max total characters that can fit at size 1
@@ -27,5 +28,4 @@ private:
 	bool initialized_ = false;
 
 	char buffer_[MSG_LEN];
-	char currentMessage_[MSG_LEN];
 };
