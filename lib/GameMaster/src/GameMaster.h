@@ -24,6 +24,7 @@ public:
 private:
 	Button pound_{Pins::POUND};
 	Button one_{Pins::ONE};
+	Button two_{Pins::TWO};
 	Button three_{Pins::THREE};
 
 	OLED oled_;

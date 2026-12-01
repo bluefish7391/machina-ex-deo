@@ -17,6 +17,7 @@ namespace Pins {
 	// Buttons
 	constexpr uint8_t POUND = 30;
 	constexpr uint8_t ONE = 31;
+	constexpr uint8_t TWO = 32;
 	constexpr uint8_t THREE = 33;
 
 	// LEDs

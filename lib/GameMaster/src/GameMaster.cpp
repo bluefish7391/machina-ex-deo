@@ -13,6 +13,7 @@ GameMaster::GameMaster() :
 void GameMaster::begin() {
 	pound_.begin();
 	one_.begin();
+	two_.begin();
 	three_.begin();
 
 	flashLED_.begin();
@@ -32,6 +33,7 @@ void GameMaster::begin() {
 void GameMaster::update(unsigned long now) {
 	pound_.update(now);
 	one_.update(now);
+	two_.update(now);
 	three_.update(now);
 
 	switch (state_) {
