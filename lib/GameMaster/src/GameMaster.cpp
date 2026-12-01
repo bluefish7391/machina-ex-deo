@@ -21,6 +21,7 @@ void GameMaster::begin() {
 	kitchenLED_.begin();
 	officeLED_.begin();
 	livingRoomLED_.begin();
+	servoMotor_.begin();
 
 	lcd_.begin();
 	oled_.begin();
@@ -65,8 +66,12 @@ void GameMaster::updatePlaying(unsigned long now) {
 	if (handlePowerAndWin(now)) return;
 	if (handlePrototypeAndLoss(now)) return;
 
+	RoomID prototypeCurrentRoomID = prototype_.getCurrentRoomID();
 	handleDeterrenceButtons(now); // Only do this if not sabotaged, TBA
 	cameras_.update(now);
+	proximitySensor_.update(
+		now, two_.isHeld(), prototypeCurrentRoomID == RoomID::Bedroom
+	);
 	flashBeacon_.update(now);
 
 	lcd_.update(now);

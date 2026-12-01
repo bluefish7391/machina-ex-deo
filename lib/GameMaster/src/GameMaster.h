@@ -10,6 +10,8 @@
 #include <Ending.h>
 #include <Prototype.h>
 #include <Cameras.h>
+#include "ServoMotor.h"
+#include "ProximitySensor.h"
 
 enum class GameState : uint8_t {
 	Title, Playing, Won, Loss
@@ -35,14 +37,17 @@ private:
 	LED kitchenLED_{Pins::CAMERA_KITCHEN_LED};
 	LED officeLED_{Pins::CAMERA_OFFICE_LED};
 	LED livingRoomLED_{Pins::CAMERA_LIVING_ROOM_LED};
+
+	ServoMotor servoMotor_{Pins::PROXIMITY_SERVO};
 	
 	QTEManager qteManager_{lcd_, pound_};
 	PowerManager powerManager_;
-	FlashBeacon flashBeacon_{flashLED_, powerManager_};
 	Cameras cameras_{
 		foyerLED_, kitchenLED_, 
 		officeLED_, livingRoomLED_, powerManager_
 	};
+	ProximitySensor proximitySensor_{servoMotor_, powerManager_};
+	FlashBeacon flashBeacon_{flashLED_, powerManager_};
 
 	Prototype prototype_;
 	GameState state_ = GameState::Title;
