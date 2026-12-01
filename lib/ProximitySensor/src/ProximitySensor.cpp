@@ -9,10 +9,12 @@ ProximitySensorResult ProximitySensor::update(unsigned long now, bool inputHeld,
 		return ProximitySensorResult::InputNotHeld;
 	}
 
-	if (now - lastPowerDeduction_ >= Config::PROXIMITY_COST_INTERVAL_MS
-		&& !powerManager_.trySpend(Config::POWER_COST_PROXIMITY)) {
-		servoMotor_.update(now, false);
-		return ProximitySensorResult::NoPower;
+	if (now - lastPowerDeduction_ >= Config::PROXIMITY_COST_INTERVAL_MS) {
+		if (!powerManager_.trySpend(Config::POWER_COST_PROXIMITY)) {
+			servoMotor_.update(now, false);
+			return ProximitySensorResult::NoPower;
+		}
+		lastPowerDeduction_ = now;
 	}
 
 	servoMotor_.update(now, true);
