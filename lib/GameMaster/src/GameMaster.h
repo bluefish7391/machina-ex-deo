@@ -64,7 +64,7 @@ private:
 	void updatePlaying(unsigned long now);
 	bool handlePowerAndWin(unsigned long now);
 	bool handlePrototypeAndLoss(unsigned long now);
-	void handleDeterrenceButtons(unsigned long now);
+	void handleDeterrenceInputs(unsigned long now);
 	char const* getSensorReading();
 	void enterEnding(EndingType type, unsigned long now);
 	void clearEverything(unsigned long now);

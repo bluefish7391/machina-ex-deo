@@ -66,11 +66,11 @@ void GameMaster::updatePlaying(unsigned long now) {
 	if (handlePowerAndWin(now)) return;
 	if (handlePrototypeAndLoss(now)) return;
 
+	handleDeterrenceInputs(now); // Only do this if not sabotaged, TBA
+
 	RoomID prototypeCurrentRoomID = prototype_.getCurrentRoomID();
-	// Perhaps make "handleDeterrenceSystems", 
-	// always update but only pass in whether button is pressed if not sabotaged
-	handleDeterrenceButtons(now); // Only do this if not sabotaged, TBA
 	cameras_.update(now);
+	proximitySensor_.update(now, prototypeCurrentRoomID == RoomID::Bedroom);
 	flashBeacon_.update(now);
 
 	lcd_.update(now);
@@ -104,7 +104,7 @@ bool GameMaster::handlePrototypeAndLoss(unsigned long now) {
 	return false;
 }
 
-void GameMaster::handleDeterrenceButtons(unsigned long now) {
+void GameMaster::handleDeterrenceInputs(unsigned long now) {
 	char const* msg = nullptr;
 	RoomID prototypeCurrentRoomID = prototype_.getCurrentRoomID();
 	
@@ -113,6 +113,15 @@ void GameMaster::handleDeterrenceButtons(unsigned long now) {
 			case CameraResult::Success: msg = CAMERA_SUCCESS_MSG; break;
 			case CameraResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
 			case CameraResult::OnCooldown: msg = CAMERA_COOLDOWN_MSG; break;
+		}
+	} else if (two_.isHeld()) {
+		switch (proximitySensor_.holdInput(now)) {
+			case ProximitySensorResult::InputNotHeld: break;
+			case ProximitySensorResult::Success:
+				msg = "[placeholder]";
+				break;
+			case ProximitySensorResult::Turning: msg = PROXIMITY_SENSOR_TURNING; break;
+			case ProximitySensorResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
 		}
 	} else if (three_.wasPressed()) {
 		switch (flashBeacon_.activate(now)) {
@@ -125,25 +134,8 @@ void GameMaster::handleDeterrenceButtons(unsigned long now) {
 		}
 	}
 
-	ProximitySensorResult proximitySensorResult = proximitySensor_.update(
-		now, two_.isHeld(), prototypeCurrentRoomID == RoomID::Bedroom
-	);
-	switch (proximitySensorResult) {
-		case ProximitySensorResult::InputNotHeld: break;
-		case ProximitySensorResult::Success: msg = getSensorReading(); break;
-		case ProximitySensorResult::Turning: msg = PROXIMITY_SENSOR_TURNING; break;
-		case ProximitySensorResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
-	}
-
 	if (msg != nullptr) lcd_.notify(msg, now);
 }
-
-char const* GameMaster::getSensorReading() {
-	char buf[HardwareSpecs::LCD_WIDTH];
-	snprintf(buf, HardwareSpecs::LCD_WIDTH, 
-		"Behind: %ucm", proximitySensor_.readSensorVal());
-	return buf;
-};
 
 void GameMaster::enterEnding(EndingType type, unsigned long now) {
 	state_ = (type == EndingType::Win) ? GameState::Won : GameState::Loss;
