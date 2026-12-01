@@ -5,7 +5,7 @@
 #include "PowerManager.h"
 
 enum class ProximitySensorResult : uint8_t { 
-	InputNotHeld, Success, NoPower, Turning 
+	Success, NoPower, Turning 
 };
 
 class ProximitySensor {

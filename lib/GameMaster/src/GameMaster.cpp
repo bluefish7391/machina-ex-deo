@@ -117,7 +117,6 @@ void GameMaster::handleDeterrenceInputs(unsigned long now) {
 		}
 	} else if (two_.isHeld()) {
 		switch (proximitySensor_.holdInput(now, prototypeCurrentRoomID == RoomID::Bedroom)) {
-			case ProximitySensorResult::InputNotHeld: break;
 			case ProximitySensorResult::Success:
 				char buf[16];
 				snprintf(buf, OLED::MSG_LEN, 
