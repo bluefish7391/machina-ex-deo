@@ -8,6 +8,7 @@ public:
 	ServoMotor(uint8_t pin) : pin_(pin) {}
 	void begin();
 	void update(unsigned long now, bool powered);
+	void setAngle(int angle);
 
 private:
 	Servo servo_;

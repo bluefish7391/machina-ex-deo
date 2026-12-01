@@ -14,3 +14,7 @@ void ServoMotor::update(unsigned long now, bool powered) {
 	else if (!powered && angle > 0) servo_.write(angle - 1);
 	lastTurn_ = now;
 }
+
+void ServoMotor::setAngle(int angle) {
+	servo_.write(angle);
+}
