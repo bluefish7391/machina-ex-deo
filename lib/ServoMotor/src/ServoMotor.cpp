@@ -18,3 +18,7 @@ void ServoMotor::update(unsigned long now, bool powered) {
 void ServoMotor::setAngle(int angle) {
 	servo_.write(angle);
 }
+
+int ServoMotor::getAngle() {
+	return servo_.read();
+}

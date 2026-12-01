@@ -9,6 +9,7 @@ public:
 	void begin();
 	void update(unsigned long now, bool powered);
 	void setAngle(int angle);
+	int getAngle();
 
 private:
 	Servo servo_;
