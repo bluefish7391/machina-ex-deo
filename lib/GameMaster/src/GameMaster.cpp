@@ -70,9 +70,8 @@ void GameMaster::updatePlaying(unsigned long now) {
 
 	handleDeterrenceInputs(now); // Only do this if not sabotaged, TBA
 
-	RoomID prototypeCurrentRoomID = prototype_.getCurrentRoomID();
 	cameras_.update(now);
-	proximitySensor_.update(now, prototypeCurrentRoomID == RoomID::Bedroom);
+	proximitySensor_.update(now);
 	flashBeacon_.update(now);
 
 	lcd_.update(now);
@@ -117,7 +116,7 @@ void GameMaster::handleDeterrenceInputs(unsigned long now) {
 			case CameraResult::OnCooldown: msg = CAMERA_COOLDOWN_MSG; break;
 		}
 	} else if (two_.isHeld()) {
-		switch (proximitySensor_.holdInput(now)) {
+		switch (proximitySensor_.holdInput(now, prototypeCurrentRoomID == RoomID::Bedroom)) {
 			case ProximitySensorResult::InputNotHeld: break;
 			case ProximitySensorResult::Success:
 				char buf[16];
