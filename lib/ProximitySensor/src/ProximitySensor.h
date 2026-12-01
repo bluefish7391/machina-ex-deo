@@ -2,12 +2,20 @@
 #include <Arduino.h>
 #include <config.h>
 #include "ServoMotor.h"
+#include "PowerManager.h"
+
+enum class ProximitySensorResult : uint8_t { 
+	InputNotHeld, Success, NoPower, Turning 
+};
 
 class ProximitySensor {
 public:
-	ProximitySensor(ServoMotor servoMotor) : servoMotor_(servoMotor) {}
-	void update(unsigned long now);
+	ProximitySensor(ServoMotor servoMotor, PowerManager powerManager) 
+		: servoMotor_(servoMotor), powerManager_(powerManager) {}
+	ProximitySensorResult update(unsigned long now, bool inputHeld);
 
 private:
 	ServoMotor servoMotor_;
+	PowerManager powerManager_;
+	unsigned long lastPowerDeduction_ = 0;
 };

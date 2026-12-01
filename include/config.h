@@ -33,6 +33,7 @@ namespace Config {
 	//Deterrence
 	//===============================================
 	constexpr unsigned long FLASH_COOLDOWN_MS = 15000;
+	constexpr unsigned long PROXIMITY_COST_INTERVAL_MS = 3000;
 	constexpr unsigned long CAMERA_COOLDOWN_MS = 20000;
 	constexpr uint8_t CAMERA_FAIL_CHANCE = 10;
 
