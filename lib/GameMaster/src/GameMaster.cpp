@@ -26,7 +26,6 @@ void GameMaster::begin() {
 
 	lcd_.setLine(0, " MACHINA EX DEO ");
 	lcd_.setLine(1, "TAP [#] TO BEGIN");
-	lcd_.update(millis());
 }
 
 void GameMaster::update(unsigned long now) {
@@ -49,7 +48,6 @@ void GameMaster::updateTitle(unsigned long now) {
 	if (!pound_.wasPressed()) return;
 	if (!oled_.getInitialized()) {
 		lcd_.setLine(1, "OLED start fail");
-		lcd_.update(now);
 		return;
 	}
 
