@@ -15,7 +15,8 @@ public:
 	void render(const char* message);
 	void clear();
 
-	static constexpr uint8_t MSG_LEN = 64;
+	// Max total characters that can fit at size 1
+	static constexpr uint8_t MSG_LEN = 168;
 
 private:
 	OLEDState state_;
