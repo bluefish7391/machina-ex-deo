@@ -28,6 +28,5 @@ void OLED::update() {
 
 void OLED::clear() {
 	display_.clearDisplay();
-	display_.display();
 	buffer_[0] = '\0';
 }
