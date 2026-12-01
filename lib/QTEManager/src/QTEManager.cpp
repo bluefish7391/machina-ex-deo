@@ -2,7 +2,7 @@
 #include <QTEManager.h>
 #include <config.h>
 
-QTEManager::QTEManager(LCD& lcd, Button& space) : lcd_(lcd), space_(space) {}
+QTEManager::QTEManager(LCD& lcd, Button& space) : lcd_(lcd), pound_(space) {}
 
 void QTEManager::begin(unsigned long now) {
 	lastQTEStart_ = now;
@@ -56,7 +56,7 @@ void QTEManager::startQTE(unsigned long now) {
 }
 
 void QTEManager::updateQTE(unsigned long now) {
-	if (space_.wasPressed()) {
+	if (pound_.wasPressed()) {
 		tapped_ = true;
 	}
 

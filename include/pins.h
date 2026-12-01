@@ -15,11 +15,16 @@ namespace Pins {
     constexpr uint8_t LCD_D7 = 27;
 
 	// Buttons
-	constexpr uint8_t SPACE = 30;
+	constexpr uint8_t POUND = 30;
 	constexpr uint8_t ONE = 31;
+	constexpr uint8_t THREE = 33;
 
 	// LEDs
 	constexpr uint8_t FLASH_LED = 10;
+	constexpr uint8_t CAMERA_FOYER_LED = 11;
+	constexpr uint8_t CAMERA_KITCHEN_LED = 12;
+	constexpr uint8_t CAMERA_OFFICE_LED = 13;
+	constexpr uint8_t CAMERA_LIVING_ROOM_LED = 14;
 
 	// Other
 	constexpr uint8_t RANDOM_SOURCE = A0;

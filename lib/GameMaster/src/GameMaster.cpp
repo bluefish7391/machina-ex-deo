@@ -11,9 +11,15 @@ GameMaster::GameMaster() :
 	ending_(lcd_, oled_) {}
 
 void GameMaster::begin() {
-	space_.begin();
+	pound_.begin();
 	one_.begin();
+	three_.begin();
+
 	flashLED_.begin();
+	foyerLED_.begin();
+	kitchenLED_.begin();
+	officeLED_.begin();
+	livingRoomLED_.begin();
 
 	lcd_.begin();
 	oled_.begin();
@@ -24,8 +30,9 @@ void GameMaster::begin() {
 }
 
 void GameMaster::update(unsigned long now) {
-	space_.update(now);
+	pound_.update(now);
 	one_.update(now);
+	three_.update(now);
 
 	switch (state_) {
 		case GameState::Title: updateTitle(now); break;
@@ -36,7 +43,7 @@ void GameMaster::update(unsigned long now) {
 }
 
 void GameMaster::updateTitle(unsigned long now) {
-	if (!space_.wasPressed()) return;
+	if (!pound_.wasPressed()) return;
 	if (!oled_.getInitialized()) {
 		lcd_.setLine(1, "OLED start fail");
 		lcd_.update(now);
@@ -45,41 +52,63 @@ void GameMaster::updateTitle(unsigned long now) {
 
 	randomSeed(micros() ^ analogRead(Pins::RANDOM_SOURCE));
 
-	state_ = GameState::Playing;
 	clearEverything(now);
-
 	powerManager_.begin(now);
 	qteManager_.begin(now);
 	prototype_.begin(now);
+	state_ = GameState::Playing;
 }
 
 void GameMaster::updatePlaying(unsigned long now) {
+	if (handlePowerAndWin(now)) return;
+	if (handlePrototypeAndLoss(now)) return;
+
+	handleDeterrenceButtons(now); // Only do this if not sabotaged, TBA
+	cameras_.update(now);
+	flashBeacon_.update(now);
+
+	lcd_.update(now);
+}
+
+bool GameMaster::handlePowerAndWin(unsigned long now) {
 	powerManager_.update(now);
-	if (powerManager_.getPower() >= Config::POWER_TO_WIN) {
-		prototype_.die();
-		state_ = GameState::Won;
-		clearEverything(now);
-		ending_.startEnding(EndingType::Win, now);
-		return;
-	}
 
 	uint8_t power = powerManager_.getPower();
 	char buf[OLED::MSG_LEN];
-	snprintf(buf, OLED::MSG_LEN, "Power:\n%d/%d",
-		static_cast<int>(power), 
-		static_cast<int>(Config::POWER_TO_WIN));
+	snprintf(buf, OLED::MSG_LEN, "Power:\n%u/%u",
+		power, Config::POWER_TO_WIN);
 	oled_.render(buf);
 
+	if (powerManager_.getPower() < Config::POWER_TO_WIN) {
+		return false;
+	}
+	
+	prototype_.die();
+	enterEnding(EndingType::Win, now);
+	return true;
+}
+
+bool GameMaster::handlePrototypeAndLoss(unsigned long now) {
 	prototype_.update(now);
 	if (prototype_.killedPlayer()) {
-		state_ = GameState::Loss;
-		clearEverything(now);
-		ending_.startEnding(EndingType::Loss, now);
-		return;
+		enterEnding(EndingType::Loss, now);
+		return true;
 	}
 
+	return false;
+}
+
+void GameMaster::handleDeterrenceButtons(unsigned long now) {
+	char const* msg = nullptr;
+	RoomID prototypeCurrentRoomID = prototype_.getCurrentRoomID();
+	
 	if (one_.wasPressed()) {
-		const char* msg = nullptr;
+		switch (cameras_.activate(now, prototypeCurrentRoomID)) {
+			case CameraResult::Success: msg = CAMERA_SUCCESS_MSG; break;
+			case CameraResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
+			case CameraResult::OnCooldown: msg = CAMERA_COOLDOWN_MSG; break;
+		}
+	} else if (three_.wasPressed()) {
 		switch (flashBeacon_.activate(now)) {
 			case FlashResult::Success: 
 				msg = FLASH_SUCCESS_MSG;
@@ -88,15 +117,20 @@ void GameMaster::updatePlaying(unsigned long now) {
 			case FlashResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
 			case FlashResult::OnCooldown: msg = FLASH_COOLDOWN_MSG; break;
 		}
-		lcd_.notify(msg, now);
 	}
-	flashBeacon_.update(now);
 
-	lcd_.update(now);
+	if (msg != nullptr) lcd_.notify(msg, now);
+}
+
+void GameMaster::enterEnding(EndingType type, unsigned long now) {
+	state_ = (type == EndingType::Win) ? GameState::Won : GameState::Loss;
+	clearEverything(now);
+	ending_.startEnding(type, now);
 }
 
 void GameMaster::clearEverything(unsigned long now) {
 	flashBeacon_.reset();
+	cameras_.reset();
 	lcd_.clear();
 	lcd_.update(now);
 	oled_.clear();

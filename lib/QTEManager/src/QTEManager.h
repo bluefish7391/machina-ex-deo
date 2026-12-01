@@ -21,7 +21,7 @@ public:
 
 private:
 	LCD& lcd_;
-	Button& space_;
+	Button& pound_;
 	static constexpr uint8_t WIDTH = HardwareSpecs::LCD_WIDTH;
 	static constexpr unsigned long QTE_HINT_LIFETIME = 1500;
 	static constexpr char BLANK_CHAR = 'o';
