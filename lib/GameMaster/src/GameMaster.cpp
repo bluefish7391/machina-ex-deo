@@ -11,6 +11,8 @@ GameMaster::GameMaster() :
 	ending_(lcd_, oled_) {}
 
 void GameMaster::begin() {
+	Serial.begin(9600);
+
 	pound_.begin();
 	one_.begin();
 	two_.begin();
