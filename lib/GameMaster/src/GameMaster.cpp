@@ -68,6 +68,7 @@ void GameMaster::updatePlaying(unsigned long now) {
 	flashBeacon_.update(now);
 
 	lcd_.update(now);
+	oled_.update(now);
 }
 
 bool GameMaster::handlePowerAndWin(unsigned long now) {
@@ -77,7 +78,7 @@ bool GameMaster::handlePowerAndWin(unsigned long now) {
 	char buf[OLED::MSG_LEN];
 	snprintf(buf, OLED::MSG_LEN, "Power:\n%u/%u",
 		power, Config::POWER_TO_WIN);
-	oled_.render(buf);
+	oled_.setMessage(buf);
 
 	if (powerManager_.getPower() < Config::POWER_TO_WIN) {
 		return false;
