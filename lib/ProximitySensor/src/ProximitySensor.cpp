@@ -3,13 +3,18 @@
 #include "config.h"
 #include "ProximitySensor.h"
 
-ProximitySensorResult ProximitySensor::update(unsigned long now, bool inputHeld, bool prototypeBehind) {
-	if (!inputHeld) {
+void ProximitySensor::holdInput() {
+	inputHeldThisUpdate_ = true;
+}
+
+ProximitySensorResult ProximitySensor::update(unsigned long now, bool prototypeBehind) {
+	if (!inputHeldThisUpdate_) {
 		active_ = false;
 		servoMotor_.update(now, false);
 		return ProximitySensorResult::InputNotHeld;
 	}
 
+	inputHeldThisUpdate_ = false;
 	if (now - lastPowerDeduction_ >= Config::PROXIMITY_COST_INTERVAL_MS) {
 		if (!powerManager_.trySpend(Config::POWER_COST_PROXIMITY)) {
 			active_ = false;
