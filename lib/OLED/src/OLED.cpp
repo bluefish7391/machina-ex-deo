@@ -22,9 +22,12 @@ void OLED::setMessage(const char* message) {
 
 void OLED::update() {
 	if (!initialized_) return;
+	if (strcmp(current_, buffer_) == 0) return;
+
+	strncpy(current_, buffer_, MSG_LEN);
 	display_.clearDisplay();
     display_.setCursor(0, 0);
-    display_.print(buffer_);
+    display_.print(current_);
     display_.display();
 }
 
@@ -32,4 +35,5 @@ void OLED::clear() {
 	if (!initialized_) return;
 	display_.clearDisplay();
 	buffer_[0] = '\0';
+	current_[0] = '\0';
 }

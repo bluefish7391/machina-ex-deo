@@ -23,5 +23,6 @@ private:
 	Adafruit_SSD1306 display_;
 	bool initialized_ = false;
 
-	char buffer_[MSG_LEN];
+	char buffer_[MSG_LEN] = {};
+	char current_[MSG_LEN] = {};
 };
