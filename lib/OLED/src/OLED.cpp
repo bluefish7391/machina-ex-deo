@@ -1,5 +1,4 @@
 #include <Adafruit_SSD1306.h>
-#include <hardwareSpecs.h>
 #include "OLED.h"
 
 void OLED::begin() {
