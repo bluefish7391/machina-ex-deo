@@ -118,10 +118,9 @@ void GameMaster::handleDeterrenceInputs(unsigned long now) {
 	} else if (two_.isHeld()) {
 		switch (proximitySensor_.holdInput(now, prototypeCurrentRoomID == RoomID::Bedroom)) {
 			case ProximitySensorResult::Success:
-				char buf[16];
-				snprintf(buf, OLED::MSG_LEN, 
+				snprintf(proximityMessage_, OLED::MSG_LEN, 
 					"Behind: %ucm", proximitySensor_.readSensorVal());
-				msg = buf;
+				msg = proximityMessage_;
 				break;
 			case ProximitySensorResult::Turning: msg = PROXIMITY_SENSOR_TURNING; break;
 			case ProximitySensorResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;

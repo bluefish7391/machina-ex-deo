@@ -59,6 +59,7 @@ private:
 	const char CAMERA_COOLDOWN_MSG[16] = "CAMS COOLDOWN";
 	const char CAMERA_SUCCESS_MSG[16] = "CAMS SUCCESS";
 	const char PROXIMITY_SENSOR_TURNING[16] = "TURNING...";
+	char proximityMessage_[16] = {};
 
 	void updateTitle(unsigned long now);
 	void updatePlaying(unsigned long now);
