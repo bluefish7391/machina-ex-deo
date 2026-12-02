@@ -11,8 +11,11 @@ GameMaster::GameMaster() :
 	ending_(lcd_, oled_) {}
 
 void GameMaster::begin() {
+	Serial.begin(9600);
+
 	pound_.begin();
 	one_.begin();
+	two_.begin();
 	three_.begin();
 
 	flashLED_.begin();
@@ -20,6 +23,7 @@ void GameMaster::begin() {
 	kitchenLED_.begin();
 	officeLED_.begin();
 	livingRoomLED_.begin();
+	servoMotor_.begin();
 
 	lcd_.begin();
 	oled_.begin();
@@ -31,6 +35,7 @@ void GameMaster::begin() {
 void GameMaster::update(unsigned long now) {
 	pound_.update(now);
 	one_.update(now);
+	two_.update(now);
 	three_.update(now);
 
 	switch (state_) {
@@ -64,8 +69,10 @@ void GameMaster::updatePlaying(unsigned long now) {
 	if (handlePowerAndWin(now)) return;
 	if (handlePrototypeAndLoss(now)) return;
 
-	handleDeterrenceButtons(now); // Only do this if not sabotaged, TBA
+	handleDeterrenceInputs(now); // Only do this if not sabotaged, TBA
+
 	cameras_.update(now);
+	proximitySensor_.update(now);
 	flashBeacon_.update(now);
 }
 
@@ -97,7 +104,7 @@ bool GameMaster::handlePrototypeAndLoss(unsigned long now) {
 	return false;
 }
 
-void GameMaster::handleDeterrenceButtons(unsigned long now) {
+void GameMaster::handleDeterrenceInputs(unsigned long now) {
 	char const* msg = nullptr;
 	RoomID prototypeCurrentRoomID = prototype_.getCurrentRoomID();
 	
@@ -106,6 +113,16 @@ void GameMaster::handleDeterrenceButtons(unsigned long now) {
 			case CameraResult::Success: msg = CAMERA_SUCCESS_MSG; break;
 			case CameraResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
 			case CameraResult::OnCooldown: msg = CAMERA_COOLDOWN_MSG; break;
+		}
+	} else if (two_.isHeld()) {
+		switch (proximitySensor_.holdInput(now, prototypeCurrentRoomID == RoomID::Bedroom)) {
+			case ProximitySensorResult::Success:
+				snprintf(proximityMessage_, OLED::MSG_LEN, 
+					"Behind: %ucm", proximitySensor_.readSensorVal());
+				msg = proximityMessage_;
+				break;
+			case ProximitySensorResult::Turning: msg = PROXIMITY_SENSOR_TURNING; break;
+			case ProximitySensorResult::NoPower: msg = INSUFFICIENT_POWER_MSG; break;
 		}
 	} else if (three_.wasPressed()) {
 		switch (flashBeacon_.activate(now)) {
@@ -128,8 +145,9 @@ void GameMaster::enterEnding(EndingType type, unsigned long now) {
 }
 
 void GameMaster::clearEverything() {
-	flashBeacon_.reset();
 	cameras_.reset();
+	proximitySensor_.reset();
+	flashBeacon_.reset();
 	lcd_.clear();
 	oled_.clear();
 }
