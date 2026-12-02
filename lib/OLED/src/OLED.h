@@ -1,27 +1,28 @@
 #pragma once
 #include <Arduino.h>
 #include <Adafruit_SSD1306.h>
-
-enum OLEDState {
-	DisplayingPower,
-};
+#include "hardwareSpecs.h"
 
 class OLED {
 public:
-	OLED();
+	OLED() : display_(
+		HardwareSpecs::OLED_WIDTH, HardwareSpecs::OLED_HEIGHT, 
+		&Wire, -1) {}
 	void begin();
 	bool getInitialized() const { return initialized_; }
+
 	void setTextSize(uint8_t size);
-	void render(const char* message);
+	void setMessage(const char* message);
+	void update();
 	void clear();
 
-	static constexpr uint8_t MSG_LEN = 64;
+	// Max total characters that can fit at size 1
+	static constexpr uint8_t MSG_LEN = 168;
 
 private:
-	OLEDState state_;
 	Adafruit_SSD1306 display_;
 	bool initialized_ = false;
 
-	static constexpr uint8_t WIDTH = 128, HEIGHT = 64;
-	char currentMessage_[MSG_LEN] = "";
+	char buffer_[MSG_LEN] = {};
+	char current_[MSG_LEN] = {};
 };

@@ -67,5 +67,5 @@ private:
 	bool handlePrototypeAndLoss(unsigned long now);
 	void handleDeterrenceInputs(unsigned long now);
 	void enterEnding(EndingType type, unsigned long now);
-	void clearEverything(unsigned long now);
+	void clearEverything();
 };

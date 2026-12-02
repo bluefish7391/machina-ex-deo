@@ -30,7 +30,6 @@ void GameMaster::begin() {
 
 	lcd_.setLine(0, " MACHINA EX DEO ");
 	lcd_.setLine(1, "TAP [#] TO BEGIN");
-	lcd_.update(millis());
 }
 
 void GameMaster::update(unsigned long now) {
@@ -45,19 +44,21 @@ void GameMaster::update(unsigned long now) {
 		case GameState::Won: ending_.update(now); break;
 		case GameState::Loss: ending_.update(now); break;
 	}
+
+	lcd_.update(now);
+	oled_.update();
 }
 
 void GameMaster::updateTitle(unsigned long now) {
 	if (!pound_.wasPressed()) return;
 	if (!oled_.getInitialized()) {
 		lcd_.setLine(1, "OLED start fail");
-		lcd_.update(now);
 		return;
 	}
 
 	randomSeed(micros() ^ analogRead(Pins::RANDOM_SOURCE));
 
-	clearEverything(now);
+	clearEverything();
 	powerManager_.begin(now);
 	qteManager_.begin(now);
 	prototype_.begin(now);
@@ -73,8 +74,6 @@ void GameMaster::updatePlaying(unsigned long now) {
 	cameras_.update(now);
 	proximitySensor_.update(now);
 	flashBeacon_.update(now);
-
-	lcd_.update(now);
 }
 
 bool GameMaster::handlePowerAndWin(unsigned long now) {
@@ -84,7 +83,7 @@ bool GameMaster::handlePowerAndWin(unsigned long now) {
 	char buf[OLED::MSG_LEN];
 	snprintf(buf, OLED::MSG_LEN, "Power:\n%u/%u",
 		power, Config::POWER_TO_WIN);
-	oled_.render(buf);
+	oled_.setMessage(buf);
 
 	if (powerManager_.getPower() < Config::POWER_TO_WIN) {
 		return false;
@@ -141,15 +140,14 @@ void GameMaster::handleDeterrenceInputs(unsigned long now) {
 
 void GameMaster::enterEnding(EndingType type, unsigned long now) {
 	state_ = (type == EndingType::Win) ? GameState::Won : GameState::Loss;
-	clearEverything(now);
+	clearEverything();
 	ending_.startEnding(type, now);
 }
 
-void GameMaster::clearEverything(unsigned long now) {
+void GameMaster::clearEverything() {
 	cameras_.reset();
 	proximitySensor_.reset();
 	flashBeacon_.reset();
 	lcd_.clear();
-	lcd_.update(now);
 	oled_.clear();
 }
