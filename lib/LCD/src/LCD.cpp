@@ -46,6 +46,7 @@ void LCD::notify(const char* message, unsigned long now) {
 	notify(message, now, Config::DEFAULT_NOTIFICATION_LIFETIME); 
 }
 void LCD::notify(const char* message, unsigned long now, unsigned long lifetime) {
+	if (message == nullptr) return;
 	setLine(NOTIFICATION_ROW, message);
 	notificationActive_ = true;
 	lastNotificationDisplayed_ = now;
