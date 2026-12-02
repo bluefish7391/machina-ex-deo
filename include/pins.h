@@ -17,6 +17,7 @@ namespace Pins {
 	// Buttons
 	constexpr uint8_t POUND = 30;
 	constexpr uint8_t ONE = 31;
+	constexpr uint8_t TWO = 32;
 	constexpr uint8_t THREE = 33;
 
 	// LEDs
@@ -25,6 +26,9 @@ namespace Pins {
 	constexpr uint8_t CAMERA_KITCHEN_LED = 11;
 	constexpr uint8_t CAMERA_OFFICE_LED = 12;
 	constexpr uint8_t CAMERA_LIVING_ROOM_LED = 13;
+
+	// Proximity Sensor
+	constexpr uint8_t PROXIMITY_SERVO = 6;
 
 	// Other
 	constexpr uint8_t RANDOM_SOURCE = A0;
