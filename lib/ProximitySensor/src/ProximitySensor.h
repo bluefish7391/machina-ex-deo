@@ -10,7 +10,7 @@ enum class ProximitySensorResult : uint8_t {
 
 class ProximitySensor {
 public:
-	ProximitySensor(ServoMotor servoMotor, PowerManager powerManager) 
+	ProximitySensor(ServoMotor& servoMotor, PowerManager& powerManager) 
 		: servoMotor_(servoMotor), powerManager_(powerManager) {}
 	ProximitySensorResult holdInput(unsigned long now, bool prototypeBehind);
 	void update(unsigned long now);
@@ -18,8 +18,8 @@ public:
 	uint8_t readSensorVal() const;
 
 private:
-	ServoMotor servoMotor_;
-	PowerManager powerManager_;
+	ServoMotor& servoMotor_;
+	PowerManager& powerManager_;
 	
 	bool servoPoweredThisUpdate_ = false;
 	unsigned long lastPowerDeduction_ = 0;
