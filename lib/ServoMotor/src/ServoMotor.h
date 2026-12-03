@@ -9,12 +9,13 @@ public:
 	void begin();
 	void update(unsigned long now, bool powered);
 	void setAngle(int angle);
-	int getAngle();
+	uint8_t getAngle();
 
 private:
 	Servo servo_;
 	uint8_t pin_;
 
+	uint8_t angle_ = 0;
 	unsigned long lastTurn_ = 0;
 	static constexpr unsigned long TURN_UPDATE_INTERVAL_MS = 33;
 };
