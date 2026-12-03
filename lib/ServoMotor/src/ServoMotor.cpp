@@ -17,11 +17,7 @@ void ServoMotor::update(unsigned long now, bool powered) {
 	lastTurn_ = now;
 }
 
-void ServoMotor::setAngle(int angle) {
-	angle_ = angle;
-	servo_.write(angle_);
-}
+void ServoMotor::setIncrement(uint8_t increment) { increment_ = increment; }
 
-uint8_t ServoMotor::getAngle() {
-	return angle_;
-}
+void ServoMotor::setAngle(uint8_t angle) { angle_ = angle; }
+uint8_t ServoMotor::getAngle() { return angle_; }
