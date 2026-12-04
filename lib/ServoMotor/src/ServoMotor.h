@@ -7,7 +7,7 @@ class ServoMotor {
 public:
 	ServoMotor(uint8_t pin) : pin_(pin) {}
 	void begin();
-	void update(unsigned long now, bool powered);
+	void update(unsigned long now);
 	void setIncrement(uint8_t increment);
 	void setTargetAngle(uint8_t angle);
 
