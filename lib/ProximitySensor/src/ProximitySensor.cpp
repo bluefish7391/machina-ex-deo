@@ -4,7 +4,6 @@
 #include "ProximitySensor.h"
 
 void ProximitySensor::begin() {
-	servoMotor_.begin();
 	reset();
 }
 
