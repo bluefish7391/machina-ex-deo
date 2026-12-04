@@ -35,3 +35,8 @@ void ServoMotor::setTargetAngle(uint8_t angle) {
 bool ServoMotor::isAtTarget() const { 
 	return targetAngle_ == currentAngle_; 
 }
+
+void ServoMotor::snapTo(uint8_t angle) {
+	targetAngle_ = currentAngle_ = angle > 180 ? 180 : angle;
+	servo_.write(currentAngle_);
+}

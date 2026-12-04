@@ -8,6 +8,8 @@ public:
 	ServoMotor(uint8_t pin) : pin_(pin) {}
 	void begin();
 	void update(unsigned long now);
+
+	void snapTo(uint8_t angle);
 	void setIncrement(uint8_t increment);
 	void setTargetAngle(uint8_t angle);
 	bool isAtTarget() const;
