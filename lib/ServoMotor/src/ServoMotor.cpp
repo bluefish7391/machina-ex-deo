@@ -11,7 +11,7 @@ void ServoMotor::begin() {
 }
 
 void ServoMotor::update(unsigned long now) {
-	if (now - lastTurn_ < TURN_UPDATE_INTERVAL_MS) return;
+	if (targetAngle_ == currentAngle_ || - lastTurn_ < TURN_UPDATE_INTERVAL_MS) return;
 
 	uint8_t diff = abs(targetAngle_ - currentAngle_);
 	if (diff <= increment_) {
