@@ -4,6 +4,7 @@
 
 void HeadTracker::begin() {
 	mpu_.initialize();
+	reset();
 }
 
 void HeadTracker::update(unsigned long now) {
@@ -24,4 +25,8 @@ void HeadTracker::checkHeadRotating() {
 	headRotating_ = gx > THRESHOLD_VAL
 		|| gy > THRESHOLD_VAL
 		|| gz > THRESHOLD_VAL;
+}
+
+void HeadTracker::reset() {
+	headRotating_ = false;
 }

@@ -8,6 +8,7 @@ class HeadTracker {
 public:
 	HeadTracker() {};
 	void begin();
+	void reset();
 	void update(unsigned long now);
 	bool isHeadRotating();
 
