@@ -28,6 +28,8 @@ void ProximitySensor::update(unsigned long now) {
 }
 
 void ProximitySensor::reset() {
+	servoPoweredThisUpdate_ = false;
+	sensorVal_ = 0;
 	servoMotor_.snapTo(0);
 }
 
