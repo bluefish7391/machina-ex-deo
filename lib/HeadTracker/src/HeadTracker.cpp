@@ -7,5 +7,10 @@ void HeadTracker::begin() {
 }
 
 bool HeadTracker::isHeadRotating() {
-	return true;
+	int16_t gx, gy, gz;
+	mpu_.getRotation(&gx, &gy, &gz);
+
+	return gx > THRESHOLD_VAL
+		|| gy > THRESHOLD_VAL
+		|| gz > THRESHOLD_VAL;
 }

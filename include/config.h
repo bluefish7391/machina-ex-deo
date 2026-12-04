@@ -39,6 +39,12 @@ namespace Config {
 	constexpr uint8_t CAMERA_FAIL_CHANCE = 10;
 
 	//===============================================
+	//Gyroscope
+	//===============================================
+	constexpr int16_t THRESHOLD_DEG_PER_SEC = 20;
+	constexpr int16_t ROTATION_CONVERSION_FACTOR = 131;
+
+	//===============================================
 	//Text Displays
 	//===============================================
 	constexpr unsigned long DEFAULT_NOTIFICATION_LIFETIME = 4000;
