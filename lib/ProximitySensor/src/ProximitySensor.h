@@ -13,6 +13,8 @@ class ProximitySensor {
 public:
 	ProximitySensor(ServoMotor& servoMotor, PowerManager& powerManager) 
 		: servoMotor_(servoMotor), powerManager_(powerManager) {}
+	void begin();
+
 	ProximitySensorResult holdInput(unsigned long now, bool prototypeBehind);
 	void update(unsigned long now);
 	void reset();

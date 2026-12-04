@@ -3,6 +3,11 @@
 #include "config.h"
 #include "ProximitySensor.h"
 
+void ProximitySensor::begin() {
+	servoMotor_.begin();
+	reset();
+}
+
 ProximitySensorResult ProximitySensor::holdInput(unsigned long now, bool prototypeBehind) {
 	if (now - lastPowerDeduction_ >= Config::PROXIMITY_COST_INTERVAL_MS) {
 		if (!powerManager_.trySpend(Config::POWER_COST_PROXIMITY)) {
