@@ -12,6 +12,7 @@ ProximitySensorResult ProximitySensor::holdInput(unsigned long now, bool prototy
 	}
 
 	servoPoweredThisUpdate_ = true;
+	servoMotor_.setTargetAngle(90);
 	if (!servoMotor_.isAtTarget()) {
 		return ProximitySensorResult::Turning;
 	}
@@ -21,7 +22,7 @@ ProximitySensorResult ProximitySensor::holdInput(unsigned long now, bool prototy
 }
 
 void ProximitySensor::update(unsigned long now) {
-	servoMotor_.setTargetAngle(servoPoweredThisUpdate_ ? 90 : 0);
+	if (!servoPoweredThisUpdate_) servoMotor_.setTargetAngle(0);
 	servoMotor_.update(now);
 	servoPoweredThisUpdate_ = false;
 }
