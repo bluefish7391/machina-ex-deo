@@ -25,6 +25,12 @@ void ServoMotor::update(unsigned long now) {
 	lastTurn_ = now;
 }
 
-void ServoMotor::setIncrement(uint8_t increment) { increment_ = increment; }
-void ServoMotor::setTargetAngle(uint8_t angle) { targetAngle_ = angle; }
+void ServoMotor::setIncrement(uint8_t increment) { 
+	increment_ = increment == 0 ? 1 : increment; 
+}
+
+void ServoMotor::setTargetAngle(uint8_t angle) { 
+	targetAngle_ = angle > 180 ? 180 : angle;
+}
+
 uint8_t ServoMotor::getCurrentAngle() const { return currentAngle_; }
