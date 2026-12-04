@@ -13,13 +13,12 @@ void ServoMotor::begin() {
 void ServoMotor::update(unsigned long now) {
 	if (targetAngle_ == currentAngle_ || - lastTurn_ < TURN_UPDATE_INTERVAL_MS) return;
 
-	uint8_t diff = abs(targetAngle_ - currentAngle_);
-	if (diff <= increment_) {
-		currentAngle_ = targetAngle_;
-	} else {
-		currentAngle_ = targetAngle_ > currentAngle_
-			? currentAngle_ + increment_ : currentAngle_ - increment_;
-	}
+	bool forward = targetAngle_ > currentAngle_;
+	uint8_t remaining = forward ? targetAngle_ - currentAngle_
+	    : currentAngle_ - targetAngle_;
+	uint8_t step = remaining < increment_ ? remaining : increment_;
+
+	currentAngle_ = forward ? currentAngle_ + step : currentAngle_ - step;
 	
 	servo_.write(currentAngle_);
 	lastTurn_ = now;
