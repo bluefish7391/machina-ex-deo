@@ -8,6 +8,7 @@ class HeadTracker {
 public:
 	HeadTracker() {};
 	void begin();
+	void update(unsigned long now);
 	bool isHeadRotating();
 
 private:
@@ -15,4 +16,8 @@ private:
 	static constexpr int16_t THRESHOLD_VAL = 
 		Config::THRESHOLD_DEG_PER_SEC
 		* Config::ROTATION_CONVERSION_FACTOR;
+
+	unsigned long lastCheck_ = 0;
+	bool headRotating_ = false;
+	void checkHeadRotating();
 };

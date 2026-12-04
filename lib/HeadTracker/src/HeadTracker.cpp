@@ -6,11 +6,22 @@ void HeadTracker::begin() {
 	mpu_.initialize();
 }
 
+void HeadTracker::update(unsigned long now) {
+	if (now - lastCheck_ > Config::ROTATION_CHECK_INTERVAL_MS) {
+		checkHeadRotating();
+		lastCheck_ = now;
+	}
+}
+
 bool HeadTracker::isHeadRotating() {
+	return headRotating_;
+}
+
+void HeadTracker::checkHeadRotating() {
 	int16_t gx, gy, gz;
 	mpu_.getRotation(&gx, &gy, &gz);
 
-	return gx > THRESHOLD_VAL
+	headRotating_ = gx > THRESHOLD_VAL
 		|| gy > THRESHOLD_VAL
 		|| gz > THRESHOLD_VAL;
 }

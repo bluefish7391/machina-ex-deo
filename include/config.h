@@ -43,6 +43,7 @@ namespace Config {
 	//===============================================
 	constexpr int16_t THRESHOLD_DEG_PER_SEC = 20;
 	constexpr int16_t ROTATION_CONVERSION_FACTOR = 131;
+	constexpr unsigned long ROTATION_CHECK_INTERVAL_MS = 50;
 
 	//===============================================
 	//Text Displays
