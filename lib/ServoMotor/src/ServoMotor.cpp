@@ -19,7 +19,7 @@ void ServoMotor::update(unsigned long now) {
 	uint8_t step = remaining < increment_ ? remaining : increment_;
 
 	currentAngle_ = forward ? currentAngle_ + step : currentAngle_ - step;
-	
+
 	servo_.write(currentAngle_);
 	lastTurn_ = now;
 }
@@ -32,4 +32,6 @@ void ServoMotor::setTargetAngle(uint8_t angle) {
 	targetAngle_ = angle > 180 ? 180 : angle;
 }
 
-uint8_t ServoMotor::getCurrentAngle() const { return currentAngle_; }
+bool ServoMotor::isAtTarget() const { 
+	return targetAngle_ == currentAngle_; 
+}
