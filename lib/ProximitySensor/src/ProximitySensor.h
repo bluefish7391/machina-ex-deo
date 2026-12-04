@@ -29,5 +29,8 @@ private:
 	unsigned long lastSensorWrite_ = 0;
 	uint8_t sensorVal_ = 0;
 
+	static constexpr uint8_t SENSING_ANGLE = 90;
+	static constexpr uint8_t RESTING_ANGLE = 0;
+
 	void writeSensorReading(unsigned long now, bool prototypeBehind);
 };
