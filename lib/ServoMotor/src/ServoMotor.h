@@ -10,6 +10,7 @@ public:
 	void update(unsigned long now);
 	void setIncrement(uint8_t increment);
 	void setTargetAngle(uint8_t angle);
+	uint8_t getCurrentAngle() const;
 
 private:
 	Servo servo_;
