@@ -3,6 +3,10 @@
 #include "config.h"
 #include "ProximitySensor.h"
 
+void ProximitySensor::begin() {
+	reset();
+}
+
 ProximitySensorResult ProximitySensor::holdInput(unsigned long now, bool prototypeBehind) {
 	if (now - lastPowerDeduction_ >= Config::PROXIMITY_COST_INTERVAL_MS) {
 		if (!powerManager_.trySpend(Config::POWER_COST_PROXIMITY)) {
@@ -12,7 +16,8 @@ ProximitySensorResult ProximitySensor::holdInput(unsigned long now, bool prototy
 	}
 
 	servoPoweredThisUpdate_ = true;
-	if (servoMotor_.getAngle() < 90) {
+	servoMotor_.setTargetAngle(SENSING_ANGLE);
+	if (!servoMotor_.isAtTarget()) {
 		return ProximitySensorResult::Turning;
 	}
 	
@@ -21,12 +26,15 @@ ProximitySensorResult ProximitySensor::holdInput(unsigned long now, bool prototy
 }
 
 void ProximitySensor::update(unsigned long now) {
-	servoMotor_.update(now, servoPoweredThisUpdate_);
+	if (!servoPoweredThisUpdate_) servoMotor_.setTargetAngle(RESTING_ANGLE);
+	servoMotor_.update(now);
 	servoPoweredThisUpdate_ = false;
 }
 
 void ProximitySensor::reset() {
-	servoMotor_.setAngle(0);
+	servoPoweredThisUpdate_ = false;
+	sensorVal_ = 0;
+	servoMotor_.snapTo(RESTING_ANGLE);
 }
 
 void ProximitySensor::writeSensorReading(unsigned long now, bool prototypeBehind) {

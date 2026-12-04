@@ -4,21 +4,39 @@
 
 void ServoMotor::begin() {
 	servo_.attach(pin_);
+
+	currentAngle_ = 0;
+	targetAngle_ = 0;
+	servo_.write(targetAngle_);
 }
 
-void ServoMotor::update(unsigned long now, bool powered) {
-	if (now - lastTurn_ < TURN_UPDATE_INTERVAL_MS) return;
+void ServoMotor::update(unsigned long now) {
+	if (targetAngle_ == currentAngle_ || now - lastTurn_ < TURN_UPDATE_INTERVAL_MS) return;
 
-	int angle = servo_.read();
-	if (powered && angle < 90) servo_.write(angle + 1);
-	else if (!powered && angle > 0) servo_.write(angle - 1);
+	bool forward = targetAngle_ > currentAngle_;
+	uint8_t remaining = forward ? targetAngle_ - currentAngle_
+	    : currentAngle_ - targetAngle_;
+	uint8_t step = remaining < increment_ ? remaining : increment_;
+
+	currentAngle_ = forward ? currentAngle_ + step : currentAngle_ - step;
+
+	servo_.write(currentAngle_);
 	lastTurn_ = now;
 }
 
-void ServoMotor::setAngle(int angle) {
-	servo_.write(angle);
+void ServoMotor::setIncrement(uint8_t increment) { 
+	increment_ = increment == 0 ? 1 : increment; 
 }
 
-int ServoMotor::getAngle() {
-	return servo_.read();
+void ServoMotor::setTargetAngle(uint8_t angle) { 
+	targetAngle_ = angle > 180 ? 180 : angle;
+}
+
+bool ServoMotor::isAtTarget() const { 
+	return targetAngle_ == currentAngle_; 
+}
+
+void ServoMotor::snapTo(uint8_t angle) {
+	targetAngle_ = currentAngle_ = angle > 180 ? 180 : angle;
+	servo_.write(currentAngle_);
 }
