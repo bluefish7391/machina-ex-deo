@@ -25,6 +25,8 @@ void GameMaster::begin() {
 	livingRoomLED_.begin();
 	servoMotor_.begin();
 
+	headTracker_.begin();
+
 	lcd_.begin();
 	oled_.begin();
 
