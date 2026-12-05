@@ -51,6 +51,10 @@ void Prototype::updateBehind(unsigned long now) {
 	state_ = BehaviorState::Idle;
 }
 
+void Prototype::notifyHeadTurn(bool headTurn) {
+	playerHeadTurning_ = headTurn;
+}
+
 void Prototype::getFlashed(unsigned long now) {
 	if (state_ == BehaviorState::Behind) {
 		currentRoomID_ = RoomID::Foyer;
