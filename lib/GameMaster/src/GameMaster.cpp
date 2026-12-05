@@ -97,6 +97,7 @@ bool GameMaster::handlePowerAndWin(unsigned long now) {
 }
 
 bool GameMaster::handlePrototypeAndLoss(unsigned long now) {
+	headTracker_.update(now);
 	prototype_.update(now);
 	if (prototype_.killedPlayer()) {
 		enterEnding(EndingType::Loss, now);
