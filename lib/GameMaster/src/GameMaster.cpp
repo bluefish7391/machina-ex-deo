@@ -62,11 +62,13 @@ void GameMaster::updateTitle(unsigned long now) {
 	randomSeed(micros() ^ analogRead(Pins::RANDOM_SOURCE));
 
 	clearEverything();
+	lcd_.notify("Press # to skip", now, 30000);
 	state_ = GameState::Intro;
 }
 
 void GameMaster::updateIntro(unsigned long now) {
-	if (now - introStart_ >= Config::INTRO_LENGTH_MS) {
+	if (pound_.wasPressed() || now - introStart_ >= Config::INTRO_LENGTH_MS) {
+		clearEverything();
 		powerManager_.begin(now);
 		qteManager_.begin(now);
 		prototype_.begin(now);
