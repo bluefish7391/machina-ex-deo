@@ -17,8 +17,8 @@ namespace {
 	};
 }
 
-void Ending::startEnding(EndingType type, unsigned long now) {
-	switch (type) {
+void Ending::startEndMessage(unsigned long now) {
+	switch (endingType_) {
 		case EndingType::Win:
 			activeLines_ = WIN;
 			activeLineCount_ = sizeof(WIN) / sizeof(WIN[0]);
@@ -35,6 +35,14 @@ void Ending::startEnding(EndingType type, unsigned long now) {
 }
 
 void Ending::update(unsigned long now) {
+	switch (endingState_) {
+		case EndingState::None: break;
+		case EndingState::Cutscene: updateCutscene(now); break;
+		case EndingState::Message: updateEndMessage(now); break;
+	}
+}
+
+void Ending::updateEndMessage(unsigned long now) {
 	if (now - lastUpdate_ < Config::ENDING_UPDATE_INTERVAL_MS) {
 		return;
 	}
