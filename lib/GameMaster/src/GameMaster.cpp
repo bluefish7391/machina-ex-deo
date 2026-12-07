@@ -8,7 +8,8 @@ GameMaster::GameMaster() :
 	lcd_(Pins::LCD_RS, Pins::LCD_EN, Pins::LCD_D4,
 		Pins::LCD_D5, Pins::LCD_D6, Pins::LCD_D7), 
 	powerManager_(qteManager_),
-	ending_(lcd_, oled_) {}
+	ending_(lcd_, oled_, flashLED_, foyerLED_,
+		kitchenLED_, officeLED_, livingRoomLED_) {}
 
 void GameMaster::begin() {
 	Serial.begin(9600);

@@ -15,7 +15,10 @@ enum class EndingState: uint8_t {
 
 class Ending {
 public:
-	Ending(LCD& lcd, OLED& oled) : lcd_(lcd), oled_(oled) {}
+	Ending(LCD& lcd, OLED& oled, LED& flashLED, LED& foyerLED, 
+		LED& kitchenLED, LED& officeLED, LED& livingRoomLED) 
+		: lcd_(lcd), oled_(oled), flashLED_(flashLED), foyerLED_(foyerLED), 
+		kitchenLED_(kitchenLED), officeLED_(officeLED), livingRoomLED_(livingRoomLED) {}
 	void startEnding(EndingType type, unsigned long now);
 	void startJumpscare(unsigned long now);
 	void startAuthorization(unsigned long now);
@@ -30,6 +33,12 @@ public:
 private:
 	LCD& lcd_;
 	OLED& oled_;
+
+	LED& flashLED_;
+	LED& foyerLED_;
+	LED& kitchenLED_;
+	LED& officeLED_;
+	LED& livingRoomLED_;
 
 	EndingState endingState_;
 	EndingType endingType_;
