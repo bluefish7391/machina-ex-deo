@@ -29,7 +29,7 @@ void Ending::startJumpscare(unsigned long now) {
 	cutsceneStartTime_ = now;
 	lcd_.setLine(0, "[ERR]: YOU MORON");
 	lcd_.setLine(0, "WHYD YOU LOOK");
-	for (int i = 0; i < sizeof(jumpscareLEDTimes_); i++) {
+	for (int i = 0; i < 5; i++) {
 		jumpscareLEDTimes_[i] = now + random(50, 150);
 	}
 }

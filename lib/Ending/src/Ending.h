@@ -1,4 +1,3 @@
-
 #pragma once
 #include <Arduino.h>
 #include <LCD.h>
@@ -21,7 +20,7 @@ enum class AuthorizationState : uint8_t {
 
 class Ending {
 public:
-	Ending(LCD& lcd, OLED& oled, LED* const (&leds)[5], Button& pound) 
+	Ending(LCD& lcd, OLED& oled, LED* const (&leds)[5], Button& pound)
 		: lcd_(lcd), oled_(oled), leds_(leds), pound_(pound) {}
 	void startEnding(EndingType type, unsigned long now);
 	void startJumpscare(unsigned long now);
@@ -37,9 +36,8 @@ public:
 private:
 	LCD& lcd_;
 	OLED& oled_;
-	Button& pound_;
-
 	LED* const (&leds_)[5];
+	Button& pound_;
 
 	EndingState endingState_;
 	EndingType endingType_;
