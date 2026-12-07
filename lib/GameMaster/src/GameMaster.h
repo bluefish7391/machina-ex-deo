@@ -12,6 +12,7 @@
 #include <Cameras.h>
 #include "ServoMotor.h"
 #include "ProximitySensor.h"
+#include "HeadTracker.h"
 
 enum class GameState : uint8_t {
 	Title, Playing, Won, Loss
@@ -48,6 +49,8 @@ private:
 	};
 	ProximitySensor proximitySensor_{servoMotor_, powerManager_};
 	FlashBeacon flashBeacon_{flashLED_, powerManager_};
+
+	HeadTracker headTracker_;
 
 	Prototype prototype_;
 	GameState state_ = GameState::Title;

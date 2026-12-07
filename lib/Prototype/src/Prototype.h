@@ -14,6 +14,7 @@ public:
 
 	RoomID getCurrentRoomID() const { return currentRoomID_; }
 	bool killedPlayer() const { return killedPlayer_; }
+	void notifyHeadTurn(bool headTurn);
 	void update(unsigned long now);
 	void getFlashed(unsigned long now);
 	void die();
@@ -24,6 +25,7 @@ private:
 	unsigned long gameStart_ = 0;
 	unsigned long lastRoomChange_ = 0;
 	unsigned long appearedBehind_ = 0;
+	bool playerHeadTurning_ = false;
 	bool killedPlayer_ = false;
 
 	void updateComing(unsigned long now);

@@ -28,6 +28,7 @@ namespace Config {
 	constexpr unsigned long PROTOTYPE_ARRIVAL_MS = 45000;
 	constexpr unsigned long PROTOTYPE_MOVE_MS = 10000;
 	constexpr unsigned long PROTOTYPE_KILL_TIME_MS = 20000;
+	constexpr unsigned long PROTOTYPE_HEAD_TURN_GRACE_MS = 100;
 
 	//===============================================
 	//Deterrence
@@ -37,6 +38,13 @@ namespace Config {
 	constexpr unsigned long PROXIMITY_WRITE_INTERVAL_MS = 1000;
 	constexpr unsigned long CAMERA_COOLDOWN_MS = 20000;
 	constexpr uint8_t CAMERA_FAIL_CHANCE = 10;
+
+	//===============================================
+	//Gyroscope
+	//===============================================
+	constexpr int16_t THRESHOLD_DEG_PER_SEC = 20;
+	constexpr int16_t ROTATION_CONVERSION_FACTOR = 131;
+	constexpr unsigned long ROTATION_CHECK_INTERVAL_MS = 50;
 
 	//===============================================
 	//Text Displays
