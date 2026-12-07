@@ -51,8 +51,9 @@ private:
 	FlashBeacon flashBeacon_{flashLED_, powerManager_};
 
 	HeadTracker headTracker_;
-
 	Prototype prototype_;
+
+	unsigned long introStart_ = 0;
 	GameState state_ = GameState::Title;
 	Ending ending_;
 
