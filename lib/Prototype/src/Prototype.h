@@ -7,6 +7,10 @@ enum class BehaviorState : uint8_t {
 	Idle, Coming, Roaming, Behind, Dead
 };
 
+enum class PrototypeLossType : uint8_t {
+	None, TurnedHead, FailedFlash
+};
+
 class Prototype {
 public:
 	Prototype();
@@ -14,6 +18,7 @@ public:
 
 	RoomID getCurrentRoomID() const { return currentRoomID_; }
 	bool killedPlayer() const { return killedPlayer_; }
+	PrototypeLossType getLossType() const { return lossType_; }
 	void notifyHeadTurn(bool headTurn);
 	void update(unsigned long now);
 	void getFlashed(unsigned long now);
@@ -27,6 +32,7 @@ private:
 	unsigned long appearedBehind_ = 0;
 	bool playerHeadTurning_ = false;
 	bool killedPlayer_ = false;
+	PrototypeLossType lossType_ = PrototypeLossType::None;
 
 	void updateComing(unsigned long now);
 	void updateRoaming(unsigned long now);

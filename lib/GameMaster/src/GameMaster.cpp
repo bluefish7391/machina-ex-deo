@@ -112,7 +112,11 @@ bool GameMaster::handlePrototypeAndLoss(unsigned long now) {
 	prototype_.notifyHeadTurn(headTracker_.isHeadRotating());
 	prototype_.update(now);
 	if (prototype_.killedPlayer()) {
-		enterEnding(EndingType::Loss, now);
+		EndingType ending = EndingType::FailedFlash;
+		if (prototype_.getLossType() == PrototypeLossType::TurnedHead) {
+			ending = EndingType::TurnedHead;
+		}
+		enterEnding(ending, now);
 		return true;
 	}
 
