@@ -62,7 +62,8 @@ void GameMaster::updateTitle(unsigned long now) {
 	randomSeed(micros() ^ analogRead(Pins::RANDOM_SOURCE));
 
 	clearEverything();
-	lcd_.notify("Press # to skip", now, 30000);
+	lcd_.setLine(0, "Read the manual");
+	lcd_.setLine(1, "Press # to skip");
 	state_ = GameState::Intro;
 }
 
