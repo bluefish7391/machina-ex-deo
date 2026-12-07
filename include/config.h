@@ -51,4 +51,9 @@ namespace Config {
 	//===============================================
 	constexpr unsigned long DEFAULT_NOTIFICATION_LIFETIME = 4000;
 	constexpr unsigned long ENDING_UPDATE_INTERVAL_MS = 4000;
+
+	//===============================================
+	//Cutscenes
+	//===============================================
+	constexpr unsigned long INTRO_LENGTH_MS = 126000;
 }

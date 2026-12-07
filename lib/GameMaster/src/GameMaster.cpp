@@ -42,6 +42,7 @@ void GameMaster::update(unsigned long now) {
 
 	switch (state_) {
 		case GameState::Title: updateTitle(now); break;
+		case GameState::Intro: updateIntro(now); break;
 		case GameState::Playing: updatePlaying(now); break;
 		case GameState::Won: ending_.update(now); break;
 		case GameState::Loss: ending_.update(now); break;
@@ -61,10 +62,20 @@ void GameMaster::updateTitle(unsigned long now) {
 	randomSeed(micros() ^ analogRead(Pins::RANDOM_SOURCE));
 
 	clearEverything();
-	powerManager_.begin(now);
-	qteManager_.begin(now);
-	prototype_.begin(now);
-	state_ = GameState::Playing;
+	lcd_.setLine(0, "Read the manual");
+	lcd_.setLine(1, "Press # to skip");
+	introStart_ = now;
+	state_ = GameState::Intro;
+}
+
+void GameMaster::updateIntro(unsigned long now) {
+	if (pound_.wasPressed() || now - introStart_ >= Config::INTRO_LENGTH_MS) {
+		clearEverything();
+		powerManager_.begin(now);
+		qteManager_.begin(now);
+		prototype_.begin(now);
+		state_ = GameState::Playing;
+	}
 }
 
 void GameMaster::updatePlaying(unsigned long now) {
