@@ -4,6 +4,7 @@
 #include <LCD.h>
 #include <OLED.h>
 #include <hardwareSpecs.h>
+#include <LED.h>;
 
 enum class EndingType : uint8_t {
 	Win, Loss
@@ -15,10 +16,8 @@ enum class EndingState: uint8_t {
 
 class Ending {
 public:
-	Ending(LCD& lcd, OLED& oled, LED& flashLED, LED& foyerLED, 
-		LED& kitchenLED, LED& officeLED, LED& livingRoomLED) 
-		: lcd_(lcd), oled_(oled), flashLED_(flashLED), foyerLED_(foyerLED), 
-		kitchenLED_(kitchenLED), officeLED_(officeLED), livingRoomLED_(livingRoomLED) {}
+	Ending(LCD& lcd, OLED& oled, LED* const (&leds)[5]) 
+		: lcd_(lcd), oled_(oled), leds_(leds) {}
 	void startEnding(EndingType type, unsigned long now);
 	void startJumpscare(unsigned long now);
 	void startAuthorization(unsigned long now);
@@ -34,14 +33,13 @@ private:
 	LCD& lcd_;
 	OLED& oled_;
 
-	LED& flashLED_;
-	LED& foyerLED_;
-	LED& kitchenLED_;
-	LED& officeLED_;
-	LED& livingRoomLED_;
+	LED* const (&leds_)[5];
 
 	EndingState endingState_;
 	EndingType endingType_;
+
+	unsigned long cutsceneStartTime_ = 0;
+	unsigned long jumpscareLEDTimes_[5];
 
 	const char* const* activeLines_ = nullptr;
 	uint8_t activeLineCount_ = 0;
