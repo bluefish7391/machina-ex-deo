@@ -30,11 +30,11 @@ void Ending::startJumpscare(unsigned long now) {
 	cutsceneStartTime_ = now;
 	
 	if (endingType_ == EndingType::FailedFlash) {
-		lcd_.setLine(0, "[ERR] YOU MORON");
-		lcd_.setLine(1, "WHYD YOU LOOK");
-	} else {
 		lcd_.setLine(0, "[ERR] I HATE YOU");
 		lcd_.setLine(1, "ALWAYS HATED YOU");
+	} else {
+		lcd_.setLine(0, "[ERR] YOU MORON");
+		lcd_.setLine(1, "WHYD YOU LOOK");
 	}
 
 	for (int i = 0; i < 5; i++) {
