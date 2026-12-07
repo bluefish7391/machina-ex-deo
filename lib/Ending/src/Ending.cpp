@@ -26,14 +26,38 @@ void Ending::startEnding(EndingType type, unsigned long now) {
 }
 
 void Ending::startJumpscare(unsigned long now) {
+	cutsceneStartTime_ = now;
+	lcd_.setLine(0, "[ERR]: YOU MORON");
+	lcd_.setLine(0, "WHYD YOU LOOK");
+	for (int i = 0; i < sizeof(jumpscareLEDTimes_); i++) {
+		jumpscareLEDTimes_[i] = now + random(50, 150);
+	}
+}
 
+void Ending::updateJumpscare(unsigned long now) {
+	if (now - cutsceneStartTime_ >= Config::JUMPSCARE_LENGTH_MS) {
+		for (LED* const led : leds_) led->turnOff();
+		lcd_.clear();
+		oled_.clear();
+		startEndMessage(now);
+		return;
+	}
+
+	for (int i = 0; i < 5; i++) {
+		if (now >= jumpscareLEDTimes_[i]) {
+			if (leds_[i]->getBrightness() == 0) leds_[i]->maxBrightness();
+			else leds_[i]->turnOff();
+			jumpscareLEDTimes_[i] = now + random(50, 150);
+		}
+	}	
 }
 
 void Ending::startAuthorization(unsigned long now) {
-	
+
 }
 
 void Ending::startEndMessage(unsigned long now) {
+	endingState_ = EndingState::Message;
 	switch (endingType_) {
 		case EndingType::Win:
 			activeLines_ = WIN;
