@@ -4,7 +4,8 @@
 #include <LCD.h>
 #include <OLED.h>
 #include <hardwareSpecs.h>
-#include <LED.h>;
+#include <LED.h>
+#include <Button.h>
 
 enum class EndingType : uint8_t {
 	Win, Loss
@@ -15,13 +16,13 @@ enum class EndingState : uint8_t {
 };
 
 enum class AuthorizationState : uint8_t {
-	None, Phase1, Phase2, Complete
+	None, Phase1, Phase2, Phase3, Complete
 };
 
 class Ending {
 public:
-	Ending(LCD& lcd, OLED& oled, LED* const (&leds)[5]) 
-		: lcd_(lcd), oled_(oled), leds_(leds) {}
+	Ending(LCD& lcd, OLED& oled, LED* const (&leds)[5], Button& pound) 
+		: lcd_(lcd), oled_(oled), leds_(leds), pound_(pound) {}
 	void startEnding(EndingType type, unsigned long now);
 	void startJumpscare(unsigned long now);
 	void startAuthorization(unsigned long now);
@@ -36,6 +37,7 @@ public:
 private:
 	LCD& lcd_;
 	OLED& oled_;
+	Button& pound_;
 
 	LED* const (&leds_)[5];
 
