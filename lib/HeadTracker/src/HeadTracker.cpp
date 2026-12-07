@@ -24,9 +24,9 @@ void HeadTracker::checkHeadRotating() {
 	int16_t gx, gy, gz;
 	mpu_.getRotation(&gx, &gy, &gz);
 
-	headRotating_ = abs(gx) > THRESHOLD_VAL
-		|| abs(gy) > THRESHOLD_VAL
-		|| abs(gz) > THRESHOLD_VAL;
+	headRotating_ = gx > THRESHOLD_VAL || gx < -THRESHOLD_VAL
+		|| gy > THRESHOLD_VAL || gy < -THRESHOLD_VAL
+		|| gz > THRESHOLD_VAL || gz < -THRESHOLD_VAL;
 }
 
 void HeadTracker::reset() {
