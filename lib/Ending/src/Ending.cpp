@@ -67,6 +67,9 @@ void Ending::startAuthorization(unsigned long now) {
 	lastUpdate_ = now;
 	lcd_.setLine(0, "Power sufficient");
 	lcd_.setLine(1, "Linking GODFIST");
+	oled_.setMessage(
+		"[WARN] Firing GODFIST\nonce costs more in\ntaxpayer dollars\nthan the annual GDP\nof Liechtenstein.\nAre you sure you\nwish to proceed?"
+	);
 	authorizationState_ = AuthorizationState::Phase1;
 }
 
