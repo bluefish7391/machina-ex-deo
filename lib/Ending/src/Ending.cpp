@@ -28,7 +28,7 @@ void Ending::startEnding(EndingType type, unsigned long now) {
 void Ending::startJumpscare(unsigned long now) {
 	cutsceneStartTime_ = now;
 	lcd_.setLine(0, "[ERR]: YOU MORON");
-	lcd_.setLine(0, "WHYD YOU LOOK");
+	lcd_.setLine(1, "WHYD YOU LOOK");
 	for (int i = 0; i < 5; i++) {
 		jumpscareLEDTimes_[i] = now + random(50, 150);
 	}
@@ -92,6 +92,8 @@ void Ending::updateAuthorization(unsigned long now) {
 }
 
 void Ending::startEndMessage(unsigned long now) {
+	lcd_.clear();
+	oled_.clear();
 	endingState_ = EndingState::Message;
 	switch (endingType_) {
 		case EndingType::Win:
