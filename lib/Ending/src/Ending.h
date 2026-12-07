@@ -7,7 +7,7 @@
 #include <Button.h>
 
 enum class EndingType : uint8_t {
-	Win, Loss
+	ActivatedGODFIST, TurnedHead, FailedFlash
 };
 
 enum class EndingState : uint8_t {

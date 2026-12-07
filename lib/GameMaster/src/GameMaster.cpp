@@ -103,7 +103,7 @@ bool GameMaster::handlePowerAndWin(unsigned long now) {
 	}
 	
 	prototype_.die();
-	enterEnding(EndingType::Win, now);
+	enterEnding(EndingType::ActivatedGODFIST, now);
 	return true;
 }
 
@@ -154,7 +154,7 @@ void GameMaster::handleDeterrenceInputs(unsigned long now) {
 }
 
 void GameMaster::enterEnding(EndingType type, unsigned long now) {
-	state_ = (type == EndingType::Win) ? GameState::Won : GameState::Loss;
+	state_ = (type == EndingType::ActivatedGODFIST) ? GameState::Won : GameState::Loss;
 	clearEverything();
 	ending_.startEnding(type, now);
 }

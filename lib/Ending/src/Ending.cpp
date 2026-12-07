@@ -21,14 +21,22 @@ void Ending::startEnding(EndingType type, unsigned long now) {
 	endingType_ = type;
 	endingState_ = EndingState::Cutscene;
 
-	if (endingType_ == EndingType::Loss) startJumpscare(now);
+	if (endingType_ == EndingType::FailedFlash
+		|| endingType_ == EndingType::TurnedHead) startJumpscare(now);
 	else startAuthorization(now);
 }
 
 void Ending::startJumpscare(unsigned long now) {
 	cutsceneStartTime_ = now;
-	lcd_.setLine(0, "[ERR]: YOU MORON");
-	lcd_.setLine(1, "WHYD YOU LOOK");
+	
+	if (endingType_ == EndingType::FailedFlash) {
+		lcd_.setLine(0, "[ERR] YOU MORON");
+		lcd_.setLine(1, "WHYD YOU LOOK");
+	} else {
+		lcd_.setLine(0, "[ERR] I HATE YOU");
+		lcd_.setLine(1, "ALWAYS HATED YOU");
+	}
+
 	for (int i = 0; i < 5; i++) {
 		jumpscareLEDTimes_[i] = now + random(50, 150);
 	}
@@ -96,11 +104,15 @@ void Ending::startEndMessage(unsigned long now) {
 	oled_.clear();
 	endingState_ = EndingState::Message;
 	switch (endingType_) {
-		case EndingType::Win:
+		case EndingType::ActivatedGODFIST:
 			activeLines_ = WIN;
 			activeLineCount_ = sizeof(WIN) / sizeof(WIN[0]);
 			break;
-		case EndingType::Loss:
+		case EndingType::TurnedHead:
+			activeLines_ = LOSS;
+			activeLineCount_ = sizeof(LOSS) / sizeof(LOSS[0]);
+			break;
+		case EndingType::FailedFlash:
 			activeLines_ = LOSS;
 			activeLineCount_ = sizeof(LOSS) / sizeof(LOSS[0]);
 			break;
@@ -121,8 +133,9 @@ void Ending::update(unsigned long now) {
 
 void Ending::updateCutscene(unsigned long now) {
 	switch (endingType_) {
-		case EndingType::Loss: updateJumpscare(now); break;
-		case EndingType::Win: updateAuthorization(now); break;
+		case EndingType::TurnedHead: updateJumpscare(now); break;
+		case EndingType::FailedFlash: updateJumpscare(now); break;
+		case EndingType::ActivatedGODFIST: updateAuthorization(now); break;
 	}
 }
 
