@@ -10,8 +10,12 @@ enum class EndingType : uint8_t {
 	Win, Loss
 };
 
-enum class EndingState: uint8_t {
+enum class EndingState : uint8_t {
 	None, Cutscene, Message
+};
+
+enum class AuthorizationState : uint8_t {
+	None, Phase1, Phase2, Complete
 };
 
 class Ending {
@@ -37,6 +41,7 @@ private:
 
 	EndingState endingState_;
 	EndingType endingType_;
+	AuthorizationState authorizationState_;
 
 	unsigned long cutsceneStartTime_ = 0;
 	unsigned long jumpscareLEDTimes_[5];

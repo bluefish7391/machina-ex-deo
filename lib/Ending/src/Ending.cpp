@@ -53,7 +53,25 @@ void Ending::updateJumpscare(unsigned long now) {
 }
 
 void Ending::startAuthorization(unsigned long now) {
+	cutsceneStartTime_ = now;
+	lcd_.setLine(0, "Power sufficient");
+	lcd_.setLine(1, "Linking GODFIST");
+	authorizationState_ = AuthorizationState::Phase1;
+}
 
+void Ending::updateAuthorization(unsigned long now) {
+	switch (authorizationState_) {
+		case AuthorizationState::None: break;
+		case AuthorizationState::Phase1:
+			if (now - lastUpdate_ > 4000) {
+				lcd_.setLine(0, "Authorizing...");
+				lcd_.setLine(1, "Tap # to confirm");
+			}
+			break;
+		case AuthorizationState::Phase2: 
+			break;
+		case AuthorizationState::Complete: break;
+	}
 }
 
 void Ending::startEndMessage(unsigned long now) {
