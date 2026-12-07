@@ -45,10 +45,11 @@ void Prototype::updateRoaming(unsigned long now) {
 }
 
 void Prototype::updateBehind(unsigned long now) {
-	if (now - appearedBehind_ < Config::PROTOTYPE_KILL_TIME_MS) return;
-
-	killedPlayer_ = true;
-	state_ = BehaviorState::Idle;
+	if ((now - appearedBehind_ >= Config::PROTOTYPE_HEAD_TURN_GRACE_MS && playerHeadTurning_)
+		|| now - appearedBehind_ >= Config::PROTOTYPE_KILL_TIME_MS) {
+		killedPlayer_ = true;
+		state_ = BehaviorState::Idle;
+	}
 }
 
 void Prototype::notifyHeadTurn(bool headTurn) {
