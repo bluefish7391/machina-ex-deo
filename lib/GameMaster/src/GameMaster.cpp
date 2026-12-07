@@ -64,6 +64,7 @@ void GameMaster::updateTitle(unsigned long now) {
 	clearEverything();
 	lcd_.setLine(0, "Read the manual");
 	lcd_.setLine(1, "Press # to skip");
+	introStart_ = now;
 	state_ = GameState::Intro;
 }
 
