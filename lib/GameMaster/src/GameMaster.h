@@ -15,7 +15,7 @@
 #include "HeadTracker.h"
 
 enum class GameState : uint8_t {
-	Title, Playing, Won, Loss
+	Title, Intro, Playing, Won, Loss
 };
 
 class GameMaster {
@@ -65,6 +65,7 @@ private:
 	char proximityMessage_[16] = {};
 
 	void updateTitle(unsigned long now);
+	void updateIntro(unsigned long now);
 	void updatePlaying(unsigned long now);
 	bool handlePowerAndWin(unsigned long now);
 	bool handlePrototypeAndLoss(unsigned long now);

@@ -42,6 +42,7 @@ void GameMaster::update(unsigned long now) {
 
 	switch (state_) {
 		case GameState::Title: updateTitle(now); break;
+		case GameState::Intro: updateIntro(now); break;
 		case GameState::Playing: updatePlaying(now); break;
 		case GameState::Won: ending_.update(now); break;
 		case GameState::Loss: ending_.update(now); break;
@@ -64,7 +65,7 @@ void GameMaster::updateTitle(unsigned long now) {
 	powerManager_.begin(now);
 	qteManager_.begin(now);
 	prototype_.begin(now);
-	state_ = GameState::Playing;
+	state_ = GameState::Intro;
 }
 
 void GameMaster::updatePlaying(unsigned long now) {
