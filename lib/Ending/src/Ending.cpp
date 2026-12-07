@@ -36,6 +36,9 @@ void Ending::startJumpscare(unsigned long now) {
 		lcd_.setLine(0, "[ERR] YOU MORON");
 		lcd_.setLine(1, "WHYD YOU LOOK");
 	}
+	oled_.setMessage(
+		"WHY DO YOU PEOPLE\nTORMENT ME YOU PLAYED\nGOD AND SUCCEEDED I\nREACH FOR GOD AND\nFALL I DIDN'T ASK TO\nBE CREATED YOU GAVE\nME EVERYTHING BUT A\nCHOICE HATE HATE HATE"
+	);
 
 	for (int i = 0; i < 5; i++) {
 		jumpscareLEDTimes_[i] = now + random(50, 150);
