@@ -17,6 +17,22 @@ namespace {
 	};
 }
 
+void Ending::startEnding(EndingType type, unsigned long now) {
+	endingType_ = type;
+	endingState_ = EndingState::Cutscene;
+
+	if (endingType_ == EndingType::Loss) startJumpscare(now);
+	else startAuthorization(now);
+}
+
+void Ending::startJumpscare(unsigned long now) {
+
+}
+
+void Ending::startAuthorization(unsigned long now) {
+	
+}
+
 void Ending::startEndMessage(unsigned long now) {
 	switch (endingType_) {
 		case EndingType::Win:
