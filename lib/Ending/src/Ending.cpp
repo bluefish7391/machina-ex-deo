@@ -82,6 +82,13 @@ void Ending::update(unsigned long now) {
 	}
 }
 
+void Ending::updateCutscene(unsigned long now) {
+	switch (endingType_) {
+		case EndingType::Loss: updateJumpscare(now); break;
+		case EndingType::Win: updateAuthorization(now); break;
+	}
+}
+
 void Ending::updateEndMessage(unsigned long now) {
 	if (now - lastUpdate_ < Config::ENDING_UPDATE_INTERVAL_MS) {
 		return;
