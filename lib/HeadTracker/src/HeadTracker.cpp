@@ -1,8 +1,10 @@
 
 #include <Arduino.h>
 #include <HeadTracker.h>
+#include <Wire.h>
 
 void HeadTracker::begin() {
+	Wire.begin();
 	mpu_.initialize();
 	reset();
 }
