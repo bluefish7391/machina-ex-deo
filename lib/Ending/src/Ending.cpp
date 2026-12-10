@@ -21,6 +21,7 @@ void Ending::startEnding(EndingType type, unsigned long now) {
 	endingType_ = type;
 	endingState_ = EndingState::Cutscene;
 
+	oled_.setTextSize(1);
 	if (endingType_ == EndingType::FailedFlash
 		|| endingType_ == EndingType::TurnedHead) startJumpscare(now);
 	else startAuthorization(now);
