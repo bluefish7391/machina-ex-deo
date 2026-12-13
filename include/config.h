@@ -19,6 +19,11 @@ namespace Config {
 	constexpr uint8_t QTE_REWARD = 1;
 	constexpr unsigned long PASSIVE_POWER_GEN_MS = 20000;
 	constexpr unsigned long QTE_PERIOD_MS = 20000;
+	constexpr unsigned long QTE_MIN_PERIOD_MS = 17000;
+	constexpr unsigned long QTE_MAX_PERIOD_MS = 30000;
+	constexpr unsigned long QTE_ROLL_INTERVAL_MS = 1000;
+	constexpr uint8_t QTE_ROLL_CHANCE = 7;
+
 	constexpr unsigned long QTE_WAIT_MS = 500;
 	constexpr unsigned long QTE_FOCUS_MOVE_MS = 200;
 
