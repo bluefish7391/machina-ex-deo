@@ -24,7 +24,7 @@ namespace Config {
 	constexpr uint8_t QTE_ROLL_CHANCE = 7;
 
 	constexpr unsigned long QTE_WAIT_MS = 500;
-	constexpr unsigned long QTE_FOCUS_MOVE_MS = 200;
+	constexpr unsigned long QTE_FOCUS_MOVE_MS = 160;
 
 	//===============================================
 	//Prototype
