@@ -36,7 +36,6 @@ void Prototype::updateComing(unsigned long now) {
 void Prototype::updateRoaming(unsigned long now) {
 	if (now - lastRoomChange_ < Config::PROTOTYPE_MOVE_MS) return;
 
-	const House::Room& currentRoom = House::getRoomFromID(currentRoomID_);
 	currentRoomID_ = pickNextRoom();
 	lastRoomChange_ = now;
 
