@@ -35,5 +35,4 @@ void OLED::clear() {
 	if (!initialized_) return;
 	display_.clearDisplay();
 	buffer_[0] = '\0';
-	current_[0] = '\0';
 }
