@@ -99,10 +99,13 @@ void Ending::updateAuthorization(unsigned long now) {
 				lcd_.clear();
 				lcd_.setLine(0, "Target destroyed");
 				authorizationState_ = AuthorizationState::Complete;
+			}
+			break;
+		case AuthorizationState::Complete: 
+			if (now - lastUpdate_ >= 5000) {
 				startEndMessage(now);
 			}
 			break;
-		case AuthorizationState::Complete: break;
 	}
 }
 
