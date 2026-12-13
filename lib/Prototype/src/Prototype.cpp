@@ -37,13 +37,32 @@ void Prototype::updateRoaming(unsigned long now) {
 	if (now - lastRoomChange_ < Config::PROTOTYPE_MOVE_MS) return;
 
 	const House::Room& currentRoom = House::getRoomFromID(currentRoomID_);
-	currentRoomID_ = currentRoom.neighbors[random(currentRoom.neighborCount)];
+	currentRoomID_ = pickNextRoom();
 	lastRoomChange_ = now;
 
 	if (currentRoomID_ == RoomID::Bedroom) {
 		state_ = BehaviorState::Behind;
 		appearedBehind_ = now;
 	}
+}
+
+RoomID Prototype::pickNextRoom() const {
+	const House::Room& room = House::getRoomFromID(currentRoomID_);
+
+	uint16_t total = room.stayWeight;
+	for (uint8_t i = 0; i < room.connectionCount; i++) {
+		total += room.connections[i].weight;
+	}
+	if (total == 0) return currentRoomID_;
+
+	uint16_t roll = random(total);
+	for (uint8_t i = 0; i < room.connectionCount; i++) {
+		const House::Connection& c = room.connections[i];
+		if (roll < c.weight) return c.room;
+		roll -= c.weight;
+	}
+
+	return currentRoomID_;
 }
 
 void Prototype::updateBehind(unsigned long now) {

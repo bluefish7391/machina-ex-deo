@@ -4,15 +4,14 @@
 
 namespace {
 	const House::Room ROOMS[] = {
-		{ 2, { RoomID::Kitchen, RoomID::Office } },
-		{ 2, { RoomID::Foyer, RoomID::Living } },
-		{ 2, { RoomID::Foyer, RoomID::Living } },
-		{ 3, { RoomID::Kitchen, RoomID::Office, RoomID::Bedroom } },
-		{ 1, { RoomID::Living } },
-		{ 0, {} }
+		{ 1, 2, { {RoomID::Kitchen, 3}, {RoomID::Office, 3} } }, // Foyer
+		{ 1, 2, { {RoomID::Foyer, 1}, {RoomID::Living, 3} } }, // Kitchen
+		{ 1, 2, { {RoomID::Foyer, 1}, {RoomID::Living, 3} } }, // Office
+		{ 1, 3, { {RoomID::Kitchen, 1}, {RoomID::Office, 1}, {RoomID::Bedroom, 3} } }, // Living
+		{ 0, 1, { {RoomID::Living, 1} } }, // Bedroom
+		{ 0, 0, {} } // None
 	};
 }
-
 
 const House::Room& House::getRoomFromID(RoomID id) {
 	return ROOMS[static_cast<uint8_t>(id)];
