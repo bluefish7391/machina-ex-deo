@@ -8,7 +8,7 @@ GameMaster::GameMaster() :
 	lcd_(Pins::LCD_RS, Pins::LCD_EN, Pins::LCD_D4,
 		Pins::LCD_D5, Pins::LCD_D6, Pins::LCD_D7), 
 	powerManager_(qteManager_),
-	ending_(lcd_, oled_) {}
+	ending_(lcd_, oled_, leds_, pound_) {}
 
 void GameMaster::begin() {
 	Serial.begin(9600);
@@ -103,7 +103,7 @@ bool GameMaster::handlePowerAndWin(unsigned long now) {
 	}
 	
 	prototype_.die();
-	enterEnding(EndingType::Win, now);
+	enterEnding(EndingType::ActivatedGODFIST, now);
 	return true;
 }
 
@@ -112,7 +112,11 @@ bool GameMaster::handlePrototypeAndLoss(unsigned long now) {
 	prototype_.notifyHeadTurn(headTracker_.isHeadRotating());
 	prototype_.update(now);
 	if (prototype_.killedPlayer()) {
-		enterEnding(EndingType::Loss, now);
+		EndingType ending = EndingType::FailedFlash;
+		if (prototype_.getLossType() == PrototypeLossType::TurnedHead) {
+			ending = EndingType::TurnedHead;
+		}
+		enterEnding(ending, now);
 		return true;
 	}
 
@@ -154,7 +158,7 @@ void GameMaster::handleDeterrenceInputs(unsigned long now) {
 }
 
 void GameMaster::enterEnding(EndingType type, unsigned long now) {
-	state_ = (type == EndingType::Win) ? GameState::Won : GameState::Loss;
+	state_ = (type == EndingType::ActivatedGODFIST) ? GameState::Won : GameState::Loss;
 	clearEverything();
 	ending_.startEnding(type, now);
 }

@@ -56,4 +56,5 @@ namespace Config {
 	//Cutscenes
 	//===============================================
 	constexpr unsigned long INTRO_LENGTH_MS = 126000;
+	constexpr unsigned long JUMPSCARE_LENGTH_MS = 2500;
 }

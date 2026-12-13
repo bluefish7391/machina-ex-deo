@@ -10,6 +10,8 @@ void Prototype::begin(unsigned long now) {
 	state_ = BehaviorState::Coming;
 	currentRoomID_ = RoomID::None;
 	killedPlayer_ = false;
+	lossType_ = PrototypeLossType::None;
+	playerHeadTurning_ = false;
 	gameStart_ = now;
 }
 
@@ -45,9 +47,17 @@ void Prototype::updateRoaming(unsigned long now) {
 }
 
 void Prototype::updateBehind(unsigned long now) {
-	if ((now - appearedBehind_ >= Config::PROTOTYPE_HEAD_TURN_GRACE_MS && playerHeadTurning_)
-		|| now - appearedBehind_ >= Config::PROTOTYPE_KILL_TIME_MS) {
+	if (now - appearedBehind_ >= Config::PROTOTYPE_HEAD_TURN_GRACE_MS
+		&& playerHeadTurning_) {
 		killedPlayer_ = true;
+		lossType_ = PrototypeLossType::TurnedHead;
+		state_ = BehaviorState::Idle;
+		return;
+	}
+
+	if (now - appearedBehind_ >= Config::PROTOTYPE_KILL_TIME_MS) {
+		killedPlayer_ = true;
+		lossType_ = PrototypeLossType::FailedFlash;
 		state_ = BehaviorState::Idle;
 	}
 }

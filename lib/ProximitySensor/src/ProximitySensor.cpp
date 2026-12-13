@@ -40,7 +40,7 @@ void ProximitySensor::reset() {
 void ProximitySensor::writeSensorReading(unsigned long now, bool prototypeBehind) {
 	if (now - lastSensorWrite_ < Config::PROXIMITY_WRITE_INTERVAL_MS) return;
 
-	sensorVal_ = prototypeBehind ? 239 : 12 + random(16);
+	sensorVal_ = prototypeBehind ? 12 + random(16) : 239;
 	lastSensorWrite_ = now;
 }
 

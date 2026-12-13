@@ -38,6 +38,8 @@ private:
 	LED kitchenLED_{Pins::CAMERA_KITCHEN_LED};
 	LED officeLED_{Pins::CAMERA_OFFICE_LED};
 	LED livingRoomLED_{Pins::CAMERA_LIVING_ROOM_LED};
+	LED* leds_[5] = {&flashLED_, &foyerLED_, 
+		&kitchenLED_, &officeLED_, &livingRoomLED_ };
 
 	ServoMotor servoMotor_{Pins::PROXIMITY_SERVO};
 	
