@@ -16,17 +16,21 @@ namespace Config {
 	//QTE
 	//===============================================
 	constexpr uint8_t QTE_TAPS = 2;
-	constexpr uint8_t QTE_REWARD = 1;
+	constexpr uint8_t QTE_REWARD = 2;
 	constexpr unsigned long PASSIVE_POWER_GEN_MS = 20000;
-	constexpr unsigned long QTE_PERIOD_MS = 20000;
+	constexpr unsigned long QTE_MIN_PERIOD_MS = 15000;
+	constexpr unsigned long QTE_MAX_PERIOD_MS = 35000;
+	constexpr unsigned long QTE_ROLL_INTERVAL_MS = 1000;
+	constexpr uint8_t QTE_ROLL_CHANCE = 7;
+
 	constexpr unsigned long QTE_WAIT_MS = 500;
-	constexpr unsigned long QTE_FOCUS_MOVE_MS = 200;
+	constexpr unsigned long QTE_FOCUS_MOVE_MS = 160;
 
 	//===============================================
 	//Prototype
 	//===============================================
-	constexpr unsigned long PROTOTYPE_ARRIVAL_MS = 45000;
-	constexpr unsigned long PROTOTYPE_MOVE_MS = 10000;
+	constexpr unsigned long PROTOTYPE_ARRIVAL_MS = 5000;
+	constexpr unsigned long PROTOTYPE_MOVE_MS = 8000;
 	constexpr unsigned long PROTOTYPE_KILL_TIME_MS = 20000;
 	constexpr unsigned long PROTOTYPE_HEAD_TURN_GRACE_MS = 100;
 

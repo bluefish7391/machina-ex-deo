@@ -25,7 +25,7 @@ void GameMaster::begin() {
 	livingRoomLED_.begin();
 	servoMotor_.begin();
 
-	headTracker_.begin();
+	// headTracker_.begin();
 
 	lcd_.begin();
 	oled_.begin();
@@ -108,8 +108,8 @@ bool GameMaster::handlePowerAndWin(unsigned long now) {
 }
 
 bool GameMaster::handlePrototypeAndLoss(unsigned long now) {
-	headTracker_.update(now);
-	prototype_.notifyHeadTurn(headTracker_.isHeadRotating());
+	// headTracker_.update(now);
+	// prototype_.notifyHeadTurn(headTracker_.isHeadRotating());
 	prototype_.update(now);
 	if (prototype_.killedPlayer()) {
 		EndingType ending = EndingType::FailedFlash;

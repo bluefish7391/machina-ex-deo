@@ -52,7 +52,7 @@ private:
 	ProximitySensor proximitySensor_{servoMotor_, powerManager_};
 	FlashBeacon flashBeacon_{flashLED_, powerManager_};
 
-	HeadTracker headTracker_;
+	// HeadTracker headTracker_;
 	Prototype prototype_;
 
 	unsigned long introStart_ = 0;

@@ -37,4 +37,5 @@ private:
 	void updateComing(unsigned long now);
 	void updateRoaming(unsigned long now);
 	void updateBehind(unsigned long now);
+	RoomID pickNextRoom() const;
 };

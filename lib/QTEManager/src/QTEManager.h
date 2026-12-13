@@ -31,6 +31,9 @@ private:
 	static constexpr char FOCUS_CHAR = '#';
 	static constexpr uint8_t minTargetIdx_ = 3;
 
+	unsigned long lastQTEEnd_ = 0;
+	unsigned long lastRoll_ = 0;
+
 	QTEManagerState state_ = QTEManagerState::Idle;
 	unsigned long lastQTEStart_;
 	unsigned long lastQTEUpdate_;
@@ -42,8 +45,9 @@ private:
 	bool qteCurrentlySuccessful_ = true;
 	bool qteCompletedSinceLastCheck_ = false;
 
+	bool tryStartQTE(unsigned long now);
 	void startQTE(unsigned long now);
 	void updateQTE(unsigned long now);
-	void endQTE();
+	void endQTE(unsigned long now);
 	void setQTEBar();
 };

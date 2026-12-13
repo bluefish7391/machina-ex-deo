@@ -7,14 +7,15 @@ QTEManager::QTEManager(LCD& lcd, Button& space) : lcd_(lcd), pound_(space) {}
 void QTEManager::begin(unsigned long now) {
 	lastQTEStart_ = now;
 	lastQTEUpdate_ = now;
+	lastQTEEnd_ = now;
+	lastRoll_ = now;
 	state_ = QTEManagerState::Idle;
 }
 
 void QTEManager::update(unsigned long now) {
 	switch (state_) {
 		case QTEManagerState::Idle:
-			if (now - lastQTEStart_ >= Config::QTE_PERIOD_MS) {
-				startQTE(now);
+			if (tryStartQTE(now)) {
 				state_ = QTEManagerState::Wait;
 			}
 			break;
@@ -26,12 +27,32 @@ void QTEManager::update(unsigned long now) {
 			break;
 		case QTEManagerState::Active:
 			if (currentBarIdx_ == WIDTH) {
-				endQTE();
+				endQTE(now);
 				state_ = QTEManagerState::Idle;
 			} else {
 				updateQTE(now);
 			}
 			break;
+	}
+}
+
+bool QTEManager::tryStartQTE(unsigned long now) {
+	unsigned long elapsed = now - lastQTEEnd_;
+	bool start = false;
+
+	if (elapsed >= Config::QTE_MAX_PERIOD_MS) {
+		start = true;
+	} else if (elapsed >= Config::QTE_MIN_PERIOD_MS
+	           && now - lastRoll_ >= Config::QTE_ROLL_INTERVAL_MS) {
+		lastRoll_ = now;
+		start = random(100) < Config::QTE_ROLL_CHANCE;
+	}
+
+	if (start) {
+		startQTE(now);
+		return true;
+	} else {
+		return false;
 	}
 }
 
@@ -82,8 +103,9 @@ void QTEManager::updateQTE(unsigned long now) {
 	}
 }
 
-void QTEManager::endQTE() {
+void QTEManager::endQTE(unsigned long now) {
 	lcd_.clearLine(1);
+	lastQTEEnd_ = now;
 	if (qteCurrentlySuccessful_) {
 		qteCompletedSinceLastCheck_ = true;
 	}
