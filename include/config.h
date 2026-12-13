@@ -25,7 +25,7 @@ namespace Config {
 	//===============================================
 	//Prototype
 	//===============================================
-	constexpr unsigned long PROTOTYPE_ARRIVAL_MS = 45000;
+	constexpr unsigned long PROTOTYPE_ARRIVAL_MS = 5000;
 	constexpr unsigned long PROTOTYPE_MOVE_MS = 8000;
 	constexpr unsigned long PROTOTYPE_KILL_TIME_MS = 20000;
 	constexpr unsigned long PROTOTYPE_HEAD_TURN_GRACE_MS = 100;
