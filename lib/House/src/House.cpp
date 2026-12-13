@@ -4,10 +4,10 @@
 
 namespace {
 	const House::Room ROOMS[] = {
-		{ 1, 2, { {RoomID::Kitchen, 3}, {RoomID::Office, 3} } }, // Foyer
-		{ 1, 2, { {RoomID::Foyer, 1}, {RoomID::Living, 3} } }, // Kitchen
-		{ 1, 2, { {RoomID::Foyer, 1}, {RoomID::Living, 3} } }, // Office
-		{ 1, 3, { {RoomID::Kitchen, 1}, {RoomID::Office, 1}, {RoomID::Bedroom, 3} } }, // Living
+		{ 1, 2, { {RoomID::Kitchen, 2}, {RoomID::Office, 3} } }, // Foyer
+		{ 6, 2, { {RoomID::Foyer, 1}, {RoomID::Living, 4} } }, // Kitchen
+		{ 2, 2, { {RoomID::Foyer, 1}, {RoomID::Living, 3} } }, // Office
+		{ 3, 3, { {RoomID::Kitchen, 1}, {RoomID::Office, 1}, {RoomID::Bedroom, 15} } }, // Living
 		{ 0, 1, { {RoomID::Living, 1} } }, // Bedroom
 		{ 0, 0, {} } // None
 	};
