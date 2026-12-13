@@ -7,6 +7,8 @@ QTEManager::QTEManager(LCD& lcd, Button& space) : lcd_(lcd), pound_(space) {}
 void QTEManager::begin(unsigned long now) {
 	lastQTEStart_ = now;
 	lastQTEUpdate_ = now;
+	lastQTEEnd_ = now;
+	lastRoll_ = now;
 	state_ = QTEManagerState::Idle;
 }
 
